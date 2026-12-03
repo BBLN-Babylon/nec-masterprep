@@ -10,8 +10,12 @@ import {
   codeWordingForArticle,
   codeWordingForQuestion,
   findTableIds,
+  lessonsForArticle,
+  lessonsForTable,
+  lessonsForCitation,
   PSI_CATEGORY_WEIGHTS,
   type NecQuestion,
+  type LessonRef,
 } from "@nec/content";
 import {
   scheduleCard,
@@ -33,15 +37,26 @@ import {
 } from "@nec/assessment";
 import { usePersistedState, recordAnswer, type PersistedState } from "../lib/storage";
 import {
+  currentPlace,
+  isSameRef,
+  popPlace,
+  pushPlace,
+  type NavPlace,
+  type NavState,
+  type NavTab,
+  type RefPlace,
+} from "../lib/nav";
+import {
   RichText,
   CodeWordingCallout,
   findArticleEntry,
   refDomId,
   type GoRef,
+  type GoLesson,
   type RefTarget,
 } from "./reflink";
 
-type Tab = "lessons" | "study" | "exam" | "reference" | "calcs" | "glossary";
+type Tab = NavTab;
 type StudyMode = "quiz" | "cards" | "typed";
 
 interface Served {
@@ -58,17 +73,164 @@ function serve(q: NecQuestion): Served {
 
 const DAY_MS = 86_400_000;
 
+/** Fallback Back-button label per tab, when a jump didn't name its source. */
+const TAB_LABELS: Record<Tab, string> = {
+  lessons: "Lessons",
+  study: "Study",
+  exam: "Mock exam",
+  reference: "Reference",
+  calcs: "Calculators",
+  glossary: "Glossary",
+};
+
+/** Back-button label for a reference entry ("Table 250.122", "Art. 250 summary"). */
+function refPlaceLabel(place: RefPlace): string {
+  switch (place.kind) {
+    case "table":
+      return reference.tables.find((t) => t.id === place.id)?.citation ?? "Reference table";
+    case "card":
+      return reference.quickCards.find((c) => c.id === place.id)?.title ?? "Quick-card";
+    case "walk":
+      return reference.walkthroughs.find((w) => w.id === place.id)?.title ?? "Walk-through";
+    case "article":
+      return `Art. ${place.id} summary`;
+  }
+}
+
 export default function HomePage() {
-  const [tab, setTab] = useState<Tab>("lessons");
-  const [refTarget, setRefTarget] = useState<RefTarget | null>(null);
   const { state, setState, loaded } = usePersistedState();
   const { examDate, schedules, history } = state;
+  const nav = state.nav;
+  const tab = nav.tab;
+  const refTarget = nav.refTarget;
+  const backStack = nav.backStack;
 
-  /** Deep link into the Reference tab: switch tabs and land on one entry. */
-  const goRef: GoRef = (kind, id) => {
-    setTab("reference");
-    setRefTarget({ kind, id, nonce: Date.now() });
+  /** Tabs mounted at least once. Visited tabs stay mounted (hidden) so their
+   *  state — study session, reference search, calculator inputs — survives
+   *  flipping back and forth. */
+  const [visited, setVisited] = useState<ReadonlySet<Tab>>(() => new Set<Tab>(["lessons"]));
+  const [lessonTarget, setLessonTarget] = useState<{ id: string; nonce: number } | null>(null);
+  /** Scroll handling for the next tab switch: an exact position to restore
+   *  (Back), or a flag that a deep-link scroll will position the page. */
+  const pendingScroll = useRef<number | null>(null);
+  const suppressRestore = useRef(false);
+
+  const setNav = (fn: (n: NavState) => NavState) =>
+    setState((p) => ({ ...p, nav: fn(p.nav) }));
+
+  const markVisited = (t: Tab) =>
+    setVisited((v) => (v.has(t) ? v : new Set(v).add(t)));
+
+  // After a refresh, the restored tab counts as visited so it mounts.
+  useEffect(() => {
+    if (loaded) markVisited(nav.tab);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+
+  // Restore the incoming tab's scroll position after a switch — unless a
+  // deep link (reference/lesson target) is about to scroll to its entry.
+  useEffect(() => {
+    if (!loaded) return;
+    let y: number | null = null;
+    if (pendingScroll.current !== null) {
+      y = pendingScroll.current;
+      pendingScroll.current = null;
+      suppressRestore.current = false;
+    } else if (suppressRestore.current) {
+      suppressRestore.current = false;
+    } else {
+      y = nav.scrollByTab[tab] ?? 0;
+    }
+    if (y === null) return;
+    const target = y;
+    const raf = requestAnimationFrame(() => window.scrollTo(0, target));
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, loaded]);
+
+  /** Manual tab switch: remember where this tab was scrolled to. */
+  function switchTab(next: Tab) {
+    if (next === tab) return;
+    const y = window.scrollY;
+    setNav((n) => ({
+      ...n,
+      tab: next,
+      scrollByTab: { ...n.scrollByTab, [n.tab]: y },
+    }));
+    markVisited(next);
+  }
+
+  /**
+   * Deep link into the Reference tab. The current place is pushed onto the
+   * Back stack first, so the Reference view's Back button returns Pete to
+   * exactly where he jumped from.
+   */
+  const goRef: GoRef = (kind, id, fromLabel, fromRef) => {
+    const y = window.scrollY;
+    setNav((n) => {
+      const label =
+        fromLabel ??
+        (n.tab === "reference" && n.refTarget
+          ? refPlaceLabel(n.refTarget)
+          : TAB_LABELS[n.tab]);
+      const place = currentPlace(n, label, y);
+      // A jump that starts from a specific reference entry returns to that
+      // entry, even if it wasn't the last deep-link target.
+      if (fromRef) place.ref = fromRef;
+      return {
+        ...n,
+        tab: "reference",
+        refTarget: { kind, id, nonce: Date.now() },
+        backStack: pushPlace(n.backStack, place),
+        scrollByTab: { ...n.scrollByTab, [n.tab]: y },
+      };
+    });
+    suppressRestore.current = true;
+    markVisited("reference");
   };
+
+  /** Forward flip: from a reference entry to a lesson that uses it. Pushes
+   *  the reference place so Back returns to the same entry. */
+  const goLesson: GoLesson = (lessonId, fromLabel) => {
+    const y = window.scrollY;
+    setNav((n) => ({
+      ...n,
+      tab: "lessons",
+      backStack: pushPlace(n.backStack, currentPlace(n, fromLabel, y)),
+      scrollByTab: { ...n.scrollByTab, [n.tab]: y },
+    }));
+    setLessonTarget({ id: lessonId, nonce: Date.now() });
+    suppressRestore.current = true;
+    markVisited("lessons");
+  };
+
+  /** Pop the Back stack: restore the tab, the reference entry (if any), and
+   *  the exact scroll position Pete left from. */
+  function goBack() {
+    const popped = popPlace(nav.backStack);
+    if (!popped) return;
+    const place: NavPlace = popped.place;
+    const y = window.scrollY;
+    const sameRef =
+      place.tab === "reference" && isSameRef(place.ref, nav.refTarget);
+    setNav((n) => ({
+      ...n,
+      tab: place.tab,
+      backStack: popped.stack,
+      refTarget:
+        place.tab === "reference" && place.ref && !sameRef
+          ? { ...place.ref, nonce: Date.now() }
+          : n.refTarget,
+      scrollByTab: { ...n.scrollByTab, [n.tab]: y },
+    }));
+    markVisited(place.tab);
+    if (place.tab === "reference" && place.ref && !sameRef) {
+      // The Reference tab's own effect scrolls to the restored entry.
+      suppressRestore.current = true;
+    } else {
+      pendingScroll.current = place.scrollY;
+    }
+  }
 
   const due = useMemo(
     () => buildDueQueue(questions.map((q) => q.id), schedules),
@@ -165,66 +327,120 @@ export default function HomePage() {
       </div>
 
       <nav className="tabs">
-        <button className={`btn ${tab === "lessons" ? "active" : ""}`} onClick={() => setTab("lessons")}>
+        <button className={`btn ${tab === "lessons" ? "active" : ""}`} onClick={() => switchTab("lessons")}>
           1. Lessons ({lessons.length})
         </button>
-        <button className={`btn ${tab === "study" ? "active" : ""}`} onClick={() => setTab("study")}>
+        <button className={`btn ${tab === "study" ? "active" : ""}`} onClick={() => switchTab("study")}>
           2. Study ({questions.length} Qs{loaded && due.dueCount ? ` · ${due.dueCount} due` : ""})
         </button>
-        <button className={`btn ${tab === "exam" ? "active" : ""}`} onClick={() => setTab("exam")}>
+        <button className={`btn ${tab === "exam" ? "active" : ""}`} onClick={() => switchTab("exam")}>
           3. Mock Exam
         </button>
-        <button className={`btn ${tab === "reference" ? "active" : ""}`} onClick={() => setTab("reference")}>
+        <button className={`btn ${tab === "reference" ? "active" : ""}`} onClick={() => switchTab("reference")}>
           4. Reference
         </button>
-        <button className={`btn ${tab === "calcs" ? "active" : ""}`} onClick={() => setTab("calcs")}>
+        <button className={`btn ${tab === "calcs" ? "active" : ""}`} onClick={() => switchTab("calcs")}>
           5. Calculators
         </button>
-        <button className={`btn ${tab === "glossary" ? "active" : ""}`} onClick={() => setTab("glossary")}>
+        <button className={`btn ${tab === "glossary" ? "active" : ""}`} onClick={() => switchTab("glossary")}>
           6. Glossary ({glossary.length})
         </button>
       </nav>
 
-      {tab === "lessons" && <LessonsTab onRef={goRef} />}
-      {tab === "study" && (
-        <StudyTab
-          loaded={loaded}
-          examDate={examDate}
-          schedules={schedules}
-          onRef={goRef}
-          applyGrade={(qid, next, correct) => {
-            setState((p) => {
-              const withSchedule = {
-                ...p,
-                schedules: { ...p.schedules, [qid]: next },
-              };
-              return correct === null ? withSchedule : recordAnswer(withSchedule, qid, correct);
-            });
-          }}
-        />
+      {backStack.length > 0 && (
+        <div className="backbar">
+          <button type="button" className="btn backbtn" onClick={goBack}>
+            ← Back to {backStack[backStack.length - 1].label}
+          </button>
+        </div>
       )}
-      {tab === "exam" && (
-        <ExamTab
-          onRef={goRef}
-          onFinish={(summary, results) => {
-            setState((p) => {
-              let next: PersistedState = { ...p, lastExam: summary };
-              for (const r of results) next = recordAnswer(next, r.qid, r.correct);
-              return next;
-            });
-          }}
-        />
+
+      {visited.has("lessons") && (
+        <div style={tab === "lessons" ? undefined : { display: "none" }}>
+          <LessonsTab onRef={goRef} target={lessonTarget} />
+        </div>
       )}
-      {tab === "reference" && <ReferenceTab target={refTarget} onRef={goRef} />}
-      {tab === "calcs" && <CalcsTab />}
-      {tab === "glossary" && <GlossaryTab />}
+      {visited.has("study") && (
+        <div style={tab === "study" ? undefined : { display: "none" }}>
+          <StudyTab
+            active={tab === "study"}
+            loaded={loaded}
+            examDate={examDate}
+            schedules={schedules}
+            onRef={goRef}
+            applyGrade={(qid, next, correct) => {
+              setState((p) => {
+                const withSchedule = {
+                  ...p,
+                  schedules: { ...p.schedules, [qid]: next },
+                };
+                return correct === null ? withSchedule : recordAnswer(withSchedule, qid, correct);
+              });
+            }}
+          />
+        </div>
+      )}
+      {visited.has("exam") && (
+        <div style={tab === "exam" ? undefined : { display: "none" }}>
+          <ExamTab
+            onRef={goRef}
+            onFinish={(summary, results) => {
+              setState((p) => {
+                let next: PersistedState = { ...p, lastExam: summary };
+                for (const r of results) next = recordAnswer(next, r.qid, r.correct);
+                return next;
+              });
+            }}
+          />
+        </div>
+      )}
+      {visited.has("reference") && (
+        <div style={tab === "reference" ? undefined : { display: "none" }}>
+          <ReferenceTab
+            target={refTarget}
+            onRef={goRef}
+            query={nav.refQuery}
+            onQueryChange={(q) => setNav((n) => ({ ...n, refQuery: q }))}
+            onLesson={goLesson}
+          />
+        </div>
+      )}
+      {visited.has("calcs") && (
+        <div style={tab === "calcs" ? undefined : { display: "none" }}>
+          <CalcsTab />
+        </div>
+      )}
+      {visited.has("glossary") && (
+        <div style={tab === "glossary" ? undefined : { display: "none" }}>
+          <GlossaryTab />
+        </div>
+      )}
     </main>
   );
 }
 
 /* ---------------- Lessons ---------------- */
 
-function LessonsTab({ onRef }: { onRef: GoRef }) {
+function LessonsTab({
+  onRef,
+  target,
+}: {
+  onRef: GoRef;
+  target: { id: string; nonce: number } | null;
+}) {
+  // Forward flip landing: scroll to the lesson a reference entry pointed at.
+  useEffect(() => {
+    if (!target) return;
+    const el = document.getElementById(`lesson-${target.id}`);
+    if (el) {
+      const t = setTimeout(
+        () => el.scrollIntoView({ behavior: "smooth", block: "start" }),
+        80
+      );
+      return () => clearTimeout(t);
+    }
+  }, [target]);
+
   const countByModule = useMemo(() => {
     const m = new Map<string, number>();
     for (const q of questions) m.set(q.moduleId, (m.get(q.moduleId) ?? 0) + 1);
@@ -256,8 +472,13 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
           .filter((w) => citesRoot(w.citation))
           .slice(0, 2);
         const callouts = roots.flatMap((r) => codeWordingForArticle(r));
+        const here = `Module ${lesson.number}: ${lesson.title}`;
         return (
-          <section className="card" key={lesson.id}>
+          <section
+            className={`card ${target?.id === lesson.id ? "targeted" : ""}`}
+            key={lesson.id}
+            id={`lesson-${lesson.id}`}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
               <h2>
                 Module {lesson.number}: {lesson.title}
@@ -274,7 +495,7 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
                     key={a}
                     type="button"
                     className="refchip"
-                    onClick={() => onRef("table", "t-ch9t1")}
+                    onClick={() => onRef("table", "t-ch9t1", here)}
                   >
                     📊 Ch. 9 Tables
                   </button>
@@ -283,7 +504,7 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
                     key={a}
                     type="button"
                     className="refchip"
-                    onClick={() => onRef("article", findArticleEntry(a)!.article)}
+                    onClick={() => onRef("article", findArticleEntry(a)!.article, here)}
                   >
                     📖 Art. {a} summary
                   </button>
@@ -297,15 +518,15 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
             <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
               {lesson.essentials.map((pt, idx) => (
                 <li key={idx} style={{ marginBottom: 4 }}>
-                  <RichText text={pt} onRef={onRef} />
+                  <RichText text={pt} onRef={onRef} fromLabel={here} />
                 </li>
               ))}
             </ul>
             <p style={{ color: "#93c5fd" }}>
-              <strong>Worked Example:</strong> <RichText text={lesson.workedExample} onRef={onRef} />
+              <strong>Worked Example:</strong> <RichText text={lesson.workedExample} onRef={onRef} fromLabel={here} />
             </p>
             <div className="trap">
-              <strong>Exam Trap:</strong> <RichText text={lesson.examTrap} onRef={onRef} />
+              <strong>Exam Trap:</strong> <RichText text={lesson.examTrap} onRef={onRef} fromLabel={here} />
             </div>
             {(relatedTables.length > 0 || relatedCards.length > 0 || relatedWalks.length > 0) && (
               <div className="refchips" style={{ marginTop: 12 }}>
@@ -315,7 +536,7 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
                     key={t.id}
                     type="button"
                     className="refchip"
-                    onClick={() => onRef("table", t.id)}
+                    onClick={() => onRef("table", t.id, here)}
                   >
                     📊 {t.citation}
                   </button>
@@ -325,7 +546,7 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
                     key={c.id}
                     type="button"
                     className="refchip"
-                    onClick={() => onRef("card", c.id)}
+                    onClick={() => onRef("card", c.id, here)}
                   >
                     ⚡ {c.title}
                   </button>
@@ -335,7 +556,7 @@ function LessonsTab({ onRef }: { onRef: GoRef }) {
                     key={w.id}
                     type="button"
                     className="refchip"
-                    onClick={() => onRef("walk", w.id)}
+                    onClick={() => onRef("walk", w.id, here)}
                   >
                     🧮 {w.title}
                   </button>
@@ -387,12 +608,16 @@ function GlossaryTab() {
 /* ---------------- Study (quiz / flashcards / typed recall) ---------------- */
 
 function StudyTab({
+  active,
   loaded,
   examDate,
   schedules,
   onRef,
   applyGrade,
 }: {
+  /** False while another tab is on screen (this tab stays mounted): the
+   *  keyboard shortcuts must not answer questions Pete can't see. */
+  active: boolean;
   loaded: boolean;
   examDate: string | null;
   schedules: Record<string, CardScheduleState>;
@@ -483,8 +708,9 @@ function StudyTab({
   }
 
   // Keyboard: Space reveals in card mode; 1–4 pick answers / rate recall.
+  // The tab stays mounted while hidden, so ignore keys unless it's on screen.
   useEffect(() => {
-    if (!served) return;
+    if (!served || !active) return;
     function onKey(e: KeyboardEvent) {
       if (
         e.target instanceof HTMLInputElement ||
@@ -621,7 +847,11 @@ function StudyTab({
                 </p>
               )}
               <p style={{ color: "#cbd5e1", marginBottom: 16 }}>
-                <RichText text={served.q.explanation} onRef={onRef} />
+                <RichText
+                  text={served.q.explanation}
+                  onRef={onRef}
+                  fromLabel={`Study question — ${served.q.citation}`}
+                />
               </p>
               {findArticleEntry(served.q.article.split(".")[0]) && (
                 <div className="refchips" style={{ marginBottom: 12 }}>
@@ -629,7 +859,11 @@ function StudyTab({
                     type="button"
                     className="refchip"
                     onClick={() =>
-                      onRef("article", findArticleEntry(served.q.article.split(".")[0])!.article)
+                      onRef(
+                        "article",
+                        findArticleEntry(served.q.article.split(".")[0])!.article,
+                        `Study question — ${served.q.citation}`
+                      )
                     }
                   >
                     📖 Read the Art. {served.q.article.split(".")[0]} summary
@@ -823,7 +1057,11 @@ function ExamTab({
                   Correct: {items[i].q.choices[items[i].q.answerIndex]} — {items[i].q.citation}
                 </p>
                 <p style={{ color: "#cbd5e1", fontSize: 14 }}>
-                  <RichText text={items[i].q.explanation} onRef={onRef} />
+                  <RichText
+                    text={items[i].q.explanation}
+                    onRef={onRef}
+                    fromLabel="Mock exam review"
+                  />
                 </p>
                 {codeWordingForQuestion(items[i].q.article, 1).map((entry) => (
                   <CodeWordingCallout key={entry.id} entry={entry} />
@@ -917,19 +1155,56 @@ function matches(query: string, ...texts: (string | string[])[]): boolean {
     .every((word) => hay.includes(word));
 }
 
+/** "Used in: Module N" chips — the forward flip from a reference entry to
+ *  the lesson(s) that use it. Jumping pushes the entry onto the Back stack,
+ *  so the Back button returns here. */
+function UsedIn({
+  lessons: used,
+  onLesson,
+  fromLabel,
+}: {
+  lessons: LessonRef[];
+  onLesson: GoLesson;
+  fromLabel: string;
+}) {
+  if (used.length === 0) return null;
+  return (
+    <div className="refchips" style={{ marginTop: 10 }}>
+      <span style={{ color: "#94a3b8", fontSize: 13 }}>Used in:</span>
+      {used.slice(0, 4).map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          className="refchip"
+          onClick={() => onLesson(l.id, fromLabel)}
+        >
+          📘 Module {l.number}: {l.title}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function ReferenceTab({
   target,
   onRef,
+  query,
+  onQueryChange,
+  onLesson,
 }: {
   target: RefTarget | null;
   onRef: GoRef;
+  /** Search text lives in the persisted nav state: flipping to a lesson and
+   *  back (or refreshing) keeps the filter Pete had typed. */
+  query: string;
+  onQueryChange: (q: string) => void;
+  onLesson: GoLesson;
 }) {
-  const [query, setQuery] = useState("");
-
   // A deep link always wins over an in-progress search: clear the filter so
   // the target entry is on the page, then scroll it into view.
   useEffect(() => {
-    if (target) setQuery("");
+    if (target) onQueryChange("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target]);
   useEffect(() => {
     if (!target) return;
@@ -963,7 +1238,7 @@ function ReferenceTab({
       <input
         placeholder="Search the reference — try “250.122”, “ampacity”, “box fill”, “motor”…"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => onQueryChange(e.target.value)}
         style={{ width: "100%", marginBottom: 20, padding: 12, fontSize: 16 }}
       />
 
@@ -981,8 +1256,18 @@ function ReferenceTab({
               <span className="badge">{c.citation}</span>
             </div>
             <p style={{ color: "#cbd5e1", fontSize: 14 }}>
-              <RichText text={c.body} onRef={onRef} />
+              <RichText
+                text={c.body}
+                onRef={onRef}
+                fromLabel={c.title}
+                fromRef={{ kind: "card", id: c.id }}
+              />
             </p>
+            <UsedIn
+              lessons={lessonsForCitation(c.citation)}
+              onLesson={onLesson}
+              fromLabel={c.title}
+            />
           </section>
         ))}
       </div>
@@ -1000,7 +1285,12 @@ function ReferenceTab({
           </summary>
           {t.note && (
             <p style={{ color: "#94a3b8", fontSize: 13, margin: "8px 0" }}>
-              <RichText text={t.note} onRef={onRef} />
+              <RichText
+                text={t.note}
+                onRef={onRef}
+                fromLabel={t.citation}
+                fromRef={{ kind: "table", id: t.id }}
+              />
             </p>
           )}
           <div style={{ overflowX: "auto" }}>
@@ -1023,6 +1313,11 @@ function ReferenceTab({
               </tbody>
             </table>
           </div>
+          <UsedIn
+            lessons={lessonsForTable(t.id)}
+            onLesson={onLesson}
+            fromLabel={t.citation}
+          />
         </details>
       ))}
 
@@ -1038,18 +1333,38 @@ function ReferenceTab({
             <strong>{w.title}</strong> <span className="badge">{w.citation}</span>
           </summary>
           <p style={{ color: "#cbd5e1", margin: "10px 0" }}>
-            <RichText text={w.intro} onRef={onRef} />
+            <RichText
+              text={w.intro}
+              onRef={onRef}
+              fromLabel={w.title}
+              fromRef={{ kind: "walk", id: w.id }}
+            />
           </p>
           <ol style={{ paddingLeft: 22, color: "#e2e8f0" }}>
             {w.steps.map((s, i) => (
               <li key={i} style={{ marginBottom: 6 }}>
-                <RichText text={s} onRef={onRef} />
+                <RichText
+                  text={s}
+                  onRef={onRef}
+                  fromLabel={w.title}
+                  fromRef={{ kind: "walk", id: w.id }}
+                />
               </li>
             ))}
           </ol>
           <p style={{ color: "#4ade80", fontWeight: 600, marginTop: 10 }}>
-            <RichText text={w.result} onRef={onRef} />
+            <RichText
+              text={w.result}
+              onRef={onRef}
+              fromLabel={w.title}
+              fromRef={{ kind: "walk", id: w.id }}
+            />
           </p>
+          <UsedIn
+            lessons={lessonsForCitation(w.citation)}
+            onLesson={onLesson}
+            fromLabel={w.title}
+          />
         </details>
       ))}
 
@@ -1065,6 +1380,8 @@ function ReferenceTab({
             .split(/\s*&\s*/)
             .flatMap((num) => codeWordingForArticle(num))
             .slice(0, 3);
+          const artLabel = `Art. ${art.article} summary`;
+          const artRef = { kind: "article", id: art.article } as const;
           return (
             <section
               className={`card ${isTarget("article", art.article) ? "targeted" : ""}`}
@@ -1078,13 +1395,13 @@ function ReferenceTab({
               </div>
               <p style={{ color: "#fbbf24", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
               <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 10 }}>
-                <RichText text={art.summary} onRef={onRef} />
+                <RichText text={art.summary} onRef={onRef} fromLabel={artLabel} fromRef={artRef} />
               </p>
               {art.keyNumbers.map((kn, idx) => (
                 <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
                   <strong>{kn.label}:</strong>{" "}
                   <span style={{ color: "#fbbf24" }}>
-                    <RichText text={kn.value} onRef={onRef} />
+                    <RichText text={kn.value} onRef={onRef} fromLabel={artLabel} fromRef={artRef} />
                   </span>
                 </div>
               ))}
@@ -1095,13 +1412,18 @@ function ReferenceTab({
                       key={t.id}
                       type="button"
                       className="refchip"
-                      onClick={() => onRef("table", t.id)}
+                      onClick={() => onRef("table", t.id, artLabel, artRef)}
                     >
                       📊 {t.citation}
                     </button>
                   ))}
                 </div>
               )}
+              <UsedIn
+                lessons={lessonsForArticle(art.article)}
+                onLesson={onLesson}
+                fromLabel={artLabel}
+              />
               {artCallouts.map((entry) => (
                 <CodeWordingCallout key={entry.id} entry={entry} />
               ))}
