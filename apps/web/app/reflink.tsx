@@ -1,4 +1,5 @@
 import { articles, splitTableRefs, type CodeWordingEntry } from "@nec/content";
+import type { RefPlace } from "../lib/nav";
 
 /** Where a deep link should land in the Reference tab. */
 export type RefKind = "table" | "card" | "walk" | "article";
@@ -10,7 +11,23 @@ export interface RefTarget {
   nonce: number;
 }
 
-export type GoRef = (kind: RefKind, id: string) => void;
+/**
+ * Jump to a reference entry. `fromLabel` optionally names where the jump
+ * starts ("Module 5: …", "Study — 250.122") so the Back button can say
+ * exactly what it returns to; the nav layer falls back to a per-tab label.
+ * `fromRef` optionally names the reference entry the jump starts from (for
+ * jumps inside the Reference tab itself), so Back lands on that entry even
+ * when it wasn't the last deep-link target.
+ */
+export type GoRef = (
+  kind: RefKind,
+  id: string,
+  fromLabel?: string,
+  fromRef?: RefPlace
+) => void;
+
+/** Jump from a reference entry to a lesson that uses it (forward flip). */
+export type GoLesson = (lessonId: string, fromLabel: string) => void;
 
 /** Free official read-only access to the NEC (NFPA Link). */
 export const NFPA_NEC_URL =
@@ -42,7 +59,17 @@ export function findArticleEntry(num: string) {
  * tab. Only mentions of tables the reference actually carries become links
  * (see splitTableRefs in @nec/content) — everything else stays plain text.
  */
-export function RichText({ text, onRef }: { text: string; onRef: GoRef }) {
+export function RichText({
+  text,
+  onRef,
+  fromLabel,
+  fromRef,
+}: {
+  text: string;
+  onRef: GoRef;
+  fromLabel?: string;
+  fromRef?: RefPlace;
+}) {
   const segments = splitTableRefs(text);
   return (
     <>
@@ -53,7 +80,7 @@ export function RichText({ text, onRef }: { text: string; onRef: GoRef }) {
             type="button"
             className="reflink"
             title="Open this table in the Reference section"
-            onClick={() => onRef("table", seg.tableId!)}
+            onClick={() => onRef("table", seg.tableId!, fromLabel, fromRef)}
           >
             {seg.text} 📊
           </button>

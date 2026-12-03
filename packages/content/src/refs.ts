@@ -1,6 +1,7 @@
 import referenceJson from "../../../content/reference/reference.json";
 import codeWordingJson from "../../../content/reference/code-wording.json";
-import type { CodeWordingEntry, RefTable } from "./types";
+import lessonsJson from "../../../content/lessons/lessons.json";
+import type { CodeWordingEntry, NecLesson, RefTable } from "./types";
 
 export const codeWording: CodeWordingEntry[] = codeWordingJson as CodeWordingEntry[];
 
@@ -78,7 +79,6 @@ export function articleRoot(section: string): string {
 export function codeWordingForArticle(root: string): CodeWordingEntry[] {
   return codeWording.filter((e) => articleRoot(e.section) === root);
 }
-
 /**
  * Callouts relevant to a question's article field (e.g. "210.52", "430.6",
  * "100"): exact section matches first, then same-article matches.
@@ -98,4 +98,84 @@ export function codeWordingForQuestion(
     (e) => !exact.includes(e) && articleRoot(e.section) === root
   );
   return [...exact, ...sameArticle].slice(0, limit);
+}
+
+/* ---------------- "Used in" — reference entry → lessons ----------------
+ * The inverse of the lesson-side lookups: given a reference entry, which
+ * lessons use it? Powers the forward flip from a reference entry back into
+ * the lessons (Phase 3). Matching mirrors how LessonsTab computes its own
+ * "Jump to reference" strip, so the two directions agree.
+ */
+
+export interface LessonRef {
+  id: string;
+  number: number;
+  title: string;
+}
+
+const allLessons = lessonsJson as NecLesson[];
+
+function toLessonRef(l: NecLesson): LessonRef {
+  return { id: l.id, number: l.number, title: l.title };
+}
+
+function lessonText(l: NecLesson): string {
+  return [...l.essentials, l.workedExample, l.examTrap].join(" ");
+}
+
+/** Table ids each lesson's prose mentions — computed once, reused below. */
+const lessonTableIds = new Map<string, string[]>(
+  allLessons.map((l) => [l.id, findTableIds(lessonText(l))])
+);
+
+/** Root article numbers a lesson covers ("300" from its articles list). */
+function lessonRoots(l: NecLesson): string[] {
+  return l.articles.filter((a) => /^\d+$/.test(a));
+}
+
+/** Lessons whose outline covers the given article-summary entry. The entry's
+ *  field may be combined ("300 & 310 & 314"); a lesson matches when any of
+ *  its articles is one of the combined parts. */
+export function lessonsForArticle(articleField: string): LessonRef[] {
+  const parts = articleField
+    .split(/\s*&\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return allLessons
+    .filter((l) =>
+      l.articles.some((a) => a === articleField || parts.includes(a))
+    )
+    .map(toLessonRef);
+}
+
+/** Lessons whose prose mentions the given reference table. */
+export function lessonsForTable(tableId: string): LessonRef[] {
+  return allLessons
+    .filter((l) => lessonTableIds.get(l.id)?.includes(tableId))
+    .map(toLessonRef);
+}
+
+/**
+ * Lessons tied to a quick-card / walk-through citation: a lesson matches
+ * when it covers one of the citation's article roots (e.g. "210" out of
+ * "210.19(A)") or its prose mentions a table the citation names.
+ */
+export function lessonsForCitation(citation: string): LessonRef[] {
+  const roots = new Set<string>();
+  for (const tok of citation.split(/[^0-9A-Za-z.()]+/)) {
+    const m = tok.match(/^(\d{2,3})(?:\.|$)/);
+    if (m) roots.add(m[1]);
+  }
+  const tableIds = findTableIds(citation);
+  return allLessons
+    .filter((l) => {
+      if (lessonRoots(l).some((r) => roots.has(r))) return true;
+      if (
+        tableIds.length > 0 &&
+        lessonTableIds.get(l.id)?.some((id) => tableIds.includes(id))
+      )
+        return true;
+      return false;
+    })
+    .map(toLessonRef);
 }

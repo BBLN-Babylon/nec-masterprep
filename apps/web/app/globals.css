@@ -46,6 +46,12 @@ details.card summary:hover { color: #fbbf24; }
 
 /* Deep links into the Reference section */
 [id^="ref-"] { scroll-margin-top: 14px; }
+[id^="lesson-"] { scroll-margin-top: 14px; }
+
+/* Phase 3 flip navigation: one persistent Back control, always in reach */
+.backbar { position: sticky; top: 8px; z-index: 30; margin-bottom: 16px; }
+.backbtn { background: #f59e0b; color: #0f172a; border-color: #f59e0b; font-weight: 700; min-height: 48px; padding: 10px 18px; font-size: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
+.backbtn:hover { background: #fbbf24; }
 .targeted { border-color: #f59e0b !important; box-shadow: 0 0 0 2px #f59e0b, 0 0 24px rgba(245, 158, 11, 0.35); animation: targetpulse 1.2s ease-in-out 2; }
 @keyframes targetpulse {
   0%, 100% { box-shadow: 0 0 0 2px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.2); }

@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CardScheduleState } from "@nec/assessment";
+import { DEFAULT_NAV, sanitizeNav, type NavState } from "./nav";
+
+export type { NavState } from "./nav";
 
 export interface AnswerRecord {
   attempts: number;
@@ -25,6 +28,10 @@ export interface PersistedState {
   schedules: Record<string, CardScheduleState>;
   history: Record<string, AnswerRecord>;
   lastExam: ExamSummary | null;
+  /** Phase 3 flip-navigation state (tab, Back stack, reference place).
+   *  Additive inside version 2: older saves simply have no `nav` field and
+   *  pick up DEFAULT_NAV, so no stored progress is ever invalidated. */
+  nav: NavState;
 }
 
 export const STORAGE_KEY = "nec-masterprep:v2";
@@ -39,6 +46,7 @@ export const DEFAULT_STATE: PersistedState = {
   schedules: {},
   history: {},
   lastExam: null,
+  nav: DEFAULT_NAV,
 };
 
 /**
@@ -59,6 +67,9 @@ export function usePersistedState() {
         if (parsed && parsed.version === 2) {
           const merged = { ...DEFAULT_STATE, ...parsed };
           if (merged.examDate === LEGACY_DEFAULT_EXAM_DATE) merged.examDate = null;
+          // Sanitize field-by-field: a pre-Phase-3 save has no nav at all,
+          // and a damaged nav blob must never break loading.
+          merged.nav = sanitizeNav(parsed.nav);
           setState(merged);
         }
       }
