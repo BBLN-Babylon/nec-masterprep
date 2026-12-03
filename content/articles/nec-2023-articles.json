@@ -49,7 +49,7 @@
       },
       {
         "label": "110.14(C) <=100A / #14-#1",
-        "value": "60\u00b0C column unless terminals marked 75\u00b0C"
+        "value": "60°C column unless terminals marked 75°C"
       }
     ]
   },
@@ -111,15 +111,15 @@
     "summary": "Overhead clearances (230.24), service disconnects (max 6 throws rule), emergency disconnects (230.85), and conductor sizing.",
     "keyNumbers": [
       {
-        "label": "Overhead Clearance \u2014 Pedestrian Only",
+        "label": "Overhead Clearance — Pedestrian Only",
         "value": "10 ft"
       },
       {
-        "label": "Overhead Clearance \u2014 Residential Driveway",
+        "label": "Overhead Clearance — Residential Driveway",
         "value": "12 ft (<=300V to ground)"
       },
       {
-        "label": "Overhead Clearance \u2014 Public Streets/Alleys",
+        "label": "Overhead Clearance — Public Streets/Alleys",
         "value": "18 ft"
       },
       {
@@ -221,6 +221,488 @@
       {
         "label": "Dual-Element Time-Delay Fuse Max",
         "value": "175% of Table FLC"
+      }
+    ]
+  },
+  {
+    "article": "200",
+    "title": "Use and Identification of Grounded Conductors",
+    "chapter": 2,
+    "examWeight": "Medium",
+    "summary": "The grounded (neutral) conductor is identified white or gray. A neutral carries unbalanced current only, is never fused or switched by itself, and is bonded to ground at exactly one point — the service (or the source of a separately derived system).",
+    "keyNumbers": [
+      {
+        "label": "Identification",
+        "value": "White or gray finish, or three continuous white/gray stripes"
+      },
+      {
+        "label": "6 AWG and smaller",
+        "value": "Must have the white/gray outer finish — no re-identifying with tape"
+      },
+      {
+        "label": "Neutral per service",
+        "value": "One grounded conductor per service — never paralleled neutrals from different services"
+      }
+    ]
+  },
+  {
+    "article": "215",
+    "title": "Feeders",
+    "chapter": 2,
+    "examWeight": "High",
+    "summary": "Feeders carry power from the service to branch-circuit panels. Sizing follows the same continuous-load recipe as branch circuits: 125% of continuous plus 100% of noncontinuous load, before derating. Feeder taps are governed by 240.21(B).",
+    "keyNumbers": [
+      {
+        "label": "Minimum Ampacity",
+        "value": "125% continuous + 100% noncontinuous (215.2(A)(1))"
+      },
+      {
+        "label": "10-Foot Tap Rule",
+        "value": "Tap conductors ampacity >= 1/10 of feeder OCPD rating (240.21(B)(1))"
+      },
+      {
+        "label": "GFPE of Equipment",
+        "value": "Feeders on solidly grounded wye systems over 1000A, 150-600V to ground (215.10)"
+      }
+    ]
+  },
+  {
+    "article": "225",
+    "title": "Outside Branch Circuits and Feeders",
+    "chapter": 2,
+    "examWeight": "Medium",
+    "summary": "Overhead and underground runs between buildings. Clearances mirror the service rules of 230.24, each building needs its own disconnecting means, and a second building is generally fed by only one feeder or branch circuit.",
+    "keyNumbers": [
+      {
+        "label": "Overhead Clearance — Pedestrian",
+        "value": "10 ft"
+      },
+      {
+        "label": "Overhead Clearance — Driveways (residential)",
+        "value": "12 ft"
+      },
+      {
+        "label": "Overhead Clearance — Streets",
+        "value": "18 ft"
+      },
+      {
+        "label": "Disconnect at 2nd Building",
+        "value": "Required, suitable for use as service equipment (225.31/225.36)"
+      }
+    ]
+  },
+  {
+    "article": "300",
+    "title": "General Requirements for Wiring Methods",
+    "chapter": 3,
+    "examWeight": "Very High",
+    "summary": "The wiring-methods foundation: burial cover (Table 300.5), protection against physical damage, boxes at every splice point (300.15), accessible junction boxes (314.29), and securing/supporting rules that the product-specific articles then refine.",
+    "keyNumbers": [
+      {
+        "label": "UF Direct Burial",
+        "value": "24 in. cover"
+      },
+      {
+        "label": "PVC Conduit Burial",
+        "value": "18 in. cover"
+      },
+      {
+        "label": "RMC / IMC Burial",
+        "value": "6 in. cover"
+      },
+      {
+        "label": "Under Streets (all methods)",
+        "value": "24 in. cover"
+      }
+    ]
+  },
+  {
+    "article": "310",
+    "title": "Conductors for General Wiring",
+    "chapter": 3,
+    "examWeight": "Very High",
+    "summary": "Ampacity central: Table 310.16 base values, ambient-temperature correction (310.15(B)), more-than-3-current-carrying-conductor adjustment (310.15(C)), and the small-conductor limits that work with 240.4(D). Always finish a derating problem by comparing against the 110.14(C) terminal-temperature limit.",
+    "keyNumbers": [
+      {
+        "label": "Adjustment — 4 to 6 CCCs",
+        "value": "80%"
+      },
+      {
+        "label": "Adjustment — 7 to 9 CCCs",
+        "value": "70%"
+      },
+      {
+        "label": "Correction — 90°C at 40°C Ambient",
+        "value": "0.91"
+      },
+      {
+        "label": "Parallel Conductors",
+        "value": "1/0 AWG and larger, same length/material/termination (310.10(G))"
+      }
+    ]
+  },
+  {
+    "article": "314",
+    "title": "Outlet, Device, Pull, and Junction Boxes",
+    "chapter": 3,
+    "examWeight": "High",
+    "summary": "Box fill is arithmetic, not opinion: count conductors, yokes (x2), clamps (x1) and all equipment grounding conductors together (x1), all at the volume of the largest conductor present, per Table 314.16(B). Boxes must stay accessible (314.29) and conductors 6 AWG and smaller follow 314.16; larger conductors follow the pull-box rules of 314.28.",
+    "keyNumbers": [
+      {
+        "label": "Volume — 12 AWG",
+        "value": "2.25 cu in. per conductor"
+      },
+      {
+        "label": "Device Yoke",
+        "value": "Counts as 2 conductors (largest connected to it)"
+      },
+      {
+        "label": "All EGCs Together",
+        "value": "Count as 1 conductor (largest EGC)"
+      },
+      {
+        "label": "Internal Clamps Together",
+        "value": "Count as 1 conductor (largest in box)"
+      }
+    ]
+  },
+  {
+    "article": "334",
+    "title": "Nonmetallic-Sheathed Cable (NM / Romex)",
+    "chapter": 3,
+    "examWeight": "High",
+    "summary": "The residential workhorse. Permitted in dwellings and listed structures, prohibited in commercial assembly and hazardous locations, protected within 1¼ in. of framing edges, and — the exam's favorite — its final ampacity is capped at the 60°C column even though its conductors are 90°C rated.",
+    "keyNumbers": [
+      {
+        "label": "Final Ampacity Column",
+        "value": "60°C (334.80)"
+      },
+      {
+        "label": "Bored Hole Setback",
+        "value": "1¼ in. from edge of wood member (300.4(A)(1))"
+      },
+      {
+        "label": "Support Intervals",
+        "value": "Every 4½ ft and within 12 in. of boxes (334.30)"
+      }
+    ]
+  },
+  {
+    "article": "358",
+    "title": "Electrical Metallic Tubing (EMT)",
+    "chapter": 3,
+    "examWeight": "Medium",
+    "summary": "Thin-wall steel raceway for exposed and concealed work. Support within 3 ft of each termination and every 10 ft; no more than 360° of bends between pull points; the tubing itself serves as an equipment grounding path when properly made up.",
+    "keyNumbers": [
+      {
+        "label": "Support",
+        "value": "Within 3 ft of boxes; every 10 ft (358.30)"
+      },
+      {
+        "label": "Max Bends Between Pull Points",
+        "value": "360° total (358.26)"
+      },
+      {
+        "label": "Largest Trade Size",
+        "value": "4 inch"
+      }
+    ]
+  },
+  {
+    "article": "404",
+    "title": "Switches",
+    "chapter": 4,
+    "examWeight": "Medium",
+    "summary": "Switch ratings and wiring rules: never switch the grounded conductor alone (404.2(B)), snap switches have special limits for motor, inductive, and tungsten loads (404.14), and 3-way/4-way travelers switch the ungrounded conductor only. Dimmer and electronic switches that need standby current have their own grounding rules.",
+    "keyNumbers": [
+      {
+        "label": "Snap Switch Motor Load",
+        "value": "Max 80% of switch ampere rating (404.14(A)(3))"
+      },
+      {
+        "label": "Snap Switch Inductive Load",
+        "value": "Max 50% of rating at 120V for certain loads (404.14(B))"
+      },
+      {
+        "label": "Switch Height (ADA aside)",
+        "value": "NEC sets no general height — plans and specs do"
+      }
+    ]
+  },
+  {
+    "article": "408",
+    "title": "Switchboards, Switchgear, and Panelboards",
+    "chapter": 4,
+    "examWeight": "High",
+    "summary": "Panelboard protection cannot exceed the panelboard rating (408.36), a cabinet holds at most 42 overcurrent devices (408.54), and panelboards need a dead-front, a directory marking every circuit's purpose (408.4), and working clearances per 110.26. High-leg delta panels require the high leg in the B phase position and orange identification.",
+    "keyNumbers": [
+      {
+        "label": "Max OCPDs per Cabinet",
+        "value": "42 (408.54)"
+      },
+      {
+        "label": "Panelboard Protection",
+        "value": "OCPD not greater than panelboard rating (408.36)"
+      },
+      {
+        "label": "High Leg",
+        "value": "B phase, marked orange (408.3(E), 110.15)"
+      }
+    ]
+  },
+  {
+    "article": "409",
+    "title": "Industrial Control Panels",
+    "chapter": 4,
+    "examWeight": "Medium",
+    "summary": "Factory and field-built control panels: supply conductors sized like a motor feeder (125% of largest motor + 100% of the rest), the panel must be marked with voltage, current, and its short-circuit current rating (SCCR), and internal wiring follows the panel standards referenced by 409 and UL 508A practice.",
+    "keyNumbers": [
+      {
+        "label": "Supply Conductor Sizing",
+        "value": "125% largest motor FLC + 100% other loads (409.20)"
+      },
+      {
+        "label": "Required Marking",
+        "value": "SCCR on the panel label (409.110)"
+      },
+      {
+        "label": "Enclosure Marking",
+        "value": "Type rating where in a specific environment (409.110)"
+      }
+    ]
+  },
+  {
+    "article": "410",
+    "title": "Luminaires, Lampholders, and Lamps",
+    "chapter": 4,
+    "examWeight": "Medium",
+    "summary": "Lighting fixtures: clothes-closet clearances and prohibitions (410.16), recessed fixture clearances from combustibles and thermal protection, track lighting load rules (220.43(B) — 150 VA per 2 ft), and the ban on standard screw-shell lampholders as anything but lampholders.",
+    "keyNumbers": [
+      {
+        "label": "Closet — Surface Enclosed Incandescent/LED",
+        "value": "12 in. min from storage"
+      },
+      {
+        "label": "Closet — Recessed Enclosed / Fluorescent",
+        "value": "6 in. min from storage"
+      },
+      {
+        "label": "Closet — Prohibited",
+        "value": "Pendants and open/partially enclosed incandescent lamps"
+      },
+      {
+        "label": "Track Lighting Load",
+        "value": "150 VA per 2 ft of track (220.43(B))"
+      }
+    ]
+  },
+  {
+    "article": "422",
+    "title": "Appliances",
+    "chapter": 4,
+    "examWeight": "High",
+    "summary": "Water heaters, dishwashers, disposals, and every other plug-or-hardwired load. Recurring themes: continuous-load 125% sizing for storage water heaters, disconnect within sight or lockable, cord-length limits for dishwashers and compactors (3–4 ft), and GFCI requirements that keep expanding in kitchens.",
+    "keyNumbers": [
+      {
+        "label": "Storage Water Heater",
+        "value": "Continuous load — 125% sizing (422.13)"
+      },
+      {
+        "label": "Dishwasher Cord Length",
+        "value": "36 in. to 48 in. (422.16(B)(2))"
+      },
+      {
+        "label": "Appliance Disconnect >300 VA",
+        "value": "In sight, or lockable open (422.31(B))"
+      }
+    ]
+  },
+  {
+    "article": "424",
+    "title": "Fixed Electric Space-Heating Equipment",
+    "chapter": 4,
+    "examWeight": "Medium",
+    "summary": "Baseboards, wall heaters, radiant panels, and duct heaters. Everything is a continuous load sized at 125%; disconnects follow the in-sight-or-lockable pattern; thermostats are controllers, not disconnects, unless they have a marked OFF position opening all ungrounded conductors.",
+    "keyNumbers": [
+      {
+        "label": "Branch-Circuit Sizing",
+        "value": "125% of total load (424.3(B))"
+      },
+      {
+        "label": "Disconnect",
+        "value": "In sight or lockable (424.19)"
+      },
+      {
+        "label": "Duct Heater Disconnect",
+        "value": "Within sight, or unit switch with OFF position (424.19/424.65)"
+      }
+    ]
+  },
+  {
+    "article": "440",
+    "title": "Air-Conditioning and Refrigerating Equipment",
+    "chapter": 4,
+    "examWeight": "High",
+    "summary": "Hermetic compressors play by Article 440, not the general motor rules: conductors from the nameplate MCA (or 125% of rated-load current), short-circuit protection starting at 175% (440.22), disconnect within sight and readily accessible (440.14). Always read the nameplate first — it overrides generic calculations.",
+    "keyNumbers": [
+      {
+        "label": "SC/GF Protection Start",
+        "value": "175% of rated-load current (440.22(A))"
+      },
+      {
+        "label": "SC/GF Absolute Max",
+        "value": "225% if 175% won't start it"
+      },
+      {
+        "label": "Disconnect",
+        "value": "Within sight AND readily accessible (440.14)"
+      },
+      {
+        "label": "Conductors",
+        "value": "125% of rated-load current or MCA, whichever governs (440.32)"
+      }
+    ]
+  },
+  {
+    "article": "445",
+    "title": "Generators",
+    "chapter": 4,
+    "examWeight": "Medium",
+    "summary": "Output conductors sized at 115% of nameplate current (445.13), overcurrent protection integral to the generator or its first distribution point, and a disconnect/shutdown means. Transfer equipment itself lives in 700.5 / 701.5 / 702.5 depending on system class.",
+    "keyNumbers": [
+      {
+        "label": "Output Conductor Ampacity",
+        "value": "115% of nameplate current (445.13(A))"
+      },
+      {
+        "label": "Constant Voltage Generators",
+        "value": "OCPD set at 115% of nameplate current (445.13(B))"
+      }
+    ]
+  },
+  {
+    "article": "450",
+    "title": "Transformers and Transformer Vaults",
+    "chapter": 4,
+    "examWeight": "High",
+    "summary": "Protection from Table 450.3: 1000V-and-under (B) vs over-1000V (A), with current thresholds (9A, 2A) changing the percentages. Dry-type units need 12 in. from combustibles at 112½ kVA and under; larger units generally need a fire-resistant room. Secondary conductor protection ties back to the tap rules of 240.21.",
+    "keyNumbers": [
+      {
+        "label": "Primary-Only, Primary >= 9A",
+        "value": "125% max (Table 450.3(B))"
+      },
+      {
+        "label": "Primary-Only, Primary 2–8.9A",
+        "value": "167% max"
+      },
+      {
+        "label": "Primary-Only, Primary < 2A",
+        "value": "300% max"
+      },
+      {
+        "label": "Dry-Type <= 112½ kVA",
+        "value": "12 in. from combustibles (450.21(A))"
+      }
+    ]
+  },
+  {
+    "article": "500",
+    "title": "Hazardous (Classified) Locations",
+    "chapter": 5,
+    "examWeight": "High",
+    "summary": "Class = what the material is (I gases/vapors, II dusts, III fibers). Division = how likely it is to be present (1 normal, 2 abnormal). Zone system (Article 505) is the alternative classification. Wiring methods, seals, and equipment temperature ratings all flow from the classification — and the area classification itself is established by engineering documents, not the installer.",
+    "keyNumbers": [
+      {
+        "label": "Class I",
+        "value": "Flammable gases and vapors"
+      },
+      {
+        "label": "Class II",
+        "value": "Combustible dusts"
+      },
+      {
+        "label": "Class III",
+        "value": "Ignitible fibers and flyings"
+      },
+      {
+        "label": "Seal Location (Div 1)",
+        "value": "Within 18 in. of the enclosure (501.15(A)(1))"
+      }
+    ]
+  },
+  {
+    "article": "517",
+    "title": "Health Care Facilities",
+    "chapter": 5,
+    "examWeight": "Medium",
+    "summary": "Redundant grounding in patient care spaces (517.13), essential electrical systems with life safety and critical branches (517.30+), and isolated power where used. The driving idea: a patient connected to powered equipment cannot let go, so grounding and power continuity get belt-and-suspenders treatment.",
+    "keyNumbers": [
+      {
+        "label": "Patient Care Grounding",
+        "value": "Metal raceway PLUS insulated copper EGC (517.13)"
+      },
+      {
+        "label": "Life Safety Branch Transfer",
+        "value": "Power restored within 10 seconds (517.32)"
+      }
+    ]
+  },
+  {
+    "article": "680",
+    "title": "Swimming Pools, Fountains, and Similar Installations",
+    "chapter": 6,
+    "examWeight": "High",
+    "summary": "Water plus people plus electricity: equipotential bonding (680.26) equalizes voltages around the pool with a #8 solid copper grid, the convenience receptacle sits 6–20 ft from the water and is GFCI protected, underwater luminaires have their own forming-shell and GFCI rules, and pool pump motors need GFCI protection on the branch circuit.",
+    "keyNumbers": [
+      {
+        "label": "Bonding Conductor",
+        "value": "Solid copper, min 8 AWG (680.26(B))"
+      },
+      {
+        "label": "Convenience Receptacle",
+        "value": "6 ft min, 20 ft max from inside pool wall, GFCI (680.22(A))"
+      },
+      {
+        "label": "Overhead Clearance — Pool to Service Drop",
+        "value": "22½ ft over water/diving structures (Table 680.8)"
+      }
+    ]
+  },
+  {
+    "article": "700",
+    "title": "Emergency Systems",
+    "chapter": 7,
+    "examWeight": "Medium",
+    "summary": "Legally required emergency power (egress lighting, fire alarms): transfer within 10 seconds, selective coordination of all overcurrent devices (700.32), wiring kept entirely separate from normal wiring (700.10), and a sign at the service identifying the emergency source. Classes 701 (legally required standby) and 702 (optional standby) relax these rules progressively.",
+    "keyNumbers": [
+      {
+        "label": "Transfer Time",
+        "value": "10 seconds max (700.12)"
+      },
+      {
+        "label": "OCPD Coordination",
+        "value": "Fully selective (700.32)"
+      },
+      {
+        "label": "Wiring Separation",
+        "value": "Emergency wiring independent of all other wiring (700.10(B))"
+      }
+    ]
+  },
+  {
+    "article": "725",
+    "title": "Class 1, 2, and 3 Remote-Control, Signaling, and Power-Limited Circuits",
+    "chapter": 7,
+    "examWeight": "Medium",
+    "summary": "Control wiring: Class 1 circuits are essentially power circuits with power-circuit wiring rules; Class 2 and 3 are power-limited from listed supplies and get relaxed wiring methods but strict separation from power conductors (725.136). Plenum and riser cable substitutions follow the hierarchy in Table 725.154.",
+    "keyNumbers": [
+      {
+        "label": "Separation from Power",
+        "value": "Class 2/3 not in same raceway/enclosure as power unless permitted (725.136)"
+      },
+      {
+        "label": "Class 2 Source Limit",
+        "value": "Listed power-limited supply (725.121)"
       }
     ]
   }

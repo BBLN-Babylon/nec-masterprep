@@ -17,10 +17,45 @@ export interface NecLesson {
   workedExample: string;
 }
 
+/**
+ * PSI Ohio Electrical Contractor content outline categories, with the number
+ * of scored questions per category on the 100-question exam.
+ */
+export const PSI_CATEGORIES = [
+  "General Knowledge",
+  "Services, Feeders & Branch Circuits",
+  "Grounding & Bonding",
+  "Conductors & Cables",
+  "Raceways, Boxes & Panelboards",
+  "Motors & Generators",
+  "Transformers & Equipment",
+  "Special Occupancies",
+  "Control Devices",
+  "Utilization Equipment",
+] as const;
+
+export type PsiCategory = (typeof PSI_CATEGORIES)[number];
+
+/** Scored questions per category on the real 100-question PSI exam. */
+export const PSI_CATEGORY_WEIGHTS: Record<PsiCategory, number> = {
+  "General Knowledge": 10,
+  "Services, Feeders & Branch Circuits": 16,
+  "Grounding & Bonding": 8,
+  "Conductors & Cables": 12,
+  "Raceways, Boxes & Panelboards": 10,
+  "Motors & Generators": 12,
+  "Transformers & Equipment": 12,
+  "Special Occupancies": 12,
+  "Control Devices": 8,
+  "Utilization Equipment": 8,
+};
+
 export interface NecQuestion {
   id: string;
   moduleId: string;
   article: string;
+  /** PSI content-outline category — drives mock-exam mix and score breakdown. */
+  category: PsiCategory;
   prompt: string;
   choices: string[];
   answerIndex: number;
@@ -34,4 +69,39 @@ export interface GlossaryTerm {
   term: string;
   definition: string;
   citation: string;
+}
+
+/* ---------------- Reference section data ---------------- */
+
+export interface RefQuickCard {
+  id: string;
+  title: string;
+  /** Plain-English how-to / rule summary, in our own words. */
+  body: string;
+  citation: string;
+}
+
+export interface RefTable {
+  id: string;
+  title: string;
+  citation: string;
+  /** Coverage note, e.g. "Most-used rows". */
+  note?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface RefWalkthrough {
+  id: string;
+  title: string;
+  citation: string;
+  intro: string;
+  steps: string[];
+  result: string;
+}
+
+export interface ReferenceData {
+  quickCards: RefQuickCard[];
+  tables: RefTable[];
+  walkthroughs: RefWalkthrough[];
 }

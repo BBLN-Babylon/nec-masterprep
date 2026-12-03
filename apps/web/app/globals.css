@@ -6,12 +6,51 @@ body {
   line-height: 1.5;
 }
 .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
-.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 16px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-.btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; min-height: 40px; }
 .btn.active, .btn.primary { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
 .trap { background: rgba(239, 68, 68, 0.14); border-left: 4px solid #ef4444; padding: 12px; border-radius: 6px; margin-top: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 input, select { background: #0f172a; color: #f8fafc; border: 1px solid #475569; padding: 8px 10px; border-radius: 6px; }
 .badge { display: inline-block; background: #334155; color: #fbbf24; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+/* Study stats strip */
+.statbar { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; color: #cbd5e1; }
+
+/* Answer choices (quiz + mock exam) */
+.choice { display: block; width: 100%; text-align: left; background: #0f172a; color: #f1f5f9; border: 1px solid #475569; border-radius: 10px; padding: 14px 16px; cursor: pointer; font-size: 16px; min-height: 52px; }
+.choice:hover:not(:disabled) { border-color: #f59e0b; }
+.choice:disabled { cursor: default; opacity: 0.9; }
+.choice.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); }
+.choice.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); }
+.choice.selected { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+
+/* Mock-exam question palette */
+.palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pbtn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 600; }
+.pbtn.answered { background: #334155; border-color: #64748b; }
+.pbtn.current { outline: 2px solid #f59e0b; }
+.pbtn.flagged { border-color: #ef4444; color: #fca5a5; }
+
+/* Reference tables */
+.rtable { border-collapse: collapse; width: 100%; font-size: 14px; }
+.rtable th, .rtable td { border: 1px solid #334155; padding: 6px 10px; text-align: left; white-space: nowrap; }
+.rtable th { background: #0f172a; color: #fbbf24; }
+.rtable tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.06); }
+
+details.card summary { cursor: pointer; font-size: 16px; }
+details.card summary:hover { color: #fbbf24; }
+
+/* Phone pass: bigger tap targets, tighter padding */
+@media (max-width: 640px) {
+  .container { padding: 14px; }
+  .card { padding: 14px; }
+  .btn { padding: 10px 14px; min-height: 46px; }
+  .choice { min-height: 56px; font-size: 15px; }
+  .statbar { gap: 10px; font-size: 13px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; }
+}

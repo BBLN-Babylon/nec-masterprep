@@ -1,196 +1,996 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { lessons, questions, articles } from "@nec/content";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  lessons,
+  questions,
+  articles,
+  glossary,
+  reference,
+  PSI_CATEGORY_WEIGHTS,
+  type NecQuestion,
+} from "@nec/content";
 import {
   scheduleCard,
   createInitialCardState,
+  autoGradeFromLatency,
+  buildDueQueue,
+  buildMockExam,
+  gradeExam,
+  shuffleChoices,
+  checkTypedAnswer,
   calcContinuousCircuitAmps,
   calcBoxFillCuIn,
+  calcVoltageDrop,
+  calcMotorSizing,
+  smallestStandardBox,
   type CardScheduleState,
   type SM2Rating,
+  type ExamGrade,
 } from "@nec/assessment";
+import { usePersistedState, recordAnswer, type PersistedState } from "../lib/storage";
+
+type Tab = "lessons" | "study" | "exam" | "reference" | "calcs" | "glossary";
+type StudyMode = "quiz" | "cards" | "typed";
+
+interface Served {
+  q: NecQuestion;
+  choices: string[];
+  correctIdx: number;
+  servedAt: number;
+}
+
+function serve(q: NecQuestion): Served {
+  const s = shuffleChoices(q);
+  return { q, choices: s.choices, correctIdx: s.shuffledAnswerIndex, servedAt: Date.now() };
+}
+
+const DAY_MS = 86_400_000;
 
 export default function HomePage() {
-  const [tab, setTab] = useState<"lessons" | "sm2" | "calcs" | "tables">("lessons");
-  const [examDate, setExamDate] = useState<string>("2027-02-15");
+  const [tab, setTab] = useState<Tab>("lessons");
+  const { state, setState, loaded } = usePersistedState();
+  const { examDate, schedules, history } = state;
 
-  // SM-2 Active Recall State
-  const [cardIndex, setCardIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const [typedMode, setTypedMode] = useState(false);
-  const [typedInput, setTypedInput] = useState("");
-  const [schedules, setSchedules] = useState<Record<string, CardScheduleState>>({});
-
-  // Calculator State
-  const [contAmps, setContAmps] = useState(48);
-  const [nonContAmps, setNonContAmps] = useState(0);
-  const [boxAwg, setBoxAwg] = useState<14 | 12 | 10 | 8 | 6>(12);
-  const [boxConductors, setBoxConductors] = useState(4);
-  const [boxYokes, setBoxYokes] = useState(1);
-
-  const currentQ = questions[cardIndex % questions.length];
-  const currentSchedule = schedules[currentQ.id] ?? createInitialCardState(currentQ.id);
-
-  function rateCurrent(rating: SM2Rating) {
-    const next = scheduleCard(currentSchedule, rating, examDate);
-    setSchedules((prev) => ({ ...prev, [currentQ.id]: next }));
-    setRevealed(false);
-    setTypedInput("");
-    setCardIndex((i) => (i + 1) % questions.length);
-  }
-
-  useEffect(() => {
-    if (tab !== "sm2") return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.target instanceof HTMLInputElement) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        setRevealed(true);
-      } else if (revealed && ["1", "2", "3", "4"].includes(e.key)) {
-        rateCurrent(Number(e.key) as SM2Rating);
-      }
+  const due = useMemo(
+    () => buildDueQueue(questions.map((q) => q.id), schedules),
+    [schedules]
+  );
+  const totals = useMemo(() => {
+    let attempts = 0;
+    let correct = 0;
+    for (const h of Object.values(history)) {
+      attempts += h.attempts;
+      correct += h.correct;
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [tab, revealed, cardIndex, examDate, schedules]);
+    return { attempts, correct };
+  }, [history]);
+  const daysToExam = Math.ceil(
+    (new Date(`${examDate}T12:00:00`).getTime() - Date.now()) / DAY_MS
+  );
 
   return (
     <main className="container">
       <header className="header">
         <div>
           <h1>⚡ NEC 2023 MasterPrep</h1>
-          <p style={{ color: "#94a3b8" }}>Ohio OCILB &amp; Journeyman Study Platform (SM-2 + Deadline Compression)</p>
+          <p style={{ color: "#94a3b8" }}>
+            Ohio OCILB &amp; Journeyman Study Platform — SM-2 spaced repetition, timed mock
+            exams, and a full NEC reference
+          </p>
         </div>
         <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 14, color: "#cbd5e1" }}>Target Exam Date:</span>
-          <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} />
+          <input
+            type="date"
+            value={examDate}
+            onChange={(e) =>
+              setState((p) => ({ ...p, examDate: e.target.value || p.examDate }))
+            }
+          />
         </label>
       </header>
 
+      <div className="statbar">
+        <span>
+          📅 <strong>{Number.isNaN(daysToExam) ? "—" : daysToExam}</strong> days to exam
+        </span>
+        <span>
+          🔁 <strong>{loaded ? due.dueCount : "…"}</strong> cards due today
+        </span>
+        <span>
+          🆕 <strong>{loaded ? due.newIds.length : "…"}</strong> new cards
+        </span>
+        <span>
+          🎯{" "}
+          <strong>
+            {totals.attempts ? Math.round((totals.correct / totals.attempts) * 100) : "—"}%
+          </strong>{" "}
+          all-time accuracy ({totals.attempts} answered)
+        </span>
+        {state.lastExam && (
+          <span>
+            📝 Last mock: <strong>{state.lastExam.percent}%</strong> (
+            {state.lastExam.passed ? "PASS" : "not yet"})
+          </span>
+        )}
+      </div>
+
       <nav className="tabs">
-        <button className={`btn ${tab === "lessons" ? "active" : ""}`} onClick={() => setTab("lessons")}>1. Lessons ({lessons.length})</button>
-        <button className={`btn ${tab === "sm2" ? "active" : ""}`} onClick={() => setTab("sm2")}>2. SM-2 Active Recall ({questions.length})</button>
-        <button className={`btn ${tab === "tables" ? "active" : ""}`} onClick={() => setTab("tables")}>3. NEC Reference Tables</button>
-        <button className={`btn ${tab === "calcs" ? "active" : ""}`} onClick={() => setTab("calcs")}>4. NEC Calculators</button>
+        <button className={`btn ${tab === "lessons" ? "active" : ""}`} onClick={() => setTab("lessons")}>
+          1. Lessons ({lessons.length})
+        </button>
+        <button className={`btn ${tab === "study" ? "active" : ""}`} onClick={() => setTab("study")}>
+          2. Study ({questions.length} Qs{loaded && due.dueCount ? ` · ${due.dueCount} due` : ""})
+        </button>
+        <button className={`btn ${tab === "exam" ? "active" : ""}`} onClick={() => setTab("exam")}>
+          3. Mock Exam
+        </button>
+        <button className={`btn ${tab === "reference" ? "active" : ""}`} onClick={() => setTab("reference")}>
+          4. Reference
+        </button>
+        <button className={`btn ${tab === "calcs" ? "active" : ""}`} onClick={() => setTab("calcs")}>
+          5. Calculators
+        </button>
+        <button className={`btn ${tab === "glossary" ? "active" : ""}`} onClick={() => setTab("glossary")}>
+          6. Glossary ({glossary.length})
+        </button>
       </nav>
 
-      {tab === "lessons" && (
-        <div>
-          {lessons.map((lesson) => (
-            <section className="card" key={lesson.id}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <h2>Module {lesson.number}: {lesson.title}</h2>
-                <span className="badge">Art. {lesson.articles.join(", ")}</span>
-              </div>
-              <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
-                {lesson.essentials.map((pt, idx) => <li key={idx} style={{ marginBottom: 4 }}>{pt}</li>)}
-              </ul>
-              <p style={{ color: "#93c5fd" }}><strong>Worked Example:</strong> {lesson.workedExample}</p>
-              <div className="trap"><strong>Exam Trap:</strong> {lesson.examTrap}</div>
-            </section>
-          ))}
-        </div>
+      {tab === "lessons" && <LessonsTab />}
+      {tab === "study" && (
+        <StudyTab
+          loaded={loaded}
+          examDate={examDate}
+          schedules={schedules}
+          applyGrade={(qid, next, correct) => {
+            setState((p) => {
+              const withSchedule = {
+                ...p,
+                schedules: { ...p.schedules, [qid]: next },
+              };
+              return correct === null ? withSchedule : recordAnswer(withSchedule, qid, correct);
+            });
+          }}
+        />
+      )}
+      {tab === "exam" && (
+        <ExamTab
+          onFinish={(summary, results) => {
+            setState((p) => {
+              let next: PersistedState = { ...p, lastExam: summary };
+              for (const r of results) next = recordAnswer(next, r.qid, r.correct);
+              return next;
+            });
+          }}
+        />
+      )}
+      {tab === "reference" && <ReferenceTab />}
+      {tab === "calcs" && <CalcsTab />}
+      {tab === "glossary" && <GlossaryTab />}
+    </main>
+  );
+}
+
+/* ---------------- Lessons ---------------- */
+
+function LessonsTab() {
+  const countByModule = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const q of questions) m.set(q.moduleId, (m.get(q.moduleId) ?? 0) + 1);
+    return m;
+  }, []);
+  return (
+    <div>
+      {lessons.map((lesson) => (
+        <section className="card" key={lesson.id}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
+            <h2>
+              Module {lesson.number}: {lesson.title}
+            </h2>
+            <span>
+              <span className="badge">Art. {lesson.articles.join(", ")}</span>{" "}
+              <span className="badge">{countByModule.get(lesson.id) ?? 0} questions</span>
+            </span>
+          </div>
+          <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
+            {lesson.essentials.map((pt, idx) => (
+              <li key={idx} style={{ marginBottom: 4 }}>
+                {pt}
+              </li>
+            ))}
+          </ul>
+          <p style={{ color: "#93c5fd" }}>
+            <strong>Worked Example:</strong> {lesson.workedExample}
+          </p>
+          <div className="trap">
+            <strong>Exam Trap:</strong> {lesson.examTrap}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- Glossary ---------------- */
+
+function GlossaryTab() {
+  const [query, setQuery] = useState("");
+  const terms = glossary.filter(
+    (g) =>
+      !query ||
+      g.term.toLowerCase().includes(query.toLowerCase()) ||
+      g.definition.toLowerCase().includes(query.toLowerCase())
+  );
+  return (
+    <div>
+      <input
+        placeholder="Search definitions…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        style={{ width: "100%", marginBottom: 16, padding: 12 }}
+      />
+      {terms.map((g) => (
+        <section className="card" key={g.id} style={{ padding: 14 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+            <strong>{g.term}</strong>
+            <span className="badge">{g.citation}</span>
+          </div>
+          <p style={{ color: "#cbd5e1", marginTop: 6 }}>{g.definition}</p>
+        </section>
+      ))}
+      {terms.length === 0 && <p style={{ color: "#94a3b8" }}>No terms match “{query}”.</p>}
+    </div>
+  );
+}
+
+/* ---------------- Study (quiz / flashcards / typed recall) ---------------- */
+
+function StudyTab({
+  loaded,
+  examDate,
+  schedules,
+  applyGrade,
+}: {
+  loaded: boolean;
+  examDate: string;
+  schedules: Record<string, CardScheduleState>;
+  applyGrade: (qid: string, next: CardScheduleState, correct: boolean | null) => void;
+}) {
+  const [mode, setMode] = useState<StudyMode>("quiz");
+  const [queue, setQueue] = useState<string[] | null>(null);
+  const [pos, setPos] = useState(0);
+  const [served, setServed] = useState<Served | null>(null);
+  const [phase, setPhase] = useState<"answering" | "feedback">("answering");
+  const [selected, setSelected] = useState<number | null>(null);
+  const [typedInput, setTypedInput] = useState("");
+  const [typedCorrect, setTypedCorrect] = useState<boolean | null>(null);
+  const [session, setSession] = useState({ answered: 0, correct: 0 });
+  const pendingRating = useRef<SM2Rating>(3);
+
+  const questionById = useMemo(() => new Map(questions.map((q) => [q.id, q])), []);
+
+  function buildQueue(from: Record<string, CardScheduleState>): string[] {
+    const dq = buildDueQueue(questions.map((q) => q.id), from);
+    if (dq.orderedIds.length > 0) return dq.orderedIds;
+    // Everything is scheduled in the future: review earliest-due first.
+    return questions
+      .map((q) => q.id)
+      .sort((a, b) => (from[a]?.dueDate ?? 0) - (from[b]?.dueDate ?? 0));
+  }
+
+  function startSession(from: Record<string, CardScheduleState>) {
+    const ids = buildQueue(from);
+    setQueue(ids);
+    setPos(0);
+    setSession({ answered: 0, correct: 0 });
+    present(ids, 0);
+  }
+
+  function present(ids: string[], index: number) {
+    const q = questionById.get(ids[index]);
+    if (!q) {
+      setServed(null);
+      return;
+    }
+    setServed(serve(q));
+    setPhase("answering");
+    setSelected(null);
+    setTypedInput("");
+    setTypedCorrect(null);
+  }
+
+  useEffect(() => {
+    if (loaded && queue === null) startSession(schedules);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+
+  function gradeAndNext(rating: SM2Rating, correct: boolean | null) {
+    if (!served || !queue) return;
+    const current = schedules[served.q.id] ?? createInitialCardState(served.q.id);
+    const next = scheduleCard(current, rating, examDate);
+    applyGrade(served.q.id, next, correct);
+    if (correct !== null) {
+      setSession((s) => ({
+        answered: s.answered + 1,
+        correct: s.correct + (correct ? 1 : 0),
+      }));
+    }
+    const nextPos = pos + 1;
+    setPos(nextPos);
+    if (nextPos < queue.length) present(queue, nextPos);
+    else setServed(null);
+  }
+
+  function pickChoice(idx: number) {
+    if (!served || phase !== "answering") return;
+    const correct = idx === served.correctIdx;
+    const elapsed = (Date.now() - served.servedAt) / 1000;
+    pendingRating.current = autoGradeFromLatency(correct, elapsed);
+    setSelected(idx);
+    setPhase("feedback");
+  }
+
+  function checkTyped() {
+    if (!served || phase !== "answering") return;
+    const correct = checkTypedAnswer(typedInput, served.q.typedAnswer);
+    const elapsed = (Date.now() - served.servedAt) / 1000;
+    pendingRating.current = autoGradeFromLatency(correct, elapsed);
+    setTypedCorrect(correct);
+    setPhase("feedback");
+  }
+
+  // Keyboard: Space reveals in card mode; 1–4 pick answers / rate recall.
+  useEffect(() => {
+    if (!served) return;
+    function onKey(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return;
+      if (mode === "cards") {
+        if (e.code === "Space" && phase === "answering") {
+          e.preventDefault();
+          setPhase("feedback");
+        } else if (phase === "feedback" && ["1", "2", "3", "4"].includes(e.key)) {
+          gradeAndNext(Number(e.key) as SM2Rating, null);
+        }
+      } else if (mode === "quiz" && phase === "answering" && ["1", "2", "3", "4"].includes(e.key)) {
+        pickChoice(Number(e.key) - 1);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  if (!loaded) return <p style={{ color: "#94a3b8" }}>Loading your saved progress…</p>;
+
+  const dueCount = queue
+    ? queue.filter((id) => !schedules[id] || schedules[id].dueDate <= Date.now()).length
+    : 0;
+
+  return (
+    <div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+        <button className={`btn ${mode === "quiz" ? "active" : ""}`} onClick={() => setMode("quiz")}>
+          Quiz (pick the answer)
+        </button>
+        <button className={`btn ${mode === "cards" ? "active" : ""}`} onClick={() => setMode("cards")}>
+          Flashcards (self-grade)
+        </button>
+        <button className={`btn ${mode === "typed" ? "active" : ""}`} onClick={() => setMode("typed")}>
+          Typed Recall (checked)
+        </button>
+        <button className="btn" onClick={() => startSession(schedules)}>
+          ↻ New session
+        </button>
+      </div>
+
+      {queue && (
+        <p style={{ color: "#94a3b8", marginBottom: 12 }}>
+          {served ? (
+            <>
+              Card {pos + 1} of {queue.length} · session: {session.answered} answered,{" "}
+              {session.correct} correct
+              {session.answered ? ` (${Math.round((session.correct / session.answered) * 100)}%)` : ""}
+            </>
+          ) : (
+            <>Session complete — {session.answered} answered, {session.correct} correct.</>
+          )}
+        </p>
       )}
 
-      {tab === "sm2" && (
+      {!served && queue && (
         <section className="card">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-            <span className="badge">{currentQ.citation}</span>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14 }}>
-              <input type="checkbox" checked={typedMode} onChange={(e) => setTypedMode(e.target.checked)} />
-              Typed-Recall Mode
-            </label>
-          </div>
-          <h2 style={{ marginBottom: 16 }}>{currentQ.prompt}</h2>
+          <h2 style={{ marginBottom: 8 }}>🎉 Queue cleared</h2>
+          <p style={{ color: "#cbd5e1", marginBottom: 12 }}>
+            You worked through every due and new card in this session. Reviews will reappear here
+            as their SM-2 due dates arrive ({dueCount} currently due).
+          </p>
+          <button className="btn primary" onClick={() => startSession(schedules)}>
+            Study again (earliest-due first)
+          </button>
+        </section>
+      )}
 
-          {typedMode && !revealed && (
-            <div style={{ marginBottom: 16, display: "flex", gap: 8 }}>
-              <input
-                placeholder="Type key number or term..."
-                value={typedInput}
-                onChange={(e) => setTypedInput(e.target.value)}
-                style={{ flex: 1 }}
-              />
-              <button className="btn primary" onClick={() => setRevealed(true)}>Check Answer</button>
+      {served && (
+        <section className="card">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, gap: 8, flexWrap: "wrap" }}>
+            <span className="badge">{served.q.citation}</span>
+            <span className="badge">{served.q.category}</span>
+            <span style={{ fontSize: 13, color: "#94a3b8" }}>
+              Interval: {(schedules[served.q.id] ?? createInitialCardState(served.q.id)).interval}d ·
+              Ease: {(schedules[served.q.id] ?? createInitialCardState(served.q.id)).efactor}
+            </span>
+          </div>
+          <h2 style={{ marginBottom: 16 }}>{served.q.prompt}</h2>
+
+          {mode === "quiz" && (
+            <div style={{ display: "grid", gap: 8 }}>
+              {served.choices.map((choice, idx) => {
+                let cls = "choice";
+                if (phase === "feedback") {
+                  if (idx === served.correctIdx) cls += " correct";
+                  else if (idx === selected) cls += " wrong";
+                }
+                return (
+                  <button key={idx} className={cls} onClick={() => pickChoice(idx)} disabled={phase === "feedback"}>
+                    <strong>{idx + 1}.</strong> {choice}
+                  </button>
+                );
+              })}
             </div>
           )}
 
-          {!revealed ? (
-            <button className="btn primary" onClick={() => setRevealed(true)}>Reveal Answer (Space)</button>
-          ) : (
-            <div>
-              <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700, marginBottom: 8 }}>
-                Answer: {currentQ.choices[currentQ.answerIndex]}
-              </p>
-              <p style={{ color: "#cbd5e1", marginBottom: 16 }}>{currentQ.explanation}</p>
-              <p style={{ fontSize: 13, color: "#94a3b8", marginBottom: 10 }}>
-                Current Interval: {currentSchedule.interval}d | Ease: {currentSchedule.efactor} — Rate recall (Hotkeys 1–4):
-              </p>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <button className="btn" onClick={() => rateCurrent(1)}>1. Again</button>
-                <button className="btn" onClick={() => rateCurrent(2)}>2. Hard</button>
-                <button className="btn primary" onClick={() => rateCurrent(3)}>3. Good</button>
-                <button className="btn" onClick={() => rateCurrent(4)}>4. Easy</button>
-              </div>
+          {mode === "typed" && phase === "answering" && (
+            <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+              <input
+                placeholder="Type the key number or term…"
+                value={typedInput}
+                onChange={(e) => setTypedInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && checkTyped()}
+                style={{ flex: 1, padding: 12 }}
+              />
+              <button className="btn primary" onClick={checkTyped}>
+                Check Answer
+              </button>
+            </div>
+          )}
+
+          {mode === "typed" && phase === "feedback" && (
+            <p style={{ fontSize: 18, fontWeight: 700, color: typedCorrect ? "#4ade80" : "#f87171" }}>
+              {typedCorrect ? "✓ Correct" : `✗ Not quite — expected: ${served.q.typedAnswer}`}
+            </p>
+          )}
+
+          {mode === "cards" && phase === "answering" && (
+            <button className="btn primary" onClick={() => setPhase("feedback")}>
+              Reveal Answer (Space)
+            </button>
+          )}
+
+          {phase === "feedback" && (
+            <div style={{ marginTop: 16 }}>
+              {mode !== "typed" && (
+                <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700, marginBottom: 8 }}>
+                  Answer: {served.q.choices[served.q.answerIndex]}
+                </p>
+              )}
+              <p style={{ color: "#cbd5e1", marginBottom: 16 }}>{served.q.explanation}</p>
+              {mode === "cards" ? (
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <span style={{ alignSelf: "center", color: "#94a3b8", fontSize: 14 }}>
+                    Rate recall (keys 1–4):
+                  </span>
+                  <button className="btn" onClick={() => gradeAndNext(1, null)}>1. Again</button>
+                  <button className="btn" onClick={() => gradeAndNext(2, null)}>2. Hard</button>
+                  <button className="btn primary" onClick={() => gradeAndNext(3, null)}>3. Good</button>
+                  <button className="btn" onClick={() => gradeAndNext(4, null)}>4. Easy</button>
+                </div>
+              ) : (
+                <button
+                  className="btn primary"
+                  onClick={() =>
+                    gradeAndNext(
+                      pendingRating.current,
+                      mode === "quiz" ? selected === served.correctIdx : typedCorrect ?? false
+                    )
+                  }
+                >
+                  Next question →
+                </button>
+              )}
             </div>
           )}
         </section>
       )}
+    </div>
+  );
+}
 
-      {tab === "tables" && (
-        <div className="grid">
-          {articles.map((art) => (
-            <section className="card" key={art.article}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <h3>Article {art.article}</h3>
-                <span className="badge">{art.examWeight}</span>
-              </div>
-              <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 12 }}>{art.title}</p>
-              {art.keyNumbers.map((kn, idx) => (
-                <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
-                  <strong>{kn.label}:</strong> <span style={{ color: "#fbbf24" }}>{kn.value}</span>
-                </div>
+/* ---------------- Mock Exam ---------------- */
+
+interface ExamItem {
+  q: NecQuestion;
+  choices: string[];
+  correctIdx: number;
+}
+
+function ExamTab({
+  onFinish,
+}: {
+  onFinish: (
+    summary: { at: number; total: number; correct: number; percent: number; passed: boolean },
+    results: { qid: string; correct: boolean }[]
+  ) => void;
+}) {
+  const [count, setCount] = useState(100);
+  const [items, setItems] = useState<ExamItem[] | null>(null);
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [flags, setFlags] = useState<Record<number, boolean>>({});
+  const [idx, setIdx] = useState(0);
+  const [endsAt, setEndsAt] = useState(0);
+  const [nowTs, setNowTs] = useState(Date.now());
+  const [grade, setGrade] = useState<ExamGrade | null>(null);
+  const [missed, setMissed] = useState<number[]>([]);
+
+  const running = items !== null && grade === null;
+  const remaining = Math.max(0, Math.floor((endsAt - nowTs) / 1000));
+
+  function start() {
+    const bank = buildMockExam(questions, count, PSI_CATEGORY_WEIGHTS);
+    setItems(bank.map((q) => serve(q)));
+    setAnswers({});
+    setFlags({});
+    setIdx(0);
+    setGrade(null);
+    setMissed([]);
+    setEndsAt(Date.now() + count * 2.4 * 60 * 1000); // 4 hours per 100 questions
+    setNowTs(Date.now());
+  }
+
+  function submit() {
+    if (!items) return;
+    const entries = items.map((item, i) => ({
+      question: item.q,
+      correct: answers[i] === item.correctIdx,
+    }));
+    const g = gradeExam(entries);
+    setGrade(g);
+    setMissed(items.map((_, i) => i).filter((i) => answers[i] !== items[i].correctIdx));
+    onFinish(
+      { at: Date.now(), total: g.total, correct: g.correct, percent: g.percent, passed: g.passed },
+      entries.map((e) => ({ qid: e.question.id, correct: e.correct }))
+    );
+  }
+
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setNowTs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+
+  useEffect(() => {
+    if (running && endsAt && nowTs >= endsAt) submit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nowTs, running]);
+
+  if (!items) {
+    return (
+      <section className="card">
+        <h2 style={{ marginBottom: 8 }}>Timed Mock Exam</h2>
+        <p style={{ color: "#cbd5e1", marginBottom: 12 }}>
+          Built like the real PSI exam: questions mixed across all ten content categories in exam
+          proportions, 70% to pass, 2.4 minutes per question (100 questions = 4 hours). The real
+          exam also includes 10 unscored pretest items inside the same 4 hours.
+        </p>
+        {questions.length < 100 && (
+          <p style={{ color: "#fbbf24", marginBottom: 12 }}>
+            ⚠ The bank currently has {questions.length} questions, so longer exams repeat
+            questions to reach full length. As the bank grows past 100, repeats disappear.
+          </p>
+        )}
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <label>
+            Length:{" "}
+            <select value={count} onChange={(e) => setCount(Number(e.target.value))}>
+              <option value={25}>25 questions (1 hr)</option>
+              <option value={50}>50 questions (2 hrs)</option>
+              <option value={100}>100 questions (4 hrs)</option>
+            </select>
+          </label>
+          <button className="btn primary" onClick={start}>
+            Start exam
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  if (grade) {
+    return (
+      <div>
+        <section className="card">
+          <h2 style={{ marginBottom: 8 }}>
+            {grade.passed ? "✅ PASS" : "❌ Not yet"} — {grade.percent}% ({grade.correct}/
+            {grade.total})
+          </h2>
+          <p style={{ color: "#cbd5e1" }}>
+            The Ohio exam requires 70%. {grade.passed ? "Nice work." : "Review the misses below — they are your study list."}
+          </p>
+          <h3 style={{ margin: "16px 0 8px" }}>Score by category (weakest first)</h3>
+          <table className="rtable">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Correct</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {grade.byCategory.map((c) => (
+                <tr key={c.category}>
+                  <td>{c.category}</td>
+                  <td>
+                    {c.correct}/{c.total}
+                  </td>
+                  <td style={{ color: c.percent >= 70 ? "#4ade80" : "#f87171" }}>{c.percent}%</td>
+                </tr>
               ))}
-            </section>
+            </tbody>
+          </table>
+          <button className="btn primary" style={{ marginTop: 16 }} onClick={() => setItems(null)}>
+            Back to exam setup
+          </button>
+        </section>
+        {missed.length > 0 && (
+          <section className="card">
+            <h3 style={{ marginBottom: 12 }}>Missed questions ({missed.length})</h3>
+            {missed.map((i) => (
+              <div key={i} style={{ borderTop: "1px solid #334155", padding: "10px 0" }}>
+                <p style={{ marginBottom: 4 }}>
+                  <strong>Q{i + 1}.</strong> {items[i].q.prompt}
+                </p>
+                <p style={{ color: "#f87171", fontSize: 14 }}>
+                  You picked:{" "}
+                  {answers[i] !== undefined ? items[i].choices[answers[i]] : "(no answer)"}
+                </p>
+                <p style={{ color: "#4ade80", fontSize: 14 }}>
+                  Correct: {items[i].q.choices[items[i].q.answerIndex]} — {items[i].q.citation}
+                </p>
+                <p style={{ color: "#cbd5e1", fontSize: 14 }}>{items[i].q.explanation}</p>
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  const item = items[idx];
+  const hh = Math.floor(remaining / 3600);
+  const mm = Math.floor((remaining % 3600) / 60);
+  const ss = remaining % 60;
+
+  return (
+    <div>
+      <div className="statbar" style={{ marginBottom: 16 }}>
+        <span>
+          ⏱ <strong style={{ color: remaining < 600 ? "#f87171" : undefined }}>
+            {hh}:{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}
+          </strong>
+        </span>
+        <span>
+          Question <strong>{idx + 1}</strong> of {items.length}
+        </span>
+        <span>
+          Answered: <strong>{Object.keys(answers).length}</strong> · Flagged:{" "}
+          <strong>{Object.values(flags).filter(Boolean).length}</strong>
+        </span>
+        <button className="btn primary" onClick={submit}>
+          Submit exam
+        </button>
+      </div>
+
+      <section className="card">
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, gap: 8, flexWrap: "wrap" }}>
+          <span className="badge">{item.q.citation}</span>
+          <span className="badge">{item.q.category}</span>
+          <button className="btn" onClick={() => setFlags((f) => ({ ...f, [idx]: !f[idx] }))}>
+            {flags[idx] ? "🚩 Flagged" : "⚑ Flag for review"}
+          </button>
+        </div>
+        <h2 style={{ marginBottom: 16 }}>{item.q.prompt}</h2>
+        <div style={{ display: "grid", gap: 8 }}>
+          {item.choices.map((choice, ci) => (
+            <button
+              key={ci}
+              className={`choice ${answers[idx] === ci ? "selected" : ""}`}
+              onClick={() => setAnswers((a) => ({ ...a, [idx]: ci }))}
+            >
+              <strong>{String.fromCharCode(65 + ci)}.</strong> {choice}
+            </button>
           ))}
         </div>
-      )}
-
-      {tab === "calcs" && (
-        <div className="grid">
-          <section className="card">
-            <h3>Continuous Load Sizing (125% / 100%)</h3>
-            <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-              <label>Continuous Amps: <input type="number" value={contAmps} onChange={(e) => setContAmps(Number(e.target.value))} /></label>
-              <label>Non-Continuous Amps: <input type="number" value={nonContAmps} onChange={(e) => setNonContAmps(Number(e.target.value))} /></label>
-              <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
-                Minimum Circuit Rating: {calcContinuousCircuitAmps(contAmps, nonContAmps)} A
-              </p>
-            </div>
-          </section>
-
-          <section className="card">
-            <h3>Box Fill Volume (Table 314.16(B))</h3>
-            <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-              <label>
-                Conductor AWG:
-                <select value={boxAwg} onChange={(e) => setBoxAwg(Number(e.target.value) as 14 | 12 | 10 | 8 | 6)}>
-                  <option value={14}>14 AWG (2.00 cu in.)</option>
-                  <option value={12}>12 AWG (2.25 cu in.)</option>
-                  <option value={10}>10 AWG (2.50 cu in.)</option>
-                  <option value={8}>8 AWG (3.00 cu in.)</option>
-                </select>
-              </label>
-              <label>Conductors: <input type="number" value={boxConductors} onChange={(e) => setBoxConductors(Number(e.target.value))} /></label>
-              <label>Device Yokes (x2): <input type="number" value={boxYokes} onChange={(e) => setBoxYokes(Number(e.target.value))} /></label>
-              <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
-                Min Box Volume (incl. EGC): {calcBoxFillCuIn({ awg: boxAwg, conductors: boxConductors, deviceYokes: boxYokes, hasInternalClamps: false, hasEquipmentGrounds: true })} cu in.
-              </p>
-            </div>
-          </section>
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 16 }}>
+          <button className="btn" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>
+            ← Previous
+          </button>
+          <button className="btn" disabled={idx === items.length - 1} onClick={() => setIdx(idx + 1)}>
+            Next →
+          </button>
         </div>
+      </section>
+
+      <div className="palette">
+        {items.map((_, i) => (
+          <button
+            key={i}
+            className={`pbtn ${i === idx ? "current" : ""} ${answers[i] !== undefined ? "answered" : ""} ${flags[i] ? "flagged" : ""}`}
+            onClick={() => setIdx(i)}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Reference ---------------- */
+
+function matches(query: string, ...texts: (string | string[])[]): boolean {
+  if (!query) return true;
+  const hay = texts.flat().join(" ").toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) => hay.includes(word));
+}
+
+function ReferenceTab() {
+  const [query, setQuery] = useState("");
+  const cards = reference.quickCards.filter((c) => matches(query, c.title, c.body, c.citation));
+  const tables = reference.tables.filter((t) =>
+    matches(query, t.title, t.citation, t.columns, t.rows.flat())
+  );
+  const walks = reference.walkthroughs.filter((w) =>
+    matches(query, w.title, w.intro, w.steps, w.result, w.citation)
+  );
+  const arts = articles.filter((a) =>
+    matches(query, a.article, a.title, a.summary, a.keyNumbers.map((k) => `${k.label} ${k.value}`))
+  );
+
+  return (
+    <div>
+      <input
+        placeholder="Search the reference — try “250.122”, “ampacity”, “box fill”, “motor”…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        style={{ width: "100%", marginBottom: 20, padding: 12, fontSize: 16 }}
+      />
+
+      <h2 style={{ marginBottom: 12 }}>⚡ Field Quick-Cards ({cards.length})</h2>
+      <div className="grid" style={{ marginBottom: 28 }}>
+        {cards.map((c) => (
+          <section className="card" key={c.id} style={{ marginBottom: 0 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+              <h3>{c.title}</h3>
+              <span className="badge">{c.citation}</span>
+            </div>
+            <p style={{ color: "#cbd5e1", fontSize: 14 }}>{c.body}</p>
+          </section>
+        ))}
+      </div>
+
+      <h2 style={{ marginBottom: 12 }}>📊 Working Tables ({tables.length})</h2>
+      {tables.map((t) => (
+        <details className="card" key={t.id} open={!!query}>
+          <summary>
+            <strong>{t.title}</strong> <span className="badge">{t.citation}</span>
+          </summary>
+          {t.note && <p style={{ color: "#94a3b8", fontSize: 13, margin: "8px 0" }}>{t.note}</p>}
+          <div style={{ overflowX: "auto" }}>
+            <table className="rtable">
+              <thead>
+                <tr>
+                  {t.columns.map((col) => (
+                    <th key={col}>{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.rows.map((row, ri) => (
+                  <tr key={ri}>
+                    {row.map((cell, ci) => (
+                      <td key={ci}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
+
+      <h2 style={{ margin: "28px 0 12px" }}>🧮 Calculation Walk-Throughs ({walks.length})</h2>
+      {walks.map((w) => (
+        <details className="card" key={w.id} open={!!query}>
+          <summary>
+            <strong>{w.title}</strong> <span className="badge">{w.citation}</span>
+          </summary>
+          <p style={{ color: "#cbd5e1", margin: "10px 0" }}>{w.intro}</p>
+          <ol style={{ paddingLeft: 22, color: "#e2e8f0" }}>
+            {w.steps.map((s, i) => (
+              <li key={i} style={{ marginBottom: 6 }}>
+                {s}
+              </li>
+            ))}
+          </ol>
+          <p style={{ color: "#4ade80", fontWeight: 600, marginTop: 10 }}>{w.result}</p>
+        </details>
+      ))}
+
+      <h2 style={{ margin: "28px 0 12px" }}>📖 Article Summaries ({arts.length})</h2>
+      <div className="grid">
+        {arts.map((art) => (
+          <section className="card" key={art.article} style={{ marginBottom: 0 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8 }}>
+              <h3>Article {art.article}</h3>
+              <span className="badge">{art.examWeight}</span>
+            </div>
+            <p style={{ color: "#fbbf24", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
+            <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 10 }}>{art.summary}</p>
+            {art.keyNumbers.map((kn, idx) => (
+              <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
+                <strong>{kn.label}:</strong> <span style={{ color: "#fbbf24" }}>{kn.value}</span>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+      {cards.length + tables.length + walks.length + arts.length === 0 && (
+        <p style={{ color: "#94a3b8" }}>Nothing in the reference matches “{query}”.</p>
       )}
-    </main>
+    </div>
+  );
+}
+
+/* ---------------- Calculators ---------------- */
+
+const CM_BY_AWG: Record<string, number> = {
+  "14": 4110, "12": 6530, "10": 10380, "8": 16510, "6": 26240, "4": 41740,
+  "3": 52620, "2": 66360, "1/0": 105600, "2/0": 133100, "3/0": 167800, "4/0": 211600,
+};
+
+function CalcsTab() {
+  const [contAmps, setContAmps] = useState(48);
+  const [nonContAmps, setNonContAmps] = useState(0);
+  const [boxAwg, setBoxAwg] = useState<14 | 12 | 10 | 8 | 6>(12);
+  const [boxConductors, setBoxConductors] = useState(4);
+  const [boxYokes, setBoxYokes] = useState(1);
+  const [boxClamps, setBoxClamps] = useState(false);
+  const [vdPhase, setVdPhase] = useState<1 | 3>(1);
+  const [vdMaterial, setVdMaterial] = useState<"copper" | "aluminum">("copper");
+  const [vdAmps, setVdAmps] = useState(16);
+  const [vdFeet, setVdFeet] = useState(150);
+  const [vdAwg, setVdAwg] = useState("6");
+  const [vdVolts, setVdVolts] = useState(120);
+  const [motorFlc, setMotorFlc] = useState(28);
+  const [motorFla, setMotorFla] = useState(26);
+  const [motorSf, setMotorSf] = useState(1.15);
+
+  const boxVol = calcBoxFillCuIn({
+    awg: boxAwg,
+    conductors: boxConductors,
+    deviceYokes: boxYokes,
+    hasInternalClamps: boxClamps,
+    hasEquipmentGrounds: true,
+  });
+  const box = smallestStandardBox(boxVol);
+  const vd = calcVoltageDrop({
+    phase: vdPhase,
+    material: vdMaterial,
+    currentAmps: vdAmps,
+    lengthFeet: vdFeet,
+    circularMils: CM_BY_AWG[vdAwg],
+    systemVoltage: vdVolts,
+  });
+  const motor = calcMotorSizing(motorFlc, motorFla, motorSf);
+
+  return (
+    <div className="grid">
+      <section className="card" style={{ marginBottom: 0 }}>
+        <h3>Continuous Load Sizing (125% / 100%)</h3>
+        <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+          <label>Continuous Amps: <input type="number" value={contAmps} onChange={(e) => setContAmps(Number(e.target.value))} /></label>
+          <label>Non-Continuous Amps: <input type="number" value={nonContAmps} onChange={(e) => setNonContAmps(Number(e.target.value))} /></label>
+          <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
+            Minimum Circuit Rating: {calcContinuousCircuitAmps(contAmps, nonContAmps)} A
+          </p>
+        </div>
+      </section>
+
+      <section className="card" style={{ marginBottom: 0 }}>
+        <h3>Box Fill (314.16) — with a real box answer</h3>
+        <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+          <label>
+            Conductor AWG:{" "}
+            <select value={boxAwg} onChange={(e) => setBoxAwg(Number(e.target.value) as 14 | 12 | 10 | 8 | 6)}>
+              <option value={14}>14 AWG (2.00 cu in.)</option>
+              <option value={12}>12 AWG (2.25 cu in.)</option>
+              <option value={10}>10 AWG (2.50 cu in.)</option>
+              <option value={8}>8 AWG (3.00 cu in.)</option>
+              <option value={6}>6 AWG (5.00 cu in.)</option>
+            </select>
+          </label>
+          <label>Conductors: <input type="number" value={boxConductors} onChange={(e) => setBoxConductors(Number(e.target.value))} /></label>
+          <label>Device Yokes (×2 each): <input type="number" value={boxYokes} onChange={(e) => setBoxYokes(Number(e.target.value))} /></label>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input type="checkbox" checked={boxClamps} onChange={(e) => setBoxClamps(e.target.checked)} />
+            Internal cable clamps present (counts as 1)
+          </label>
+          <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
+            Required Volume: {boxVol} cu in.
+          </p>
+          <p style={{ color: "#cbd5e1" }}>
+            {box
+              ? `Smallest standard box that fits: ${box.label} (${box.cuIn} cu in.)`
+              : "Larger than the common boxes listed — use a bigger enclosure or split the box."}
+          </p>
+        </div>
+      </section>
+
+      <section className="card" style={{ marginBottom: 0 }}>
+        <h3>Voltage Drop</h3>
+        <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+          <label>
+            System:{" "}
+            <select value={vdPhase} onChange={(e) => setVdPhase(Number(e.target.value) as 1 | 3)}>
+              <option value={1}>Single-phase</option>
+              <option value={3}>Three-phase</option>
+            </select>{" "}
+            <select value={vdMaterial} onChange={(e) => setVdMaterial(e.target.value as "copper" | "aluminum")}>
+              <option value="copper">Copper (K=12.9)</option>
+              <option value="aluminum">Aluminum (K=21.2)</option>
+            </select>
+          </label>
+          <label>Load (A): <input type="number" value={vdAmps} onChange={(e) => setVdAmps(Number(e.target.value))} /></label>
+          <label>One-way length (ft): <input type="number" value={vdFeet} onChange={(e) => setVdFeet(Number(e.target.value))} /></label>
+          <label>
+            Conductor:{" "}
+            <select value={vdAwg} onChange={(e) => setVdAwg(e.target.value)}>
+              {Object.keys(CM_BY_AWG).map((a) => (
+                <option key={a} value={a}>{a} AWG</option>
+              ))}
+            </select>
+          </label>
+          <label>System voltage: <input type="number" value={vdVolts} onChange={(e) => setVdVolts(Number(e.target.value))} /></label>
+          <p style={{ fontSize: 18, fontWeight: 700, color: vd.passesBranch3Percent ? "#4ade80" : "#f87171" }}>
+            Drop: {vd.voltsDropped} V ({vd.percentDrop}%) — {vd.passesBranch3Percent ? "within the 3% branch-circuit target" : "over the 3% branch-circuit target"}
+          </p>
+        </div>
+      </section>
+
+      <section className="card" style={{ marginBottom: 0 }}>
+        <h3>Motor Sizing (Article 430)</h3>
+        <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+          <label>Table FLC (A): <input type="number" value={motorFlc} onChange={(e) => setMotorFlc(Number(e.target.value))} /></label>
+          <label>Nameplate FLA (A): <input type="number" value={motorFla} onChange={(e) => setMotorFla(Number(e.target.value))} /></label>
+          <label>Service Factor: <input type="number" step="0.01" value={motorSf} onChange={(e) => setMotorSf(Number(e.target.value))} /></label>
+          <p style={{ color: "#cbd5e1" }}>
+            Conductors ≥ <strong style={{ color: "#4ade80" }}>{motor.minConductorAmps} A</strong> (125% of FLC)
+            <br />
+            Overloads ≤ <strong style={{ color: "#4ade80" }}>{motor.maxOverloadAmps} A</strong> ({motorSf >= 1.15 ? "125%" : "115%"} of nameplate FLA)
+            <br />
+            Max inverse-time breaker: <strong style={{ color: "#4ade80" }}>{motor.maxInverseTimeBreakerAmps} A</strong> (250% of FLC)
+            <br />
+            Max dual-element fuse: <strong style={{ color: "#4ade80" }}>{motor.maxDualElementFuseAmps} A</strong> (175% of FLC)
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
