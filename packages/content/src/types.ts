@@ -105,3 +105,20 @@ export interface ReferenceData {
   tables: RefTable[];
   walkthroughs: RefWalkthrough[];
 }
+
+/**
+ * "Code wording" callout: a SHORT verbatim excerpt of one operative NEC rule
+ * (one to two sentences maximum — the load-bearing phrase an exam question
+ * turns on), with citation and an original-wording note. Full text is read in
+ * NFPA's free official online access, linked from the UI. The NEC is
+ * NFPA-copyrighted, so excerpts are kept deliberately minimal.
+ */
+export interface CodeWordingEntry {
+  id: string;
+  /** NEC section, e.g. "210.52" or "430.6(A)(1)". Root article = text before the first ".". */
+  section: string;
+  title: string;
+  excerpt: string;
+  /** Original-wording explanation of why the phrase matters / the trap it sets. */
+  note: string;
+}
