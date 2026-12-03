@@ -20,7 +20,8 @@ export interface ExamSummary {
 
 export interface PersistedState {
   version: 2;
-  examDate: string;
+  /** ISO date (YYYY-MM-DD) once Pete books the exam; null = no date set yet. */
+  examDate: string | null;
   schedules: Record<string, CardScheduleState>;
   history: Record<string, AnswerRecord>;
   lastExam: ExamSummary | null;
@@ -28,9 +29,13 @@ export interface PersistedState {
 
 export const STORAGE_KEY = "nec-masterprep:v2";
 
+/** The Phase 1 hard-coded default. Pete never set a date, so a stored value
+ *  equal to this is the old default being carried along, not a real booking. */
+const LEGACY_DEFAULT_EXAM_DATE = "2027-02-15";
+
 export const DEFAULT_STATE: PersistedState = {
   version: 2,
-  examDate: "2027-02-15",
+  examDate: null,
   schedules: {},
   history: {},
   lastExam: null,
@@ -52,7 +57,9 @@ export function usePersistedState() {
       if (raw) {
         const parsed = JSON.parse(raw) as PersistedState;
         if (parsed && parsed.version === 2) {
-          setState({ ...DEFAULT_STATE, ...parsed });
+          const merged = { ...DEFAULT_STATE, ...parsed };
+          if (merged.examDate === LEGACY_DEFAULT_EXAM_DATE) merged.examDate = null;
+          setState(merged);
         }
       }
     } catch {

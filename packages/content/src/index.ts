@@ -12,6 +12,7 @@ import type {
 } from "./types";
 
 export * from "./types";
+export * from "./refs";
 
 export const articles: NecArticle[] = articlesJson;
 export const lessons: NecLesson[] = lessonsJson;

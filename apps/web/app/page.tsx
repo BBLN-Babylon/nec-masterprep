@@ -7,6 +7,9 @@ import {
   articles,
   glossary,
   reference,
+  codeWordingForArticle,
+  codeWordingForQuestion,
+  findTableIds,
   PSI_CATEGORY_WEIGHTS,
   type NecQuestion,
 } from "@nec/content";
@@ -29,6 +32,14 @@ import {
   type ExamGrade,
 } from "@nec/assessment";
 import { usePersistedState, recordAnswer, type PersistedState } from "../lib/storage";
+import {
+  RichText,
+  CodeWordingCallout,
+  findArticleEntry,
+  refDomId,
+  type GoRef,
+  type RefTarget,
+} from "./reflink";
 
 type Tab = "lessons" | "study" | "exam" | "reference" | "calcs" | "glossary";
 type StudyMode = "quiz" | "cards" | "typed";
@@ -49,8 +60,15 @@ const DAY_MS = 86_400_000;
 
 export default function HomePage() {
   const [tab, setTab] = useState<Tab>("lessons");
+  const [refTarget, setRefTarget] = useState<RefTarget | null>(null);
   const { state, setState, loaded } = usePersistedState();
   const { examDate, schedules, history } = state;
+
+  /** Deep link into the Reference tab: switch tabs and land on one entry. */
+  const goRef: GoRef = (kind, id) => {
+    setTab("reference");
+    setRefTarget({ kind, id, nonce: Date.now() });
+  };
 
   const due = useMemo(
     () => buildDueQueue(questions.map((q) => q.id), schedules),
@@ -65,9 +83,18 @@ export default function HomePage() {
     }
     return { attempts, correct };
   }, [history]);
-  const daysToExam = Math.ceil(
-    (new Date(`${examDate}T12:00:00`).getTime() - Date.now()) / DAY_MS
+  const daysToExam = examDate
+    ? Math.ceil((new Date(`${examDate}T12:00:00`).getTime() - Date.now()) / DAY_MS)
+    : null;
+  /** Readiness shown when no exam date is booked: share of the bank whose
+   *  most recent recorded answer was correct. */
+  const mastered = useMemo(
+    () => questions.filter((q) => history[q.id]?.lastResult).length,
+    [history]
   );
+  const masteryPct = questions.length
+    ? Math.round((mastered / questions.length) * 100)
+    : 0;
 
   return (
     <main className="container">
@@ -80,21 +107,42 @@ export default function HomePage() {
           </p>
         </div>
         <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 14, color: "#cbd5e1" }}>Target Exam Date:</span>
+          <span style={{ fontSize: 14, color: "#cbd5e1" }}>
+            Target Exam Date <span style={{ color: "#64748b" }}>(optional — set it when you book)</span>:
+          </span>
           <input
             type="date"
-            value={examDate}
+            value={examDate ?? ""}
             onChange={(e) =>
-              setState((p) => ({ ...p, examDate: e.target.value || p.examDate }))
+              setState((p) => ({ ...p, examDate: e.target.value || null }))
             }
           />
+          {examDate && (
+            <button
+              className="btn"
+              style={{ minHeight: 32, padding: "4px 10px" }}
+              onClick={() => setState((p) => ({ ...p, examDate: null }))}
+            >
+              Clear
+            </button>
+          )}
         </label>
       </header>
 
       <div className="statbar">
-        <span>
-          📅 <strong>{Number.isNaN(daysToExam) ? "—" : daysToExam}</strong> days to exam
-        </span>
+        {daysToExam !== null ? (
+          <span>
+            📅 <strong>{Number.isNaN(daysToExam) ? "—" : daysToExam}</strong> days to exam
+          </span>
+        ) : (
+          <span>
+            📈 Readiness: <strong>{loaded ? `${masteryPct}%` : "…"}</strong> of the bank
+            mastered ({mastered}/{questions.length} last answered correctly)
+            {state.lastExam
+              ? ` · last mock ${state.lastExam.percent}%`
+              : " · no mock exam yet"}
+          </span>
+        )}
         <span>
           🔁 <strong>{loaded ? due.dueCount : "…"}</strong> cards due today
         </span>
@@ -137,12 +185,13 @@ export default function HomePage() {
         </button>
       </nav>
 
-      {tab === "lessons" && <LessonsTab />}
+      {tab === "lessons" && <LessonsTab onRef={goRef} />}
       {tab === "study" && (
         <StudyTab
           loaded={loaded}
           examDate={examDate}
           schedules={schedules}
+          onRef={goRef}
           applyGrade={(qid, next, correct) => {
             setState((p) => {
               const withSchedule = {
@@ -156,6 +205,7 @@ export default function HomePage() {
       )}
       {tab === "exam" && (
         <ExamTab
+          onRef={goRef}
           onFinish={(summary, results) => {
             setState((p) => {
               let next: PersistedState = { ...p, lastExam: summary };
@@ -165,7 +215,7 @@ export default function HomePage() {
           }}
         />
       )}
-      {tab === "reference" && <ReferenceTab />}
+      {tab === "reference" && <ReferenceTab target={refTarget} onRef={goRef} />}
       {tab === "calcs" && <CalcsTab />}
       {tab === "glossary" && <GlossaryTab />}
     </main>
@@ -174,40 +224,130 @@ export default function HomePage() {
 
 /* ---------------- Lessons ---------------- */
 
-function LessonsTab() {
+function LessonsTab({ onRef }: { onRef: GoRef }) {
   const countByModule = useMemo(() => {
     const m = new Map<string, number>();
     for (const q of questions) m.set(q.moduleId, (m.get(q.moduleId) ?? 0) + 1);
     return m;
   }, []);
+  const tableById = useMemo(() => new Map(reference.tables.map((t) => [t.id, t])), []);
+
   return (
     <div>
-      {lessons.map((lesson) => (
-        <section className="card" key={lesson.id}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
-            <h2>
-              Module {lesson.number}: {lesson.title}
-            </h2>
-            <span>
-              <span className="badge">Art. {lesson.articles.join(", ")}</span>{" "}
-              <span className="badge">{countByModule.get(lesson.id) ?? 0} questions</span>
-            </span>
-          </div>
-          <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
-            {lesson.essentials.map((pt, idx) => (
-              <li key={idx} style={{ marginBottom: 4 }}>
-                {pt}
-              </li>
+      {lessons.map((lesson) => {
+        const lessonText = [
+          ...lesson.essentials,
+          lesson.workedExample,
+          lesson.examTrap,
+        ].join(" ");
+        const relatedTables = findTableIds(lessonText)
+          .map((id) => tableById.get(id)!)
+          .filter(Boolean)
+          .slice(0, 5);
+        const roots = lesson.articles.filter((a) => /^\d+$/.test(a));
+        const citesRoot = (citation: string) =>
+          citation
+            .split(/[\s;,]+/)
+            .some((tok) => roots.includes(tok.split(".")[0].replace(/[^0-9]/g, "")));
+        const relatedCards = reference.quickCards
+          .filter((c) => citesRoot(c.citation))
+          .slice(0, 3);
+        const relatedWalks = reference.walkthroughs
+          .filter((w) => citesRoot(w.citation))
+          .slice(0, 2);
+        const callouts = roots.flatMap((r) => codeWordingForArticle(r));
+        return (
+          <section className="card" key={lesson.id}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
+              <h2>
+                Module {lesson.number}: {lesson.title}
+              </h2>
+              <span>
+                <span className="badge">{countByModule.get(lesson.id) ?? 0} questions</span>
+              </span>
+            </div>
+            <div className="refchips" style={{ marginBottom: 10 }}>
+              <span style={{ color: "#94a3b8", fontSize: 13 }}>Read the summary:</span>
+              {lesson.articles.map((a) =>
+                a === "Ch. 9" ? (
+                  <button
+                    key={a}
+                    type="button"
+                    className="refchip"
+                    onClick={() => onRef("table", "t-ch9t1")}
+                  >
+                    📊 Ch. 9 Tables
+                  </button>
+                ) : findArticleEntry(a) ? (
+                  <button
+                    key={a}
+                    type="button"
+                    className="refchip"
+                    onClick={() => onRef("article", findArticleEntry(a)!.article)}
+                  >
+                    📖 Art. {a} summary
+                  </button>
+                ) : (
+                  <span key={a} className="badge">
+                    Art. {a}
+                  </span>
+                )
+              )}
+            </div>
+            <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
+              {lesson.essentials.map((pt, idx) => (
+                <li key={idx} style={{ marginBottom: 4 }}>
+                  <RichText text={pt} onRef={onRef} />
+                </li>
+              ))}
+            </ul>
+            <p style={{ color: "#93c5fd" }}>
+              <strong>Worked Example:</strong> <RichText text={lesson.workedExample} onRef={onRef} />
+            </p>
+            <div className="trap">
+              <strong>Exam Trap:</strong> <RichText text={lesson.examTrap} onRef={onRef} />
+            </div>
+            {(relatedTables.length > 0 || relatedCards.length > 0 || relatedWalks.length > 0) && (
+              <div className="refchips" style={{ marginTop: 12 }}>
+                <span style={{ color: "#94a3b8", fontSize: 13 }}>Jump to reference:</span>
+                {relatedTables.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className="refchip"
+                    onClick={() => onRef("table", t.id)}
+                  >
+                    📊 {t.citation}
+                  </button>
+                ))}
+                {relatedCards.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className="refchip"
+                    onClick={() => onRef("card", c.id)}
+                  >
+                    ⚡ {c.title}
+                  </button>
+                ))}
+                {relatedWalks.map((w) => (
+                  <button
+                    key={w.id}
+                    type="button"
+                    className="refchip"
+                    onClick={() => onRef("walk", w.id)}
+                  >
+                    🧮 {w.title}
+                  </button>
+                ))}
+              </div>
+            )}
+            {callouts.map((entry) => (
+              <CodeWordingCallout key={entry.id} entry={entry} />
             ))}
-          </ul>
-          <p style={{ color: "#93c5fd" }}>
-            <strong>Worked Example:</strong> {lesson.workedExample}
-          </p>
-          <div className="trap">
-            <strong>Exam Trap:</strong> {lesson.examTrap}
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -250,11 +390,13 @@ function StudyTab({
   loaded,
   examDate,
   schedules,
+  onRef,
   applyGrade,
 }: {
   loaded: boolean;
-  examDate: string;
+  examDate: string | null;
   schedules: Record<string, CardScheduleState>;
+  onRef: GoRef;
   applyGrade: (qid: string, next: CardScheduleState, correct: boolean | null) => void;
 }) {
   const [mode, setMode] = useState<StudyMode>("quiz");
@@ -478,7 +620,25 @@ function StudyTab({
                   Answer: {served.q.choices[served.q.answerIndex]}
                 </p>
               )}
-              <p style={{ color: "#cbd5e1", marginBottom: 16 }}>{served.q.explanation}</p>
+              <p style={{ color: "#cbd5e1", marginBottom: 16 }}>
+                <RichText text={served.q.explanation} onRef={onRef} />
+              </p>
+              {findArticleEntry(served.q.article.split(".")[0]) && (
+                <div className="refchips" style={{ marginBottom: 12 }}>
+                  <button
+                    type="button"
+                    className="refchip"
+                    onClick={() =>
+                      onRef("article", findArticleEntry(served.q.article.split(".")[0])!.article)
+                    }
+                  >
+                    📖 Read the Art. {served.q.article.split(".")[0]} summary
+                  </button>
+                </div>
+              )}
+              {codeWordingForQuestion(served.q.article).map((entry) => (
+                <CodeWordingCallout key={entry.id} entry={entry} />
+              ))}
               {mode === "cards" ? (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ alignSelf: "center", color: "#94a3b8", fontSize: 14 }}>
@@ -519,8 +679,10 @@ interface ExamItem {
 }
 
 function ExamTab({
+  onRef,
   onFinish,
 }: {
+  onRef: GoRef;
   onFinish: (
     summary: { at: number; total: number; correct: number; percent: number; passed: boolean },
     results: { qid: string; correct: boolean }[]
@@ -660,7 +822,12 @@ function ExamTab({
                 <p style={{ color: "#4ade80", fontSize: 14 }}>
                   Correct: {items[i].q.choices[items[i].q.answerIndex]} — {items[i].q.citation}
                 </p>
-                <p style={{ color: "#cbd5e1", fontSize: 14 }}>{items[i].q.explanation}</p>
+                <p style={{ color: "#cbd5e1", fontSize: 14 }}>
+                  <RichText text={items[i].q.explanation} onRef={onRef} />
+                </p>
+                {codeWordingForQuestion(items[i].q.article, 1).map((entry) => (
+                  <CodeWordingCallout key={entry.id} entry={entry} />
+                ))}
               </div>
             ))}
           </section>
@@ -750,8 +917,35 @@ function matches(query: string, ...texts: (string | string[])[]): boolean {
     .every((word) => hay.includes(word));
 }
 
-function ReferenceTab() {
+function ReferenceTab({
+  target,
+  onRef,
+}: {
+  target: RefTarget | null;
+  onRef: GoRef;
+}) {
   const [query, setQuery] = useState("");
+
+  // A deep link always wins over an in-progress search: clear the filter so
+  // the target entry is on the page, then scroll it into view.
+  useEffect(() => {
+    if (target) setQuery("");
+  }, [target]);
+  useEffect(() => {
+    if (!target) return;
+    const el = document.getElementById(refDomId(target.kind, target.id));
+    if (el) {
+      const t = setTimeout(
+        () => el.scrollIntoView({ behavior: "smooth", block: "start" }),
+        80
+      );
+      return () => clearTimeout(t);
+    }
+  }, [target]);
+
+  const isTarget = (kind: RefTarget["kind"], id: string) =>
+    !!target && target.kind === kind && target.id === id;
+
   const cards = reference.quickCards.filter((c) => matches(query, c.title, c.body, c.citation));
   const tables = reference.tables.filter((t) =>
     matches(query, t.title, t.citation, t.columns, t.rows.flat())
@@ -762,6 +956,7 @@ function ReferenceTab() {
   const arts = articles.filter((a) =>
     matches(query, a.article, a.title, a.summary, a.keyNumbers.map((k) => `${k.label} ${k.value}`))
   );
+  const tableById = new Map(reference.tables.map((t) => [t.id, t]));
 
   return (
     <div>
@@ -775,23 +970,39 @@ function ReferenceTab() {
       <h2 style={{ marginBottom: 12 }}>⚡ Field Quick-Cards ({cards.length})</h2>
       <div className="grid" style={{ marginBottom: 28 }}>
         {cards.map((c) => (
-          <section className="card" key={c.id} style={{ marginBottom: 0 }}>
+          <section
+            className={`card ${isTarget("card", c.id) ? "targeted" : ""}`}
+            key={c.id}
+            id={refDomId("card", c.id)}
+            style={{ marginBottom: 0 }}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
               <h3>{c.title}</h3>
               <span className="badge">{c.citation}</span>
             </div>
-            <p style={{ color: "#cbd5e1", fontSize: 14 }}>{c.body}</p>
+            <p style={{ color: "#cbd5e1", fontSize: 14 }}>
+              <RichText text={c.body} onRef={onRef} />
+            </p>
           </section>
         ))}
       </div>
 
       <h2 style={{ marginBottom: 12 }}>📊 Working Tables ({tables.length})</h2>
       {tables.map((t) => (
-        <details className="card" key={t.id} open={!!query}>
+        <details
+          className={`card ${isTarget("table", t.id) ? "targeted" : ""}`}
+          key={t.id + (isTarget("table", t.id) ? `:${target!.nonce}` : "")}
+          id={refDomId("table", t.id)}
+          open={isTarget("table", t.id) || !!query}
+        >
           <summary>
             <strong>{t.title}</strong> <span className="badge">{t.citation}</span>
           </summary>
-          {t.note && <p style={{ color: "#94a3b8", fontSize: 13, margin: "8px 0" }}>{t.note}</p>}
+          {t.note && (
+            <p style={{ color: "#94a3b8", fontSize: 13, margin: "8px 0" }}>
+              <RichText text={t.note} onRef={onRef} />
+            </p>
+          )}
           <div style={{ overflowX: "auto" }}>
             <table className="rtable">
               <thead>
@@ -817,39 +1028,86 @@ function ReferenceTab() {
 
       <h2 style={{ margin: "28px 0 12px" }}>🧮 Calculation Walk-Throughs ({walks.length})</h2>
       {walks.map((w) => (
-        <details className="card" key={w.id} open={!!query}>
+        <details
+          className={`card ${isTarget("walk", w.id) ? "targeted" : ""}`}
+          key={w.id + (isTarget("walk", w.id) ? `:${target!.nonce}` : "")}
+          id={refDomId("walk", w.id)}
+          open={isTarget("walk", w.id) || !!query}
+        >
           <summary>
             <strong>{w.title}</strong> <span className="badge">{w.citation}</span>
           </summary>
-          <p style={{ color: "#cbd5e1", margin: "10px 0" }}>{w.intro}</p>
+          <p style={{ color: "#cbd5e1", margin: "10px 0" }}>
+            <RichText text={w.intro} onRef={onRef} />
+          </p>
           <ol style={{ paddingLeft: 22, color: "#e2e8f0" }}>
             {w.steps.map((s, i) => (
               <li key={i} style={{ marginBottom: 6 }}>
-                {s}
+                <RichText text={s} onRef={onRef} />
               </li>
             ))}
           </ol>
-          <p style={{ color: "#4ade80", fontWeight: 600, marginTop: 10 }}>{w.result}</p>
+          <p style={{ color: "#4ade80", fontWeight: 600, marginTop: 10 }}>
+            <RichText text={w.result} onRef={onRef} />
+          </p>
         </details>
       ))}
 
       <h2 style={{ margin: "28px 0 12px" }}>📖 Article Summaries ({arts.length})</h2>
       <div className="grid">
-        {arts.map((art) => (
-          <section className="card" key={art.article} style={{ marginBottom: 0 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8 }}>
-              <h3>Article {art.article}</h3>
-              <span className="badge">{art.examWeight}</span>
-            </div>
-            <p style={{ color: "#fbbf24", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
-            <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 10 }}>{art.summary}</p>
-            {art.keyNumbers.map((kn, idx) => (
-              <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
-                <strong>{kn.label}:</strong> <span style={{ color: "#fbbf24" }}>{kn.value}</span>
+        {arts.map((art) => {
+          const artTables = findTableIds(
+            [art.summary, ...art.keyNumbers.map((k) => `${k.label} ${k.value}`)].join(" ")
+          )
+            .map((id) => tableById.get(id)!)
+            .filter(Boolean);
+          const artCallouts = art.article
+            .split(/\s*&\s*/)
+            .flatMap((num) => codeWordingForArticle(num))
+            .slice(0, 3);
+          return (
+            <section
+              className={`card ${isTarget("article", art.article) ? "targeted" : ""}`}
+              key={art.article}
+              id={refDomId("article", art.article)}
+              style={{ marginBottom: 0 }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 8 }}>
+                <h3>Article {art.article}</h3>
+                <span className="badge">{art.examWeight}</span>
               </div>
-            ))}
-          </section>
-        ))}
+              <p style={{ color: "#fbbf24", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
+              <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 10 }}>
+                <RichText text={art.summary} onRef={onRef} />
+              </p>
+              {art.keyNumbers.map((kn, idx) => (
+                <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
+                  <strong>{kn.label}:</strong>{" "}
+                  <span style={{ color: "#fbbf24" }}>
+                    <RichText text={kn.value} onRef={onRef} />
+                  </span>
+                </div>
+              ))}
+              {artTables.length > 0 && (
+                <div className="refchips" style={{ marginTop: 10 }}>
+                  {artTables.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className="refchip"
+                      onClick={() => onRef("table", t.id)}
+                    >
+                      📊 {t.citation}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {artCallouts.map((entry) => (
+                <CodeWordingCallout key={entry.id} entry={entry} />
+              ))}
+            </section>
+          );
+        })}
       </div>
       {cards.length + tables.length + walks.length + arts.length === 0 && (
         <p style={{ color: "#94a3b8" }}>Nothing in the reference matches “{query}”.</p>

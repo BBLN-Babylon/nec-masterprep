@@ -1022,6 +1022,315 @@
           "0 in. — raceway required for direct-burial methods"
         ]
       ]
+    },
+    {
+      "id": "t-43052",
+      "title": "Motor Branch-Circuit Short-Circuit & Ground-Fault Protection — Maximum Rating or Setting",
+      "citation": "Table 430.52",
+      "note": "Percent of motor full-load current. Where the computed value does not correspond to a standard size, the next higher standard size is permitted — see 430.52(C)(1) Exception No. 1.",
+      "columns": [
+        "Motor type",
+        "Nontime-delay fuse",
+        "Dual-element (time-delay) fuse",
+        "Instantaneous-trip breaker",
+        "Inverse-time breaker"
+      ],
+      "rows": [
+        [
+          "Single-phase motors",
+          "300%",
+          "175%",
+          "800%",
+          "250%"
+        ],
+        [
+          "AC polyphase — other than wound-rotor",
+          "300%",
+          "175%",
+          "800%",
+          "250%"
+        ],
+        [
+          "AC polyphase — wound-rotor",
+          "150%",
+          "150%",
+          "800%",
+          "150%"
+        ],
+        [
+          "DC (constant voltage)",
+          "150%",
+          "150%",
+          "250%",
+          "150%"
+        ]
+      ]
+    },
+    {
+      "id": "t-4503b",
+      "title": "Transformer Overcurrent Protection — Primary and Secondary Protection Provided",
+      "citation": "Table 450.3(B)",
+      "note": "Note 1 to the table permits the next higher standard primary device where 125% does not correspond to a standard rating. For primary-only protection, see Table 450.3(A).",
+      "columns": [
+        "Transformer impedance",
+        "Primary current",
+        "Primary protection (max)",
+        "Secondary protection (max)"
+      ],
+      "rows": [
+        [
+          "6% or less",
+          "9 A or more",
+          "125%",
+          "125%"
+        ],
+        [
+          "6% or less",
+          "2 to 8.99 A",
+          "167%",
+          "167%"
+        ],
+        [
+          "6% or less",
+          "Less than 2 A",
+          "300%",
+          "300%"
+        ],
+        [
+          "Over 6% up to 10%",
+          "9 A or more",
+          "125%",
+          "120%"
+        ],
+        [
+          "Over 6% up to 10%",
+          "2 to 8.99 A",
+          "167%",
+          "167%"
+        ],
+        [
+          "Over 6% up to 10%",
+          "Less than 2 A",
+          "300%",
+          "300%"
+        ]
+      ]
+    },
+    {
+      "id": "t-4503a",
+      "title": "Transformer Overcurrent Protection — Primary Protection Only",
+      "citation": "Table 450.3(A)",
+      "note": "Applies where no secondary overcurrent protection is provided. Where secondary protection is provided, use Table 450.3(B).",
+      "columns": [
+        "Primary current",
+        "Primary protection (max)"
+      ],
+      "rows": [
+        [
+          "9 A or more",
+          "250%"
+        ],
+        [
+          "2 to 8.99 A",
+          "167%"
+        ],
+        [
+          "Less than 2 A",
+          "300%"
+        ]
+      ]
+    },
+    {
+      "id": "t-11026a1",
+      "title": "Minimum Depth of Clear Working Space at Electrical Equipment",
+      "citation": "Table 110.26(A)(1)",
+      "note": "Condition 1: exposed live parts on one side, no live or grounded parts on the other. Condition 2: exposed live parts on one side, grounded parts on the other. Condition 3: exposed live parts on both sides of the working space.",
+      "columns": [
+        "Nominal voltage to ground",
+        "Condition 1",
+        "Condition 2",
+        "Condition 3"
+      ],
+      "rows": [
+        [
+          "0–150 V",
+          "3 ft",
+          "3 ft",
+          "3 ft"
+        ],
+        [
+          "151–600 V",
+          "3 ft",
+          "3½ ft",
+          "4 ft"
+        ]
+      ]
+    },
+    {
+      "id": "t-22055",
+      "title": "Demand Factors — Household Electric Ranges, Wall Ovens, Counter-Mounted Cooking Units & Other Cooking Appliances",
+      "citation": "Table 220.55",
+      "note": "Most-used rows (1–10 appliances). Columns A and B are demand percentages of the nameplate rating; Column C is a flat maximum demand in kW for appliances rated over 1¾ kW through 12 kW.",
+      "columns": [
+        "Number of appliances",
+        "Column A — under 3½ kW (demand)",
+        "Column B — 3½ to 8¾ kW (demand)",
+        "Column C — max demand (kW)"
+      ],
+      "rows": [
+        [
+          "1",
+          "80%",
+          "80%",
+          "8 kW"
+        ],
+        [
+          "2",
+          "75%",
+          "65%",
+          "11 kW"
+        ],
+        [
+          "3",
+          "70%",
+          "55%",
+          "14 kW"
+        ],
+        [
+          "4",
+          "66%",
+          "50%",
+          "17 kW"
+        ],
+        [
+          "5",
+          "62%",
+          "45%",
+          "20 kW"
+        ],
+        [
+          "6",
+          "59%",
+          "43%",
+          "21 kW"
+        ],
+        [
+          "7",
+          "56%",
+          "40%",
+          "22 kW"
+        ],
+        [
+          "8",
+          "53%",
+          "36%",
+          "23 kW"
+        ],
+        [
+          "9",
+          "51%",
+          "35%",
+          "24 kW"
+        ],
+        [
+          "10",
+          "49%",
+          "34%",
+          "25 kW"
+        ]
+      ]
+    },
+    {
+      "id": "t-ch9t8",
+      "title": "Conductor Properties — Size, Area & DC Resistance at 75 °C",
+      "citation": "Chapter 9, Table 8",
+      "note": "Most-used rows. Resistance is DC at 75 °C for uncoated copper. Circular-mil areas feed the voltage-drop formula (K ≈ 12.9 for copper, 21.2 for aluminum).",
+      "columns": [
+        "Size (AWG)",
+        "Area (circular mils)",
+        "DC resistance — copper (Ω/1000 ft)",
+        "DC resistance — aluminum (Ω/1000 ft)"
+      ],
+      "rows": [
+        [
+          "14",
+          "4,110",
+          "3.07",
+          "—"
+        ],
+        [
+          "12",
+          "6,530",
+          "1.93",
+          "3.18"
+        ],
+        [
+          "10",
+          "10,380",
+          "1.21",
+          "2.00"
+        ],
+        [
+          "8",
+          "16,510",
+          "0.764",
+          "1.26"
+        ],
+        [
+          "6",
+          "26,240",
+          "0.491",
+          "0.808"
+        ],
+        [
+          "4",
+          "41,740",
+          "0.308",
+          "0.508"
+        ],
+        [
+          "3",
+          "52,620",
+          "0.245",
+          "0.403"
+        ],
+        [
+          "2",
+          "66,360",
+          "0.194",
+          "0.319"
+        ],
+        [
+          "1",
+          "83,690",
+          "0.154",
+          "0.253"
+        ],
+        [
+          "1/0",
+          "105,600",
+          "0.122",
+          "0.201"
+        ],
+        [
+          "2/0",
+          "133,100",
+          "0.0967",
+          "0.159"
+        ],
+        [
+          "3/0",
+          "167,800",
+          "0.0766",
+          "0.126"
+        ],
+        [
+          "4/0",
+          "211,600",
+          "0.0608",
+          "0.100"
+        ]
+      ]
     }
   ],
   "walkthroughs": [

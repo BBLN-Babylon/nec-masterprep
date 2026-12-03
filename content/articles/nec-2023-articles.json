@@ -705,5 +705,51 @@
         "value": "Listed power-limited supply (725.121)"
       }
     ]
+  },
+  {
+    "article": "90",
+    "title": "Introduction — Purpose, Scope & How the Code Is Organized",
+    "chapter": 1,
+    "examWeight": "General Knowledge",
+    "summary": "Article 90 tells you what the NEC covers, how it is arranged, and how its language works. Chapters 1 through 4 apply generally; Chapters 5, 6, and 7 supplement or modify them; Chapter 8 (communications) stands alone unless referenced; Chapter 9 is tables that apply as referenced elsewhere. The AHJ interprets the Code and approves equipment and installations. Mandatory rules use 'shall' or 'shall not'; permissive rules use 'shall be permitted' or 'shall not be required.' Explanatory material (informational notes) is not enforceable.",
+    "keyNumbers": [
+      {
+        "label": "Purpose (90.1)",
+        "value": "Practical safeguarding of persons and property from hazards arising from the use of electricity"
+      },
+      {
+        "label": "Mandatory language (90.5(A))",
+        "value": "'Shall' or 'shall not' — required or prohibited"
+      },
+      {
+        "label": "Permissive language (90.5(B))",
+        "value": "'Shall be permitted' — allowed, not required"
+      },
+      {
+        "label": "Informational notes (90.5(C))",
+        "value": "Explanatory only — not enforceable as a requirement"
+      }
+    ]
+  },
+  {
+    "article": "625",
+    "title": "Electric Vehicle Power Transfer System",
+    "chapter": 6,
+    "examWeight": "Special Occupancies / Utilization",
+    "summary": "Article 625 covers charging equipment and branch circuits for electric vehicles. EV charging is treated as a continuous load, so branch-circuit conductors and overcurrent protection are sized at 125 percent of the maximum load. Each EV branch circuit is dedicated to EV charging loads. Equipment rated over 60 amperes, or over 150 volts to ground, needs a disconnecting means located in sight from the equipment. Listed EVSE, cord management, and personnel protection systems round out the article.",
+    "keyNumbers": [
+      {
+        "label": "Load treatment (625.41/625.42)",
+        "value": "Continuous — size conductors and OCPD at 125% of maximum load"
+      },
+      {
+        "label": "Branch circuit (625.40)",
+        "value": "Dedicated — supplies only EV charging loads"
+      },
+      {
+        "label": "Disconnect (625.43)",
+        "value": "Required in sight where equipment is rated over 60 A or over 150 V to ground"
+      }
+    ]
   }
 ]
