@@ -1,0 +1,17 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  line-height: 1.5;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn.active, .btn.primary { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.trap { background: rgba(239, 68, 68, 0.14); border-left: 4px solid #ef4444; padding: 12px; border-radius: 6px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+input, select { background: #0f172a; color: #f8fafc; border: 1px solid #475569; padding: 8px 10px; border-radius: 6px; }
+.badge { display: inline-block; background: #334155; color: #fbbf24; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }

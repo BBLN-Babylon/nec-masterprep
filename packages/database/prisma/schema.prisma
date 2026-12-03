@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String?
+  role         String         @default("STUDENT") // STUDENT | ADMIN
+  examDate     DateTime?
+  createdAt    DateTime       @default(now())
+  cardStates   CardSchedule[]
+  examAttempts ExamAttempt[]
+  notes        UserNote[]
+}
+
+model CardSchedule {
+  id         String   @id @default(cuid())
+  userId     String
+  cardId     String
+  interval   Int      @default(0)
+  repetition Int      @default(0)
+  efactor    Float    @default(2.5)
+  dueDate    DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cardId])
+}
+
+model ExamAttempt {
+  id             String   @id @default(cuid())
+  userId         String
+  scorePercent   Float
+  totalQuestions Int
+  passed         Boolean
+  durationSec    Int
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserNote {
+  id        String   @id @default(cuid())
+  userId    String
+  moduleId  String
+  content   String
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}

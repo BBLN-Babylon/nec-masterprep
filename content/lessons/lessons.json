@@ -1,0 +1,150 @@
+[
+  {
+    "id": "mod-1",
+    "number": 1,
+    "title": "Code Navigation, Mandatory Language & Article 100",
+    "articles": [
+      "90",
+      "100"
+    ],
+    "essentials": [
+      "'Shall' and 'Shall Not' are mandatory rules; 'May' is permissive; Informational Notes are NEVER enforceable (90.5).",
+      "Readily Accessible = reachable quickly without tools (other than keys), ladders, or climbing over obstacles.",
+      "Continuous Load = maximum current expected for 3 hours or more (multiplied by 125%).",
+      "In Sight From = visible and not more than 50 ft (15 m) distant."
+    ],
+    "examTrap": "A panelboard behind a locked door with a key IS still 'readily accessible', while a disconnect 9 ft high needing a ladder is NOT.",
+    "workedExample": "A 20A commercial sign lighting load runs 4 hours nightly -> Continuous Load -> Minimum OCPD & conductor = 20A x 1.25 = 25A."
+  },
+  {
+    "id": "mod-2",
+    "number": 2,
+    "title": "General Installation & Working Clearances",
+    "articles": [
+      "110"
+    ],
+    "essentials": [
+      "Table 110.26(A)(1): Working space depth depends on voltage to ground and Conditions 1, 2, or 3.",
+      "Minimum width is 30 in. or equipment width (whichever is greater); height is 6 ft 6 in.; door must open at least 90 degrees.",
+      "110.14(C): Circuits <=100A or #14-#1 AWG use the 60\u00b0C column of Table 310.16 unless terminals are listed for 75\u00b0C."
+    ],
+    "examTrap": "Concrete block and brick walls count as 'grounded' surfaces (Condition 2 = 3 ft 6 in. for 151-600V, NOT 3 ft).",
+    "workedExample": "480Y/277V panel facing a concrete block wall -> 277V to ground -> Condition 2 -> 3 ft 6 in. minimum working clearance."
+  },
+  {
+    "id": "mod-3",
+    "number": 3,
+    "title": "Branch Circuits, GFCI/AFCI & Spacing Rules",
+    "articles": [
+      "210"
+    ],
+    "essentials": [
+      "210.52(A): No point along a dwelling wall floor line may be more than 6 ft from a receptacle; any wall 2 ft or wider needs one.",
+      "210.52(C): Countertop receptacles max 24 in. from any point (48 in. max apart); any counter 12 in. or wider needs one.",
+      "2023 NEC 210.8(A): Expanded GFCI protection includes ALL kitchen receptacles (not just countertop), dishwashers, and 125V-250V receptacles in listed areas."
+    ],
+    "examTrap": "In the 2023 NEC, islands and peninsulas no longer strictly require a receptacle, BUT if omitted you must provide future wiring provisions (210.52(C)(2)).",
+    "workedExample": "A 14-foot unbroken living room wall requires at least 2 receptacles (e.g., at 4 ft and 10 ft) so no point is over 6 ft away."
+  },
+  {
+    "id": "mod-4",
+    "number": 4,
+    "title": "Feeders, Services & Load Calculations",
+    "articles": [
+      "215",
+      "220",
+      "230"
+    ],
+    "essentials": [
+      "Dwelling standard calc: 3 VA/sq ft general lighting + 1,500 VA per small-appliance & laundry circuit -> apply Table 220.42 demand.",
+      "230.24(B) Overhead Service Clearances: 10 ft pedestrian, 12 ft residential driveway, 18 ft public street.",
+      "230.85: 1- and 2-family dwellings require an exterior, readily accessible emergency disconnect labeled 'EMERGENCY DISCONNECT'."
+    ],
+    "examTrap": "Always apply Table 220.42 demand factors to the COMBINED total of general lighting + small appliance + laundry loads.",
+    "workedExample": "2,000 sq ft home + 2 small appliance + 1 laundry = 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 @ 100% (3,000) + 7,500 @ 35% (2,625) = 5,625 VA."
+  },
+  {
+    "id": "mod-5",
+    "number": 5,
+    "title": "Overcurrent Protection & Grounding/Bonding",
+    "articles": [
+      "240",
+      "250"
+    ],
+    "essentials": [
+      "240.4(D) Small conductors: #14 Cu max 15A, #12 Cu max 20A, #10 Cu max 30A.",
+      "Bond neutral to ground ONLY at the service disconnecting means (main panel). Isolate neutrals and grounds in every subpanel.",
+      "Size GEC from Table 250.66 (service conductor size); size EGC from Table 250.122 (circuit OCPD rating)."
+    ],
+    "examTrap": "Never use Table 250.66 to size an Equipment Grounding Conductor, and never use Table 250.122 to size a Grounding Electrode Conductor.",
+    "workedExample": "A 100A feeder subpanel protected by a 100A breaker requires a #8 AWG copper EGC per Table 250.122."
+  },
+  {
+    "id": "mod-6",
+    "number": 6,
+    "title": "Conductors, Ampacity, Burial & Box/Conduit Fill",
+    "articles": [
+      "300",
+      "310",
+      "314",
+      "Ch. 9"
+    ],
+    "essentials": [
+      "Table 300.5 Burial Depths: 24 in. UF cable, 18 in. PVC, 6 in. RMC/IMC (12 in. for <=20A GFCI-protected residential branch circuit).",
+      "Derate ampacity starting from the 90\u00b0C column for THHN/THWN-2, then compare against the 75\u00b0C terminal limit \u2014 use the LOWER value.",
+      "Box fill (314.16): Count each conductor (1), all EGCs combined (1 largest), internal clamps (1 largest), each device yoke (2 largest)."
+    ],
+    "examTrap": "Pigtails that originate and terminate inside the same box do NOT count toward box fill.",
+    "workedExample": "Four #12 conductors + one duplex receptacle (2x) + EGC (1x) = 7 x 2.25 cu in. = 15.75 cu in. minimum box volume."
+  },
+  {
+    "id": "mod-7",
+    "number": 7,
+    "title": "Motors, Panelboards & Transformers",
+    "articles": [
+      "408",
+      "430",
+      "450"
+    ],
+    "essentials": [
+      "Motors: Use Table 430.248 (1-phase) or 430.250 (3-phase) FLC for conductors (125%) and short-circuit OCPD (Table 430.52).",
+      "Use Motor Nameplate FLA ONLY for sizing overload protection (125% for SF >= 1.15, 115% otherwise).",
+      "Transformers (450.3): Primary-only OCPD max 125% for currents >= 9A (next standard size permitted)."
+    ],
+    "examTrap": "Exam questions love giving you BOTH nameplate FLA and HP/voltage \u2014 always ignore nameplate FLA when sizing wire or breakers!",
+    "workedExample": "5 HP, 230V 1-phase motor -> Table 430.248 FLC = 28A -> Min conductor = 28 x 1.25 = 35A (#8 Cu)."
+  },
+  {
+    "id": "mod-8",
+    "number": 8,
+    "title": "Special Occupancies, Pools & EV Charging",
+    "articles": [
+      "500",
+      "625",
+      "680",
+      "700"
+    ],
+    "essentials": [
+      "Article 680 Pools: Convenience receptacle must be at least 6 ft and not more than 20 ft from inside pool wall (GFCI protected).",
+      "Equipotential bonding (680.26): Solid copper #8 AWG minimum bonding grid.",
+      "Article 625 EVSE: EV chargers are continuous loads \u2014 size branch circuit conductors and OCPD at 125%."
+    ],
+    "examTrap": "A 48A hardwired EV charger requires a 60A circuit (48A x 1.25 = 60A), NOT a 50A circuit.",
+    "workedExample": "40A continuous EV charger -> 40A x 1.25 = 50A minimum breaker and 50A conductors."
+  },
+  {
+    "id": "mod-9",
+    "number": 9,
+    "title": "Ohio OCILB Exam Strategy & Ch. 9 Tables",
+    "articles": [
+      "Ch. 9"
+    ],
+    "essentials": [
+      "Chapter 9 Table 1 Conduit Fill: 1 wire = 53%, 2 wires = 31%, 3 or more wires = 40%.",
+      "Voltage Drop informational note (210.19 / 215.2): Max 3% on branch circuit or feeder, 5% total combined.",
+      "Exam Pacing: 100 questions in 4-5 hours -> ~2.5 min/question. Answer fast lookups first, flag heavy calcs for Pass 2."
+    ],
+    "examTrap": "When rounding conduit fill counts: if the decimal is 0.8 or greater, you may round UP (Chapter 9 Note 7).",
+    "workedExample": "Single-phase VD = (2 x K x I x L) / CM. With K=12.9 (Cu), I=20A, L=100 ft, #12 (6530 CM) -> VD = 7.9V (6.6% on 120V -> upsize to #10)."
+  }
+]

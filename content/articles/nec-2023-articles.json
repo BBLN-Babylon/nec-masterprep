@@ -1,0 +1,227 @@
+[
+  {
+    "article": "100",
+    "title": "Definitions",
+    "chapter": 1,
+    "examWeight": "High",
+    "summary": "Core NEC vocabulary. Misreading 'Readily Accessible', 'Continuous Load', or 'Grounded vs. Grounding' causes easy point losses.",
+    "keyNumbers": [
+      {
+        "label": "Continuous Load",
+        "value": "3 hours or more (size at 125%)"
+      },
+      {
+        "label": "In Sight From",
+        "value": "Visible and not more than 50 ft (15 m)"
+      },
+      {
+        "label": "Readily Accessible",
+        "value": "No tools (except keys), no ladders, no climbing"
+      }
+    ]
+  },
+  {
+    "article": "110",
+    "title": "General Requirements for Electrical Installations",
+    "chapter": 1,
+    "examWeight": "High",
+    "summary": "Working clearances, dedicated equipment space, termination temperature ratings (110.14(C)), and torque/identification rules.",
+    "keyNumbers": [
+      {
+        "label": "Min Working Space Width",
+        "value": "30 in. or width of equipment (whichever is greater)"
+      },
+      {
+        "label": "Min Working Space Height",
+        "value": "6 ft 6 in. (6.5 ft) or height of equipment"
+      },
+      {
+        "label": "Condition 1 Depth (0-150V / 151-600V)",
+        "value": "3 ft / 3 ft"
+      },
+      {
+        "label": "Condition 2 Depth (151-600V)",
+        "value": "3 ft 6 in. (3.5 ft)"
+      },
+      {
+        "label": "Condition 3 Depth (151-600V)",
+        "value": "4 ft"
+      },
+      {
+        "label": "110.14(C) <=100A / #14-#1",
+        "value": "60\u00b0C column unless terminals marked 75\u00b0C"
+      }
+    ]
+  },
+  {
+    "article": "210",
+    "title": "Branch Circuits",
+    "chapter": 2,
+    "examWeight": "Very High",
+    "summary": "GFCI (210.8), AFCI (210.12), dwelling wall & countertop spacing (210.52), and required 20A circuits.",
+    "keyNumbers": [
+      {
+        "label": "Wall Receptacle Spacing",
+        "value": "Max 6 ft to any point (12 ft max apart); 2 ft+ wall needs one"
+      },
+      {
+        "label": "Kitchen Countertop Spacing",
+        "value": "Max 24 in. to any point (48 in. max apart); 12 in.+ counter needs one"
+      },
+      {
+        "label": "Required 20A Dwelling Circuits",
+        "value": "2 Small Appliance, 1 Laundry, 1 Bathroom, 1 Garage"
+      },
+      {
+        "label": "2023 GFCI Sink Distance",
+        "value": "Within 6 ft of top inside edge of bowl (125V-250V)"
+      }
+    ]
+  },
+  {
+    "article": "220",
+    "title": "Branch-Circuit, Feeder, and Service Load Calculations",
+    "chapter": 2,
+    "examWeight": "Very High",
+    "summary": "General lighting (3 VA/sq ft), small appliance/laundry (1,500 VA each), demand factors (Table 220.42), and range/dryer loads.",
+    "keyNumbers": [
+      {
+        "label": "Dwelling General Lighting",
+        "value": "3 VA per sq ft (outside dimensions)"
+      },
+      {
+        "label": "Small Appliance & Laundry",
+        "value": "1,500 VA per 20A circuit"
+      },
+      {
+        "label": "Table 220.42 Demand",
+        "value": "First 3,000 VA @ 100%, 3,001-120,000 VA @ 35%, >120k @ 25%"
+      },
+      {
+        "label": "Electric Dryer Min Load",
+        "value": "5,000 VA or nameplate rating (whichever is larger)"
+      }
+    ]
+  },
+  {
+    "article": "230",
+    "title": "Services",
+    "chapter": 2,
+    "examWeight": "High",
+    "summary": "Overhead clearances (230.24), service disconnects (max 6 throws rule), emergency disconnects (230.85), and conductor sizing.",
+    "keyNumbers": [
+      {
+        "label": "Overhead Clearance \u2014 Pedestrian Only",
+        "value": "10 ft"
+      },
+      {
+        "label": "Overhead Clearance \u2014 Residential Driveway",
+        "value": "12 ft (<=300V to ground)"
+      },
+      {
+        "label": "Overhead Clearance \u2014 Public Streets/Alleys",
+        "value": "18 ft"
+      },
+      {
+        "label": "2023 Emergency Disconnect (230.85)",
+        "value": "Required outside in readily accessible location for 1- & 2-family dwellings"
+      }
+    ]
+  },
+  {
+    "article": "240",
+    "title": "Overcurrent Protection",
+    "chapter": 2,
+    "examWeight": "High",
+    "summary": "Standard OCPD sizes (240.6(A)), Next-Size-Up rule (240.4(B)), small conductor limits (240.4(D)), and tap rules (240.21).",
+    "keyNumbers": [
+      {
+        "label": "Small Conductor Max OCPD (Cu)",
+        "value": "14 AWG = 15A | 12 AWG = 20A | 10 AWG = 30A"
+      },
+      {
+        "label": "Next-Size-Up Rule (240.4(B))",
+        "value": "Permitted up to 800A if not supplying multioutlet branch circuits"
+      },
+      {
+        "label": "Standard Breaker Sizes (240.6)",
+        "value": "15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200..."
+      }
+    ]
+  },
+  {
+    "article": "250",
+    "title": "Grounding and Bonding",
+    "chapter": 2,
+    "examWeight": "Very High",
+    "summary": "Main bonding jumper, grounding electrode systems (Part III), GEC sizing (Table 250.66), and EGC sizing (Table 250.122).",
+    "keyNumbers": [
+      {
+        "label": "Ground Rod Min Length",
+        "value": "8 ft in contact with soil (25 ohm rule or drive 2nd rod >= 6 ft apart)"
+      },
+      {
+        "label": "Subpanel Rule",
+        "value": "Neutrals and grounds MUST be isolated (no bonding screw)"
+      },
+      {
+        "label": "GEC Sizing Table",
+        "value": "Table 250.66 (based on largest ungrounded service conductor)"
+      },
+      {
+        "label": "EGC Sizing Table",
+        "value": "Table 250.122 (based on OCPD rating protecting the circuit)"
+      }
+    ]
+  },
+  {
+    "article": "300 & 310 & 314",
+    "title": "Wiring Methods, Ampacity & Box Fill",
+    "chapter": 3,
+    "examWeight": "Very High",
+    "summary": "Burial depths (Table 300.5), conductor ampacity (Table 310.16), ambient/bundling derating, and box fill (Table 314.16(B)).",
+    "keyNumbers": [
+      {
+        "label": "UF Direct Burial (General)",
+        "value": "24 in. (12 in. if GFCI-protected <=20A residential)"
+      },
+      {
+        "label": "PVC Conduit Burial (General)",
+        "value": "18 in. (24 in. under streets/highways)"
+      },
+      {
+        "label": "RMC/IMC Conduit Burial",
+        "value": "6 in."
+      },
+      {
+        "label": "Box Fill Volumes (314.16(B))",
+        "value": "14 AWG = 2.00 | 12 AWG = 2.25 | 10 AWG = 2.50 | 8 AWG = 3.00 cu in."
+      }
+    ]
+  },
+  {
+    "article": "430",
+    "title": "Motors, Motor Circuits, and Controllers",
+    "chapter": 4,
+    "examWeight": "High",
+    "summary": "Always use NEC FLC tables (430.248 / 430.250) for conductors and short-circuit protection; use Nameplate FLA ONLY for overloads.",
+    "keyNumbers": [
+      {
+        "label": "Motor Branch Conductors",
+        "value": "125% of Table FLC"
+      },
+      {
+        "label": "Motor Overloads (SF >= 1.15)",
+        "value": "125% of Nameplate FLA (115% otherwise)"
+      },
+      {
+        "label": "Inverse-Time Breaker Max",
+        "value": "250% of Table FLC (Table 430.52)"
+      },
+      {
+        "label": "Dual-Element Time-Delay Fuse Max",
+        "value": "175% of Table FLC"
+      }
+    ]
+  }
+]

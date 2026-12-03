@@ -1,0 +1,50 @@
+[
+  {
+    "id": "g-1",
+    "term": "Readily Accessible",
+    "definition": "Capable of being reached quickly for operation, renewal, or inspections without requiring those to whom ready access is requisite to take actions such as to use tools (other than keys), to climb over or under, to remove obstacles, or to resort to portable ladders.",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-2",
+    "term": "Continuous Load",
+    "definition": "A load where the maximum current is expected to continue for 3 hours or more.",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-3",
+    "term": "In Sight From",
+    "definition": "Visible and not more than 15 m (50 ft) distant from the other equipment.",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-4",
+    "term": "Feeder",
+    "definition": "All circuit conductors between the service equipment, the source of a separately derived system, or other power supply source and the final branch-circuit overcurrent device.",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-5",
+    "term": "Branch Circuit",
+    "definition": "The circuit conductors between the final overcurrent device protecting the circuit and the outlet(s).",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-6",
+    "term": "Grounded Conductor",
+    "definition": "A system or circuit conductor that is intentionally grounded (typically the neutral).",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-7",
+    "term": "Equipment Grounding Conductor (EGC)",
+    "definition": "A conductive path(s) that is part of an effective ground-fault current path and connects normally non-current-carrying metal parts of equipment together and to the system grounded conductor or grounding electrode conductor.",
+    "citation": "Art. 100"
+  },
+  {
+    "id": "g-8",
+    "term": "Grounding Electrode Conductor (GEC)",
+    "definition": "A conductor used to connect the system grounded conductor or the equipment to a grounding electrode or to a point on the grounding electrode system.",
+    "citation": "Art. 100"
+  }
+]

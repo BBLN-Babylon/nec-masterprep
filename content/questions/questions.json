@@ -1,0 +1,258 @@
+[
+  {
+    "id": "q-101",
+    "moduleId": "mod-1",
+    "article": "100",
+    "prompt": "A disconnecting means is mounted 9 feet above the finished floor and requires a stepladder to operate. How is it classified under Article 100?",
+    "choices": [
+      "Readily accessible",
+      "Accessible, but not readily accessible",
+      "Concealed",
+      "Guarded"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "accessible",
+    "citation": "NEC 2023 Art. 100",
+    "explanation": "Readily accessible requires reaching equipment without portable ladders, climbing, or tools (other than keys)."
+  },
+  {
+    "id": "q-102",
+    "moduleId": "mod-1",
+    "article": "100",
+    "prompt": "A load where the maximum current is expected to continue for 3 hours or more is defined as a:",
+    "choices": [
+      "Demand load",
+      "Continuous duty load",
+      "Continuous load",
+      "Connected load"
+    ],
+    "answerIndex": 2,
+    "typedAnswer": "continuous load",
+    "citation": "NEC 2023 Art. 100",
+    "explanation": "Article 100 defines a continuous load as one expected to continue for 3 hours or more."
+  },
+  {
+    "id": "q-103",
+    "moduleId": "mod-1",
+    "article": "90.5",
+    "prompt": "Are Informational Notes printed in the NEC enforceable as mandatory code requirements?",
+    "choices": [
+      "Yes, when they contain numerical values",
+      "Yes, in commercial occupancies only",
+      "No, they are explanatory material only",
+      "Only when adopted by an inspector on site"
+    ],
+    "answerIndex": 2,
+    "typedAnswer": "no",
+    "citation": "NEC 2023 90.5(C)",
+    "explanation": "Explanatory material such as Informational Notes is not enforceable as a requirement of the Code."
+  },
+  {
+    "id": "q-104",
+    "moduleId": "mod-2",
+    "article": "110.26",
+    "prompt": "What is the minimum working space depth in front of a 480Y/277V panelboard facing a concrete block wall (Condition 2)?",
+    "choices": [
+      "3 feet",
+      "3 feet 6 inches",
+      "4 feet",
+      "4 feet 6 inches"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "3.5",
+    "citation": "NEC 2023 Table 110.26(A)(1)",
+    "explanation": "277V to ground falls in the 151-600V row; concrete block is a grounded surface (Condition 2), requiring 3 ft 6 in."
+  },
+  {
+    "id": "q-105",
+    "moduleId": "mod-2",
+    "article": "110.26",
+    "prompt": "What is the minimum width of the working space in front of electrical equipment rated 600V or less?",
+    "choices": [
+      "24 inches or width of equipment",
+      "30 inches or width of equipment, whichever is greater",
+      "36 inches fixed",
+      "42 inches fixed"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "30",
+    "citation": "NEC 2023 110.26(A)(2)",
+    "explanation": "Working space width must be at least 30 inches or the width of the equipment, whichever is greater."
+  },
+  {
+    "id": "q-106",
+    "moduleId": "mod-3",
+    "article": "210.52",
+    "prompt": "In a dwelling unit living room, no point measured horizontally along the floor line of any wall space shall be more than ___ from a receptacle outlet.",
+    "choices": [
+      "4 feet",
+      "6 feet",
+      "8 feet",
+      "12 feet"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "6",
+    "citation": "NEC 2023 210.52(A)(1)",
+    "explanation": "The 6-foot rule ensures a standard 6-foot appliance cord can reach an outlet from any point along the wall."
+  },
+  {
+    "id": "q-107",
+    "moduleId": "mod-3",
+    "article": "210.52",
+    "prompt": "Along a dwelling kitchen countertop, what is the maximum horizontal distance from any point along the wall line to a receptacle outlet?",
+    "choices": [
+      "12 inches",
+      "18 inches",
+      "24 inches",
+      "36 inches"
+    ],
+    "answerIndex": 2,
+    "typedAnswer": "24",
+    "citation": "NEC 2023 210.52(C)(1)",
+    "explanation": "No point along the countertop wall line may be more than 24 inches from a receptacle (max 48 inches between outlets)."
+  },
+  {
+    "id": "q-108",
+    "moduleId": "mod-4",
+    "article": "220.42",
+    "prompt": "Using the standard method for a dwelling unit, what unit load (VA per sq ft) is used for general lighting and general-use receptacles?",
+    "choices": [
+      "2 VA/sq ft",
+      "3 VA/sq ft",
+      "3.5 VA/sq ft",
+      "5 VA/sq ft"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "3",
+    "citation": "NEC 2023 220.41 / Table 220.42",
+    "explanation": "Dwelling general lighting and general-use receptacles are calculated at 3 VA per square foot."
+  },
+  {
+    "id": "q-109",
+    "moduleId": "mod-4",
+    "article": "230.24",
+    "prompt": "What is the minimum vertical clearance for overhead service-drop conductors (not over 300V to ground) over a residential driveway?",
+    "choices": [
+      "10 feet",
+      "12 feet",
+      "15 feet",
+      "18 feet"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "12",
+    "citation": "NEC 2023 230.24(B)(2)",
+    "explanation": "Residential property and driveways not subject to commercial truck traffic require 12 ft minimum clearance (<=300V to ground)."
+  },
+  {
+    "id": "q-110",
+    "moduleId": "mod-5",
+    "article": "250.122",
+    "prompt": "Which NEC table is used to size an Equipment Grounding Conductor (EGC) based on the rating of the overcurrent device?",
+    "choices": [
+      "Table 250.66",
+      "Table 250.102(C)(1)",
+      "Table 250.122",
+      "Table 310.16"
+    ],
+    "answerIndex": 2,
+    "typedAnswer": "250.122",
+    "citation": "NEC 2023 Table 250.122",
+    "explanation": "Table 250.122 sizes EGCs from the circuit OCPD rating; Table 250.66 sizes GECs from service conductor size."
+  },
+  {
+    "id": "q-111",
+    "moduleId": "mod-5",
+    "article": "240.4",
+    "prompt": "Unless specifically permitted elsewhere in the NEC, what is the maximum overcurrent protection for 12 AWG copper conductors?",
+    "choices": [
+      "15 amperes",
+      "20 amperes",
+      "25 amperes",
+      "30 amperes"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "20",
+    "citation": "NEC 2023 240.4(D)(5)",
+    "explanation": "Small conductor rules cap #14 Cu at 15A, #12 Cu at 20A, and #10 Cu at 30A."
+  },
+  {
+    "id": "q-112",
+    "moduleId": "mod-6",
+    "article": "300.5",
+    "prompt": "What is the minimum cover depth for direct-buried Type UF cable in a general residential yard (not GFCI-protected <=20A)?",
+    "choices": [
+      "6 inches",
+      "12 inches",
+      "18 inches",
+      "24 inches"
+    ],
+    "answerIndex": 3,
+    "typedAnswer": "24",
+    "citation": "NEC 2023 Table 300.5",
+    "explanation": "Direct burial cables require 24 inches of cover unless qualifying for the 12-inch residential 120V <=20A GFCI exception."
+  },
+  {
+    "id": "q-113",
+    "moduleId": "mod-6",
+    "article": "314.16",
+    "prompt": "According to Table 314.16(B), what is the box-fill volume allowance for a single 12 AWG conductor?",
+    "choices": [
+      "2.00 cu in.",
+      "2.25 cu in.",
+      "2.50 cu in.",
+      "3.00 cu in."
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "2.25",
+    "citation": "NEC 2023 Table 314.16(B)",
+    "explanation": "14 AWG = 2.00, 12 AWG = 2.25, 10 AWG = 2.50, 8 AWG = 3.00 cu in."
+  },
+  {
+    "id": "q-114",
+    "moduleId": "mod-7",
+    "article": "430.22",
+    "prompt": "Branch-circuit conductors supplying a single continuous-duty motor shall have an ampacity of not less than ___ of the motor FLC from the NEC tables.",
+    "choices": [
+      "100%",
+      "115%",
+      "125%",
+      "175%"
+    ],
+    "answerIndex": 2,
+    "typedAnswer": "125",
+    "citation": "NEC 2023 430.22(A)",
+    "explanation": "Single-motor branch circuit conductors must be sized at minimum 125% of the NEC table Full-Load Current (FLC)."
+  },
+  {
+    "id": "q-115",
+    "moduleId": "mod-8",
+    "article": "625.41",
+    "prompt": "An Electric Vehicle Supply Equipment (EVSE) unit rated at 48 amperes continuous requires a minimum branch-circuit overcurrent device of:",
+    "choices": [
+      "50 amperes",
+      "60 amperes",
+      "70 amperes",
+      "80 amperes"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "60",
+    "citation": "NEC 2023 625.41",
+    "explanation": "EVSE loads are continuous loads: 48A x 1.25 = 60A minimum."
+  },
+  {
+    "id": "q-116",
+    "moduleId": "mod-9",
+    "article": "Ch. 9",
+    "prompt": "Per Chapter 9 Table 1, what is the maximum allowable conduit fill percentage for 3 or more conductors (non-lead-covered)?",
+    "choices": [
+      "31%",
+      "40%",
+      "53%",
+      "60%"
+    ],
+    "answerIndex": 1,
+    "typedAnswer": "40",
+    "citation": "NEC 2023 Chapter 9 Table 1",
+    "explanation": "1 conductor = 53%, 2 conductors = 31%, 3 or more conductors = 40%."
+  }
+]
