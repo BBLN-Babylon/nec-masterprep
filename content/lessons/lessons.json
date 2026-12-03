@@ -26,7 +26,7 @@
     "essentials": [
       "Table 110.26(A)(1): Working space depth depends on voltage to ground and Conditions 1, 2, or 3.",
       "Minimum width is 30 in. or equipment width (whichever is greater); height is 6 ft 6 in.; door must open at least 90 degrees.",
-      "110.14(C): Circuits <=100A or #14-#1 AWG use the 60\u00b0C column of Table 310.16 unless terminals are listed for 75\u00b0C."
+      "110.14(C): Circuits <=100A or #14-#1 AWG use the 60°C column of Table 310.16 unless terminals are listed for 75°C."
     ],
     "examTrap": "Concrete block and brick walls count as 'grounded' surfaces (Condition 2 = 3 ft 6 in. for 151-600V, NOT 3 ft).",
     "workedExample": "480Y/277V panel facing a concrete block wall -> 277V to ground -> Condition 2 -> 3 ft 6 in. minimum working clearance."
@@ -91,7 +91,7 @@
     ],
     "essentials": [
       "Table 300.5 Burial Depths: 24 in. UF cable, 18 in. PVC, 6 in. RMC/IMC (12 in. for <=20A GFCI-protected residential branch circuit).",
-      "Derate ampacity starting from the 90\u00b0C column for THHN/THWN-2, then compare against the 75\u00b0C terminal limit \u2014 use the LOWER value.",
+      "Derate ampacity starting from the 90°C column for THHN/THWN-2, then compare against the 75°C terminal limit — use the LOWER value.",
       "Box fill (314.16): Count each conductor (1), all EGCs combined (1 largest), internal clamps (1 largest), each device yoke (2 largest)."
     ],
     "examTrap": "Pigtails that originate and terminate inside the same box do NOT count toward box fill.",
@@ -111,7 +111,7 @@
       "Use Motor Nameplate FLA ONLY for sizing overload protection (125% for SF >= 1.15, 115% otherwise).",
       "Transformers (450.3): Primary-only OCPD max 125% for currents >= 9A (next standard size permitted)."
     ],
-    "examTrap": "Exam questions love giving you BOTH nameplate FLA and HP/voltage \u2014 always ignore nameplate FLA when sizing wire or breakers!",
+    "examTrap": "Exam questions love giving you BOTH nameplate FLA and HP/voltage — always ignore nameplate FLA when sizing wire or breakers!",
     "workedExample": "5 HP, 230V 1-phase motor -> Table 430.248 FLC = 28A -> Min conductor = 28 x 1.25 = 35A (#8 Cu)."
   },
   {
@@ -127,7 +127,7 @@
     "essentials": [
       "Article 680 Pools: Convenience receptacle must be at least 6 ft and not more than 20 ft from inside pool wall (GFCI protected).",
       "Equipotential bonding (680.26): Solid copper #8 AWG minimum bonding grid.",
-      "Article 625 EVSE: EV chargers are continuous loads \u2014 size branch circuit conductors and OCPD at 125%."
+      "Article 625 EVSE: EV chargers are continuous loads — size branch circuit conductors and OCPD at 125%."
     ],
     "examTrap": "A 48A hardwired EV charger requires a 60A circuit (48A x 1.25 = 60A), NOT a 50A circuit.",
     "workedExample": "40A continuous EV charger -> 40A x 1.25 = 50A minimum breaker and 50A conductors."
@@ -142,9 +142,49 @@
     "essentials": [
       "Chapter 9 Table 1 Conduit Fill: 1 wire = 53%, 2 wires = 31%, 3 or more wires = 40%.",
       "Voltage Drop informational note (210.19 / 215.2): Max 3% on branch circuit or feeder, 5% total combined.",
-      "Exam Pacing: 100 questions in 4-5 hours -> ~2.5 min/question. Answer fast lookups first, flag heavy calcs for Pass 2."
+      "The real PSI exam: 100 scored questions + 10 unscored pretest items, 4 hours total, 70% to pass. It is OPEN BOOK — speed at finding answers in a tabbed NEC is the skill being tested.",
+      "Ohio OCILB licensure ALSO requires a separate Business & Law exam (50 questions, 2 hours, 70%, based on the NASCLA Ohio contractor guide). Passing the NEC exam alone does not get the license.",
+      "Exam Pacing: 110 items in 4 hours is ~2.2 min/question. Answer fast lookups first, flag heavy calcs for Pass 2."
     ],
     "examTrap": "When rounding conduit fill counts: if the decimal is 0.8 or greater, you may round UP (Chapter 9 Note 7).",
     "workedExample": "Single-phase VD = (2 x K x I x L) / CM. With K=12.9 (Cu), I=20A, L=100 ft, #12 (6530 CM) -> VD = 7.9V (6.6% on 120V -> upsize to #10)."
+  },
+  {
+    "id": "mod-10",
+    "number": 10,
+    "title": "Control Devices, Controllers & Industrial Control Panels",
+    "articles": [
+      "404",
+      "409",
+      "430",
+      "725"
+    ],
+    "essentials": [
+      "430.102: The controller disconnect must be in sight from the controller; the motor disconnect must be in sight from the motor AND the driven machinery (lockable-open exceptions exist in industrial settings).",
+      "430.110(A): A motor disconnect must be rated at least 115% of the motor full-load current — not 100%, not 125%.",
+      "409.110: Industrial control panels must be marked with their Short-Circuit Current Rating (SCCR); 409.20 sizes panel supply conductors at 125% of the largest motor FLC + 100% of everything else.",
+      "404.14(A)(3): An ac general-use snap switch may control a motor load of no more than 80% of its ampere rating; 404.2(B) forbids switching the grounded conductor alone."
+    ],
+    "examTrap": "430.72(B): Small control-circuit conductors tapped from the big branch-circuit breaker are NOT automatically protected — Table 430.72(B) decides when they need their own overcurrent protection.",
+    "workedExample": "A 20A snap switch on a 240V motor circuit may control at most 20A x 0.80 = 16A of motor load per 404.14(A)(3)."
+  },
+  {
+    "id": "mod-11",
+    "number": 11,
+    "title": "Utilization Equipment: Appliances, Heating, Lighting & A/C",
+    "articles": [
+      "410",
+      "422",
+      "424",
+      "440"
+    ],
+    "essentials": [
+      "422.13 & 424.3(B): Storage water heaters (<=120 gal) and fixed electric space heating are CONTINUOUS loads — size conductors and breakers at 125% of nameplate.",
+      "422.31(B) & 424.19: Appliance and heater disconnects must be within sight OR lockable in the open position; a thermostat without a marked OFF position is never the disconnect.",
+      "440 nameplates do the math for you: MCA sizes the conductors, MOP caps the breaker — a 40A breaker on 12 AWG wire is legal ONLY for listed A/C equipment.",
+      "410.16: Clothes closets ban pendant and open-lamp incandescent fixtures outright; enclosed surface incandescent/LED needs 12 in. from storage, recessed/fluorescent needs 6 in."
+    ],
+    "examTrap": "440.22 starts hermetic compressor protection at 175% of rated-load current (225% absolute max) — do NOT use the 250% inverse-time-breaker figure from Table 430.52; Article 440 has its own rules.",
+    "workedExample": "A 4,500W / 240V water heater draws 18.75A. Continuous: 18.75 x 1.25 = 23.4A -> 10 AWG copper conductors on a 25A (or 30A) breaker per 422.13."
   }
 ]

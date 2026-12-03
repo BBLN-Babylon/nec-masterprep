@@ -1,0 +1,1114 @@
+{
+  "quickCards": [
+    {
+      "id": "qc-egc",
+      "title": "Size an Equipment Grounding Conductor (EGC)",
+      "body": "Find the rating of the breaker or fuse protecting the circuit. Read the EGC size straight from Table 250.122. If the circuit conductors were upsized for voltage drop, increase the EGC proportionally by circular-mil area (250.122(B)). Raceways like EMT can serve as the EGC where listed for grounding.",
+      "citation": "Table 250.122"
+    },
+    {
+      "id": "qc-gec",
+      "title": "Size a Grounding Electrode Conductor (GEC)",
+      "body": "Find the size of the largest ungrounded SERVICE conductor (add the circular-mil areas of parallel sets). Read the GEC from Table 250.66. Never size a GEC from the breaker size. Caps: to a rod/pipe/plate electrode the GEC never needs to exceed 6 AWG copper; to a concrete-encased electrode, 4 AWG copper (250.66(A)/(B)).",
+      "citation": "Table 250.66; 250.66(A)–(C)"
+    },
+    {
+      "id": "qc-motor",
+      "title": "Motor Circuit Recipe",
+      "body": "1) Get FLC from Table 430.248 (1-phase) or 430.250 (3-phase) using HP and voltage — never the nameplate. 2) Conductors: FLC × 125% (430.22). 3) Breaker/fuse: Table 430.52 percentage × FLC; round up to the next standard size if needed. 4) Overloads: NAMEPLATE FLA × 125% (SF ≥ 1.15) or × 115% (430.32). 5) Disconnect: at least 115% of FLC (430.110), in sight from the motor.",
+      "citation": "430.6, 430.22, 430.32, 430.52, 430.110"
+    },
+    {
+      "id": "qc-fill",
+      "title": "Conduit Fill Recipe",
+      "body": "1) Look up each conductor's area in Chapter 9 Table 5 (use the insulation type). 2) Add the areas. 3) Pick a raceway from Chapter 9 Table 4 whose allowable-fill column (40% for 3+ wires, 31% for 2, 53% for 1) is at least your total. Bare grounding conductors count — use Table 8 areas for bare wire. Nipples 24 in. or shorter may be filled to 60%.",
+      "citation": "Chapter 9, Tables 1, 4, 5"
+    },
+    {
+      "id": "qc-burial",
+      "title": "Burial Depths (Table 300.5)",
+      "body": "General locations: direct-buried cable 24 in.; PVC conduit 18 in.; rigid/IMC 6 in. Under streets, driveways and parking lots: 24 in. for EVERY method. Residential 120V branch circuit, 20A or less, GFCI protected: 12 in. for direct-buried cable. Under a building: wiring must be in a raceway. When in doubt, the table's row for the location beats the column for the method.",
+      "citation": "Table 300.5"
+    },
+    {
+      "id": "qc-working",
+      "title": "Working Space (110.26)",
+      "body": "Depth from Table 110.26(A)(1) by voltage to ground and condition (1 = insulated wall, 2 = grounded/concrete wall, 3 = exposed live parts both sides): 0–150V = 3 ft all conditions; 151–600V = 3 ft / 3½ ft / 4 ft. Width: 30 in. or the equipment width, whichever is greater. Headroom: 6½ ft or equipment height. Doors must open at least 90°.",
+      "citation": "110.26(A)"
+    },
+    {
+      "id": "qc-gfci",
+      "title": "Dwelling GFCI Locations (2023)",
+      "body": "GFCI for 125V–250V receptacles: bathrooms, garages, outdoors, crawl spaces, basements (ALL — finished too, 2023), kitchens (ALL receptacles, 2023), areas within 6 ft of sinks, laundry areas, boathouses, bathtub/shower zones within 6 ft, indoor damp/wet locations. Also specific appliances: dishwashers, electric ranges, wall ovens, dryers, microwaves (210.8(D)).",
+      "citation": "210.8(A), 210.8(D)"
+    },
+    {
+      "id": "qc-afci",
+      "title": "Dwelling AFCI Locations",
+      "body": "AFCI protection (210.12) for 120V, 15A and 20A branch circuits supplying outlets or devices in: kitchens, family rooms, dining rooms, living rooms, parlors, libraries, dens, bedrooms, sunrooms, recreation rooms, closets, hallways, laundry areas, and similar rooms. Six protection methods are listed — the combination-type breaker at the panel is the common one.",
+      "citation": "210.12(A), (B)"
+    },
+    {
+      "id": "qc-spacing",
+      "title": "Dwelling Receptacle Spacing",
+      "body": "Walls (210.52(A)): no point along the floor line more than 6 ft from a receptacle; wall spaces 2 ft or wider get one. Kitchen counters (210.52(C)): no point more than 24 in. from a receptacle; counters 12 in. or wider get one. Hallways 10 ft or longer: at least one receptacle. Bathrooms: one within 3 ft of each basin's outside edge. Outdoors: one front and one back of a dwelling, not more than 6½ ft above grade.",
+      "citation": "210.52"
+    },
+    {
+      "id": "qc-vd",
+      "title": "Voltage Drop Formula",
+      "body": "Single-phase: VD = (2 × K × I × L) ÷ CM. Three-phase: VD = (1.732 × K × I × L) ÷ CM. K = 12.9 for copper, 21.2 for aluminum. L = one-way distance in feet. CM from Chapter 9 Table 8. Targets (informational notes): 3% max for a branch circuit or feeder, 5% total for feeder + branch together.",
+      "citation": "210.19(A) Informational Note; Ch. 9 Table 8"
+    },
+    {
+      "id": "qc-boxfill",
+      "title": "Box Fill Counting Rules",
+      "body": "Count at the volume of the LARGEST conductor in the box: each conductor that enters the box and terminates or is spliced = 1; each device yoke = 2; ALL equipment grounding conductors together = 1; ALL internal clamps together = 1; pigtails that originate and terminate inside the same box = 0. Volume per conductor from Table 314.16(B): 14 AWG 2.00, 12 AWG 2.25, 10 AWG 2.50, 8 AWG 3.00, 6 AWG 5.00 cu in.",
+      "citation": "314.16(B)"
+    },
+    {
+      "id": "qc-breakers",
+      "title": "Standard Breaker & Fuse Sizes",
+      "body": "240.6(A) standard ampere ratings: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1600, 2000, 2500, 3000, 4000, 5000, 6000. Small-conductor caps (240.4(D)): 14 AWG Cu = 15A, 12 AWG Cu = 20A, 10 AWG Cu = 30A; 12 AWG Al = 15A, 10 AWG Al = 25A.",
+      "citation": "240.6(A); 240.4(D)"
+    },
+    {
+      "id": "qc-derate",
+      "title": "Ampacity Derating Recipe",
+      "body": "1) Start with the Table 310.16 value in the column matching the conductor's insulation rating (THHN = 90°C). 2) Multiply by the ambient correction factor, Table 310.15(B)(1). 3) Multiply by the bundling adjustment, Table 310.15(C)(1), if more than 3 current-carrying conductors share the raceway. 4) Compare with the terminal-temperature column (110.14(C): 60°C for circuits 100A and under unless marked otherwise, 75°C above 100A) — the LOWER number is the ampacity.",
+      "citation": "310.15; 110.14(C)"
+    },
+    {
+      "id": "qc-service",
+      "title": "Service Disconnect Rules",
+      "body": "Maximum 6 disconnects (throws) grouped together (230.71). Location: readily accessible, nearest the point of entrance if inside (230.70). Minimum ratings (230.79): one-family dwelling 100A; other services 60A; two 2-wire circuits 30A; single circuit 15A. 2023: one- and two-family dwellings also need an exterior EMERGENCY disconnect, marked as such (230.85).",
+      "citation": "230.70, 230.71, 230.79, 230.85"
+    },
+    {
+      "id": "qc-tap",
+      "title": "Feeder Tap Rules (240.21(B))",
+      "body": "10-foot tap: tap conductor ampacity at least 1/10 the feeder OCPD rating, terminates in a single breaker/fuse not exceeding the tap ampacity, raceway protected. 25-foot tap: ampacity at least 1/3 the feeder OCPD rating, protected from physical damage. Unlimited-length outside taps and transformer secondary rules (240.21(C)) have their own conditions. Taps never tap taps.",
+      "citation": "240.21(B)(1), (B)(2)"
+    },
+    {
+      "id": "qc-pool",
+      "title": "Pool Bonding Quick Card",
+      "body": "Bond ALL of these together with solid copper, minimum 8 AWG (680.26): the water, metal fittings and parts within 5 ft, the reinforcing steel / conductive pool shell, the perimeter surface out to 3 ft, pumps and equipment. This is BONDING (voltage equalization), not grounding — no ground rod, and it is not sized from Table 250.66. Pump branch circuits need GFCI protection (680.21(C)).",
+      "citation": "680.26; 680.21(C)"
+    }
+  ],
+  "tables": [
+    {
+      "id": "t-31016",
+      "title": "Conductor Ampacities — Table 310.16 (not more than 3 CCCs in raceway, 30°C ambient)",
+      "citation": "Table 310.16",
+      "note": "Most-used rows. Values are the starting point only — apply correction/adjustment factors and the 110.14(C) terminal limit.",
+      "columns": [
+        "Size (AWG/kcmil)",
+        "Cu 60°C",
+        "Cu 75°C",
+        "Cu 90°C",
+        "Al 60°C",
+        "Al 75°C",
+        "Al 90°C"
+      ],
+      "rows": [
+        [
+          "14",
+          "15",
+          "20",
+          "25",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "12",
+          "20",
+          "25",
+          "30",
+          "15",
+          "20",
+          "25"
+        ],
+        [
+          "10",
+          "30",
+          "35",
+          "40",
+          "25",
+          "30",
+          "35"
+        ],
+        [
+          "8",
+          "40",
+          "50",
+          "55",
+          "30",
+          "40",
+          "45"
+        ],
+        [
+          "6",
+          "55",
+          "65",
+          "75",
+          "40",
+          "50",
+          "60"
+        ],
+        [
+          "4",
+          "70",
+          "85",
+          "95",
+          "55",
+          "65",
+          "75"
+        ],
+        [
+          "3",
+          "85",
+          "100",
+          "115",
+          "65",
+          "75",
+          "85"
+        ],
+        [
+          "2",
+          "95",
+          "115",
+          "130",
+          "75",
+          "90",
+          "100"
+        ],
+        [
+          "1",
+          "110",
+          "130",
+          "145",
+          "85",
+          "100",
+          "115"
+        ],
+        [
+          "1/0",
+          "125",
+          "150",
+          "170",
+          "100",
+          "120",
+          "135"
+        ],
+        [
+          "2/0",
+          "145",
+          "175",
+          "195",
+          "115",
+          "135",
+          "150"
+        ],
+        [
+          "3/0",
+          "165",
+          "200",
+          "225",
+          "130",
+          "155",
+          "175"
+        ],
+        [
+          "4/0",
+          "195",
+          "230",
+          "260",
+          "150",
+          "180",
+          "205"
+        ],
+        [
+          "250",
+          "215",
+          "255",
+          "290",
+          "170",
+          "205",
+          "230"
+        ],
+        [
+          "350",
+          "260",
+          "310",
+          "350",
+          "210",
+          "250",
+          "280"
+        ],
+        [
+          "500",
+          "320",
+          "380",
+          "430",
+          "260",
+          "310",
+          "350"
+        ]
+      ]
+    },
+    {
+      "id": "t-25066",
+      "title": "Grounding Electrode Conductor Sizing — Table 250.66",
+      "citation": "Table 250.66",
+      "note": "Based on the largest ungrounded service-entrance conductor (or equivalent area for parallel sets).",
+      "columns": [
+        "Largest Service Conductor — Copper",
+        "Largest Service Conductor — Aluminum",
+        "GEC — Copper",
+        "GEC — Aluminum"
+      ],
+      "rows": [
+        [
+          "2 AWG or smaller",
+          "1/0 or smaller",
+          "8 AWG",
+          "6 AWG"
+        ],
+        [
+          "1 or 1/0 AWG",
+          "2/0 or 3/0 AWG",
+          "6 AWG",
+          "4 AWG"
+        ],
+        [
+          "2/0 or 3/0 AWG",
+          "4/0 AWG or 250 kcmil",
+          "4 AWG",
+          "2 AWG"
+        ],
+        [
+          "Over 3/0 thru 350 kcmil",
+          "Over 250 thru 500 kcmil",
+          "2 AWG",
+          "1/0 AWG"
+        ],
+        [
+          "Over 350 thru 600 kcmil",
+          "Over 500 thru 900 kcmil",
+          "1/0 AWG",
+          "3/0 AWG"
+        ],
+        [
+          "Over 600 thru 1100 kcmil",
+          "Over 900 thru 1750 kcmil",
+          "2/0 AWG",
+          "4/0 AWG"
+        ],
+        [
+          "Over 1100 kcmil",
+          "Over 1750 kcmil",
+          "3/0 AWG",
+          "250 kcmil"
+        ]
+      ]
+    },
+    {
+      "id": "t-250122",
+      "title": "Equipment Grounding Conductor Sizing — Table 250.122",
+      "citation": "Table 250.122",
+      "note": "Based on the rating of the overcurrent device ahead of the circuit. If conductors are upsized, upsize the EGC proportionally (250.122(B)).",
+      "columns": [
+        "Overcurrent Device (A)",
+        "EGC — Copper",
+        "EGC — Aluminum"
+      ],
+      "rows": [
+        [
+          "15",
+          "14 AWG",
+          "12 AWG"
+        ],
+        [
+          "20",
+          "12 AWG",
+          "10 AWG"
+        ],
+        [
+          "30",
+          "10 AWG",
+          "8 AWG"
+        ],
+        [
+          "40",
+          "10 AWG",
+          "8 AWG"
+        ],
+        [
+          "60",
+          "10 AWG",
+          "8 AWG"
+        ],
+        [
+          "100",
+          "8 AWG",
+          "6 AWG"
+        ],
+        [
+          "200",
+          "6 AWG",
+          "4 AWG"
+        ],
+        [
+          "300",
+          "4 AWG",
+          "2 AWG"
+        ],
+        [
+          "400",
+          "3 AWG",
+          "1 AWG"
+        ],
+        [
+          "500",
+          "2 AWG",
+          "1/0 AWG"
+        ],
+        [
+          "600",
+          "1 AWG",
+          "2/0 AWG"
+        ],
+        [
+          "800",
+          "1/0 AWG",
+          "3/0 AWG"
+        ],
+        [
+          "1000",
+          "2/0 AWG",
+          "4/0 AWG"
+        ],
+        [
+          "1200",
+          "3/0 AWG",
+          "250 kcmil"
+        ],
+        [
+          "1600",
+          "4/0 AWG",
+          "250 kcmil"
+        ],
+        [
+          "2000",
+          "250 kcmil",
+          "350 kcmil"
+        ]
+      ]
+    },
+    {
+      "id": "t-ch9t1",
+      "title": "Conduit Fill Percentages — Chapter 9, Table 1",
+      "citation": "Chapter 9, Table 1",
+      "note": "Nipples not over 24 in. long may be filled to 60% and are exempt from ampacity adjustment factors.",
+      "columns": [
+        "Number of Conductors",
+        "Maximum Fill"
+      ],
+      "rows": [
+        [
+          "1",
+          "53%"
+        ],
+        [
+          "2",
+          "31%"
+        ],
+        [
+          "3 or more",
+          "40%"
+        ],
+        [
+          "Nipple (≤ 24 in.), any count",
+          "60%"
+        ]
+      ]
+    },
+    {
+      "id": "t-ch9t4",
+      "title": "Raceway Internal Areas — Chapter 9, Table 4 (sq in.)",
+      "citation": "Chapter 9, Table 4",
+      "note": "Most-used trade sizes. 'Allowable' column = 40% fill (3 or more conductors).",
+      "columns": [
+        "Raceway",
+        "Trade Size",
+        "Total Area",
+        "Allowable (40%)"
+      ],
+      "rows": [
+        [
+          "EMT",
+          "1/2",
+          "0.304",
+          "0.122"
+        ],
+        [
+          "EMT",
+          "3/4",
+          "0.533",
+          "0.213"
+        ],
+        [
+          "EMT",
+          "1",
+          "0.864",
+          "0.346"
+        ],
+        [
+          "EMT",
+          "1-1/4",
+          "1.496",
+          "0.598"
+        ],
+        [
+          "EMT",
+          "1-1/2",
+          "2.036",
+          "0.814"
+        ],
+        [
+          "EMT",
+          "2",
+          "3.356",
+          "1.342"
+        ],
+        [
+          "EMT",
+          "2-1/2",
+          "5.858",
+          "2.343"
+        ],
+        [
+          "EMT",
+          "3",
+          "8.846",
+          "3.538"
+        ],
+        [
+          "EMT",
+          "4",
+          "14.753",
+          "5.901"
+        ],
+        [
+          "PVC Schedule 40",
+          "1/2",
+          "0.285",
+          "0.114"
+        ],
+        [
+          "PVC Schedule 40",
+          "3/4",
+          "0.508",
+          "0.203"
+        ],
+        [
+          "PVC Schedule 40",
+          "1",
+          "0.832",
+          "0.333"
+        ],
+        [
+          "PVC Schedule 40",
+          "1-1/4",
+          "1.453",
+          "0.581"
+        ],
+        [
+          "PVC Schedule 40",
+          "1-1/2",
+          "1.986",
+          "0.794"
+        ],
+        [
+          "PVC Schedule 40",
+          "2",
+          "3.291",
+          "1.316"
+        ],
+        [
+          "RMC",
+          "1/2",
+          "0.314",
+          "0.125"
+        ],
+        [
+          "RMC",
+          "3/4",
+          "0.549",
+          "0.220"
+        ],
+        [
+          "RMC",
+          "1",
+          "0.887",
+          "0.355"
+        ],
+        [
+          "RMC",
+          "1-1/4",
+          "1.526",
+          "0.610"
+        ],
+        [
+          "RMC",
+          "1-1/2",
+          "2.071",
+          "0.828"
+        ],
+        [
+          "RMC",
+          "2",
+          "3.408",
+          "1.363"
+        ]
+      ]
+    },
+    {
+      "id": "t-ch9t5",
+      "title": "Conductor Areas, THHN/THWN — Chapter 9, Table 5 (sq in.)",
+      "citation": "Chapter 9, Table 5",
+      "note": "Use the column for the actual insulation type in real work — THHN values shown.",
+      "columns": [
+        "Size",
+        "THHN Area (sq in.)"
+      ],
+      "rows": [
+        [
+          "14 AWG",
+          "0.0097"
+        ],
+        [
+          "12 AWG",
+          "0.0133"
+        ],
+        [
+          "10 AWG",
+          "0.0211"
+        ],
+        [
+          "8 AWG",
+          "0.0366"
+        ],
+        [
+          "6 AWG",
+          "0.0507"
+        ],
+        [
+          "4 AWG",
+          "0.0824"
+        ],
+        [
+          "3 AWG",
+          "0.0973"
+        ],
+        [
+          "2 AWG",
+          "0.1158"
+        ],
+        [
+          "1 AWG",
+          "0.1562"
+        ],
+        [
+          "1/0 AWG",
+          "0.1855"
+        ],
+        [
+          "2/0 AWG",
+          "0.2223"
+        ],
+        [
+          "3/0 AWG",
+          "0.2679"
+        ],
+        [
+          "4/0 AWG",
+          "0.3237"
+        ]
+      ]
+    },
+    {
+      "id": "t-31416b",
+      "title": "Box Fill Volume Allowances — Table 314.16(B)",
+      "citation": "Table 314.16(B)",
+      "columns": [
+        "Conductor Size",
+        "Volume per Conductor (cu in.)"
+      ],
+      "rows": [
+        [
+          "18 AWG",
+          "1.50"
+        ],
+        [
+          "16 AWG",
+          "1.75"
+        ],
+        [
+          "14 AWG",
+          "2.00"
+        ],
+        [
+          "12 AWG",
+          "2.25"
+        ],
+        [
+          "10 AWG",
+          "2.50"
+        ],
+        [
+          "8 AWG",
+          "3.00"
+        ],
+        [
+          "6 AWG",
+          "5.00"
+        ]
+      ]
+    },
+    {
+      "id": "t-31416a",
+      "title": "Standard Metal Box Volumes — Table 314.16(A)",
+      "citation": "Table 314.16(A)",
+      "note": "Common boxes. Nonmetallic box volumes are marked on the box itself.",
+      "columns": [
+        "Box",
+        "Volume (cu in.)"
+      ],
+      "rows": [
+        [
+          "3 × 2 × 2-1/2 device box",
+          "12.5"
+        ],
+        [
+          "3 × 2 × 3-1/2 device box",
+          "18.0"
+        ],
+        [
+          "4 × 1-1/2 square box",
+          "18.0"
+        ],
+        [
+          "4 × 2-1/8 octagonal box",
+          "21.5"
+        ],
+        [
+          "4-11/16 × 1-1/2 square box",
+          "25.5"
+        ],
+        [
+          "4 × 2-1/8 square box",
+          "30.3"
+        ],
+        [
+          "4-11/16 × 2-1/8 square box",
+          "42.0"
+        ]
+      ]
+    },
+    {
+      "id": "t-430248",
+      "title": "Motor Full-Load Currents, Single-Phase — Table 430.248",
+      "citation": "Table 430.248",
+      "note": "Use these (not nameplate FLA) for conductor and short-circuit protection sizing.",
+      "columns": [
+        "HP",
+        "115V (A)",
+        "230V (A)"
+      ],
+      "rows": [
+        [
+          "1/2",
+          "9.8",
+          "4.9"
+        ],
+        [
+          "3/4",
+          "13.8",
+          "6.9"
+        ],
+        [
+          "1",
+          "16",
+          "8"
+        ],
+        [
+          "1-1/2",
+          "20",
+          "10"
+        ],
+        [
+          "2",
+          "24",
+          "12"
+        ],
+        [
+          "3",
+          "34",
+          "17"
+        ],
+        [
+          "5",
+          "56",
+          "28"
+        ],
+        [
+          "7-1/2",
+          "80",
+          "40"
+        ],
+        [
+          "10",
+          "100",
+          "50"
+        ]
+      ]
+    },
+    {
+      "id": "t-430250",
+      "title": "Motor Full-Load Currents, Three-Phase — Table 430.250",
+      "citation": "Table 430.250",
+      "note": "Most-used horsepower rows. 460V values are exactly half the 230V values.",
+      "columns": [
+        "HP",
+        "208V (A)",
+        "230V (A)",
+        "460V (A)",
+        "575V (A)"
+      ],
+      "rows": [
+        [
+          "5",
+          "16.7",
+          "15.2",
+          "7.6",
+          "6.1"
+        ],
+        [
+          "10",
+          "30.8",
+          "28",
+          "14",
+          "11"
+        ],
+        [
+          "20",
+          "59.4",
+          "54",
+          "27",
+          "22"
+        ],
+        [
+          "25",
+          "74.8",
+          "68",
+          "34",
+          "27"
+        ],
+        [
+          "30",
+          "88",
+          "80",
+          "40",
+          "32"
+        ],
+        [
+          "40",
+          "114",
+          "104",
+          "52",
+          "41"
+        ],
+        [
+          "50",
+          "143",
+          "130",
+          "65",
+          "52"
+        ],
+        [
+          "60",
+          "169",
+          "154",
+          "77",
+          "62"
+        ],
+        [
+          "75",
+          "211",
+          "192",
+          "96",
+          "77"
+        ],
+        [
+          "100",
+          "273",
+          "248",
+          "124",
+          "99"
+        ]
+      ]
+    },
+    {
+      "id": "t-31015b1",
+      "title": "Ambient Temperature Correction Factors — Table 310.15(B)(1)",
+      "citation": "Table 310.15(B)(1)",
+      "note": "Multiply the Table 310.16 ampacity by the factor for the conductor's insulation rating.",
+      "columns": [
+        "Ambient Temp",
+        "60°C",
+        "75°C",
+        "90°C"
+      ],
+      "rows": [
+        [
+          "21–25°C (70–77°F)",
+          "1.08",
+          "1.05",
+          "1.04"
+        ],
+        [
+          "26–30°C (78–86°F)",
+          "1.00",
+          "1.00",
+          "1.00"
+        ],
+        [
+          "31–35°C (87–95°F)",
+          "0.91",
+          "0.94",
+          "0.96"
+        ],
+        [
+          "36–40°C (96–104°F)",
+          "0.82",
+          "0.88",
+          "0.91"
+        ],
+        [
+          "41–45°C (105–113°F)",
+          "0.71",
+          "0.82",
+          "0.87"
+        ],
+        [
+          "46–50°C (114–122°F)",
+          "0.58",
+          "0.75",
+          "0.82"
+        ],
+        [
+          "51–55°C (123–131°F)",
+          "0.41",
+          "0.67",
+          "0.76"
+        ],
+        [
+          "56–60°C (132–140°F)",
+          "—",
+          "0.58",
+          "0.71"
+        ]
+      ]
+    },
+    {
+      "id": "t-31015c1",
+      "title": "Adjustment Factors, More Than 3 Current-Carrying Conductors — Table 310.15(C)(1)",
+      "citation": "Table 310.15(C)(1)",
+      "columns": [
+        "Current-Carrying Conductors",
+        "Adjustment"
+      ],
+      "rows": [
+        [
+          "1–3",
+          "100%"
+        ],
+        [
+          "4–6",
+          "80%"
+        ],
+        [
+          "7–9",
+          "70%"
+        ],
+        [
+          "10–20",
+          "50%"
+        ],
+        [
+          "21–30",
+          "45%"
+        ],
+        [
+          "31–40",
+          "40%"
+        ],
+        [
+          "41 and above",
+          "35%"
+        ]
+      ]
+    },
+    {
+      "id": "t-22042",
+      "title": "Dwelling Lighting Load Demand Factors — Table 220.42",
+      "citation": "Table 220.42",
+      "note": "Applies to the combined general lighting + small-appliance + laundry load in a dwelling.",
+      "columns": [
+        "Portion of Load (VA)",
+        "Demand Factor"
+      ],
+      "rows": [
+        [
+          "First 3,000",
+          "100%"
+        ],
+        [
+          "3,001 to 120,000",
+          "35%"
+        ],
+        [
+          "Over 120,000",
+          "25%"
+        ]
+      ]
+    },
+    {
+      "id": "t-3005",
+      "title": "Minimum Burial Cover — Table 300.5 (summary)",
+      "citation": "Table 300.5",
+      "note": "Summary of the most-used rows. 'Cover' is measured from the top of the wiring method to finished grade.",
+      "columns": [
+        "Situation",
+        "Minimum Cover"
+      ],
+      "rows": [
+        [
+          "Direct-buried cable, general",
+          "24 in."
+        ],
+        [
+          "Type UF/PVC conduit, general",
+          "18 in."
+        ],
+        [
+          "Rigid or intermediate metal conduit, general",
+          "6 in."
+        ],
+        [
+          "Residential branch circuit ≤120V, ≤20A, GFCI protected (direct burial)",
+          "12 in."
+        ],
+        [
+          "Under streets, highways, driveways, parking lots (all methods)",
+          "24 in."
+        ],
+        [
+          "Under a building",
+          "0 in. — raceway required for direct-burial methods"
+        ]
+      ]
+    }
+  ],
+  "walkthroughs": [
+    {
+      "id": "wk-vd",
+      "title": "Voltage Drop: Upsizing a Long 120V Run",
+      "citation": "210.19(A) Note; Ch. 9 Table 8",
+      "intro": "A 16A load sits 150 ft (one way) from the panel on a 120V circuit. Keep branch-circuit drop at or under 3% (3.6V).",
+      "steps": [
+        "Formula (single-phase, copper): VD = (2 × 12.9 × I × L) ÷ CM.",
+        "Try 12 AWG (6,530 CM): VD = (2 × 12.9 × 16 × 150) ÷ 6,530 = 61,920 ÷ 6,530 = 9.5V → 7.9%. Fails badly.",
+        "Try 8 AWG (16,510 CM): VD = 61,920 ÷ 16,510 = 3.75V → 3.1%. Still just over 3%.",
+        "Try 6 AWG (26,240 CM): VD = 61,920 ÷ 26,240 = 2.36V → 2.0%. Passes.",
+        "Check: 6 AWG copper also satisfies ampacity for 16A easily, and the EGC must be upsized proportionally with the circuit conductors (250.122(B))."
+      ],
+      "result": "Use 6 AWG copper for the run — distance, not ampacity, drives this design."
+    },
+    {
+      "id": "wk-dwelling",
+      "title": "Dwelling Standard Load Calculation (220, Part III)",
+      "citation": "220.40–220.55",
+      "intro": "1,800 sq ft house, two small-appliance circuits, one laundry circuit, 12 kW range, 5 kW dryer, 4.5 kW water heater. Find the service load.",
+      "steps": [
+        "General lighting: 1,800 sq ft × 3 VA = 5,400 VA (220.41).",
+        "Small appliance: 2 × 1,500 = 3,000 VA. Laundry: 1 × 1,500 = 1,500 VA. Subtotal: 9,900 VA.",
+        "Apply Table 220.42 demand: first 3,000 VA at 100% = 3,000; remaining 6,900 VA at 35% = 2,415. General demand load = 5,415 VA.",
+        "Range: Table 220.55 Column C for one range ≤ 12 kW = 8,000 VA.",
+        "Dryer: 5,000 VA minimum (220.54). Water heater: 4,500 VA at 100%.",
+        "Total: 5,415 + 8,000 + 5,000 + 4,500 = 22,915 VA. Amps: 22,915 ÷ 240 = 95.5A."
+      ],
+      "result": "Minimum 100A service (230.79(C) also sets 100A as the dwelling floor). Dwelling service conductors may be sized from Table 310.12: 4 AWG copper for 100A."
+    },
+    {
+      "id": "wk-boxfill",
+      "title": "Box Fill: Will It Fit?",
+      "citation": "314.16",
+      "intro": "A box receives four 12 AWG circuit conductors, one duplex receptacle, internal clamps, and equipment grounding conductors. Pigtails stay inside the box.",
+      "steps": [
+        "Circuit conductors: 4 × 1 = 4 counts.",
+        "Receptacle yoke: 1 device × 2 = 2 counts (314.16(B)(4)).",
+        "Equipment grounding conductors: all together = 1 count (314.16(B)(5)).",
+        "Internal clamps: all together = 1 count (314.16(B)(2)). Pigtails originating and terminating in the box: 0 (314.16(B)(1)).",
+        "Total: 4 + 2 + 1 + 1 = 8 counts × 2.25 cu in. (12 AWG, Table 314.16(B)) = 18.0 cu in."
+      ],
+      "result": "Needs at least 18.0 cu in. — a 4 in. × 1½ in. square box (18.0) or a 3 in. × 2 in. × 3½ in. device box (18.0) from Table 314.16(A) just makes it."
+    },
+    {
+      "id": "wk-conduit",
+      "title": "Conduit Fill: Three Motors' Worth of Wire in EMT",
+      "citation": "Chapter 9, Tables 1, 4, 5",
+      "intro": "Run three 6 AWG THHN, three 8 AWG THHN, and one 10 AWG THHN ground in one EMT. Find the minimum trade size.",
+      "steps": [
+        "Areas from Table 5 (THHN): 6 AWG = 0.0507, 8 AWG = 0.0366, 10 AWG = 0.0211 sq in.",
+        "Total: (3 × 0.0507) + (3 × 0.0366) + 0.0211 = 0.1521 + 0.1098 + 0.0211 = 0.2830 sq in.",
+        "Seven conductors = 'over 2' so the 40% column of Table 4 applies.",
+        "¾ in. EMT 40% = 0.213 sq in. — too small. 1 in. EMT 40% = 0.346 sq in. — fits."
+      ],
+      "result": "Minimum 1 in. EMT. (In the field, most electricians would pull this in 1¼ in. for an easier pull — the Code gives the floor, not the comfort level.)"
+    },
+    {
+      "id": "wk-motor",
+      "title": "Motor Branch Circuit, Start to Finish",
+      "citation": "430.22, 430.32, 430.52, 430.110",
+      "intro": "One 10 hp, 230V, three-phase motor. Nameplate FLA 27A, service factor 1.15. Size conductors, breaker, overloads, and disconnect.",
+      "steps": [
+        "FLC from Table 430.250 for 10 hp at 230V = 28A. Use 28A for everything except overloads (430.6(A)).",
+        "Conductors: 28 × 125% = 35A (430.22) → 10 AWG copper at 75°C = 35A. Exactly enough.",
+        "Inverse-time breaker: Table 430.52 allows 250% × 28 = 70A → a standard 70A breaker (240.6).",
+        "Overloads: nameplate 27A × 125% (SF 1.15) = 33.75A maximum trip selection (430.32(A)(1)).",
+        "Disconnect: at least 115% × 28 = 32.2A and horsepower rated — a 30A switch is too small; use the next suitable HP-rated switch (typically 60A frame for 10 hp at 230V)."
+      ],
+      "result": "10 AWG Cu conductors, 70A inverse-time breaker, overloads set ≤ 33.75A, HP-rated disconnect ≥ 32.2A."
+    },
+    {
+      "id": "wk-optional",
+      "title": "Dwelling Optional Load Calculation (220.82)",
+      "citation": "220.82",
+      "intro": "A 2,400 sq ft all-electric house: two small-appliance circuits, laundry, 12 kW range, 5.5 kW dryer, 4.5 kW water heater, 1.2 kW dishwasher, 0.9 kW disposal, and a 5.8 kVA air conditioner (heat is gas).",
+      "steps": [
+        "General: 2,400 × 3 VA = 7,200 VA. Small appliance 3,000 VA + laundry 1,500 VA = 11,700 VA connected general.",
+        "Appliances at nameplate: 12,000 + 5,500 + 4,500 + 1,200 + 900 = 24,100 VA.",
+        "Connected total before HVAC: 11,700 + 24,100 = 35,800 VA.",
+        "220.82(B) demand: first 10 kVA at 100% = 10,000; remainder 25,800 × 40% = 10,320. Subtotal = 20,320 VA.",
+        "HVAC: take the larger of heat or A/C at 100% — A/C 5,800 VA (220.82(C)). Total = 26,120 VA.",
+        "Amps: 26,120 ÷ 240 = 108.8A → next standard service size 125A (110A exists in 240.6 but 125A is the practical choice)."
+      ],
+      "result": "125A service. Service conductors from Table 310.12: 2 AWG copper (or 1/0 aluminum) for a 125A dwelling service."
+    }
+  ]
+}

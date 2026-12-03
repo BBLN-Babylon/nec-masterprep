@@ -61,3 +61,25 @@ export function calcMotorSizing(tableFLC: number, nameplateFLA: number, serviceF
     maxDualElementFuseAmps: Number((tableFLC * 1.75).toFixed(2)),
   };
 }
+
+/**
+ * Common metal box volumes from Table 314.16(A) — used to turn a calculated
+ * box-fill volume into an actual box you can buy.
+ */
+export const STANDARD_BOXES_314_16A: { label: string; cuIn: number }[] = [
+  { label: '3" × 2" × 2½" device box', cuIn: 12.5 },
+  { label: '3" × 2" × 3½" device box', cuIn: 18.0 },
+  { label: '4" × 1½" square box', cuIn: 18.0 },
+  { label: '4" × 2⅛" octagonal box', cuIn: 21.5 },
+  { label: '4-11/16" × 1½" square box', cuIn: 25.5 },
+  { label: '4" × 2⅛" square box', cuIn: 30.3 },
+  { label: '4-11/16" × 2⅛" square box', cuIn: 42.0 },
+];
+
+/** Smallest standard Table 314.16(A) box that holds the required volume. */
+export function smallestStandardBox(
+  requiredCuIn: number
+): { label: string; cuIn: number } | null {
+  const sorted = [...STANDARD_BOXES_314_16A].sort((a, b) => a.cuIn - b.cuIn);
+  return sorted.find((b) => b.cuIn >= requiredCuIn) ?? null;
+}
