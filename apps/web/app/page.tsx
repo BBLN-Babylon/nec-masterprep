@@ -49,6 +49,7 @@ import {
 import {
   RichText,
   CodeWordingCallout,
+  MemoryHook,
   findArticleEntry,
   refDomId,
   type GoRef,
@@ -853,6 +854,7 @@ function StudyTab({
                   fromLabel={`Study question — ${served.q.citation}`}
                 />
               </p>
+              <MemoryHook hook={served.q.memoryHook} />
               {findArticleEntry(served.q.article.split(".")[0]) && (
                 <div className="refchips" style={{ marginBottom: 12 }}>
                   <button
@@ -1063,6 +1065,7 @@ function ExamTab({
                     fromLabel="Mock exam review"
                   />
                 </p>
+                <MemoryHook hook={items[i].q.memoryHook} />
                 {codeWordingForQuestion(items[i].q.article, 1).map((entry) => (
                   <CodeWordingCallout key={entry.id} entry={entry} />
                 ))}

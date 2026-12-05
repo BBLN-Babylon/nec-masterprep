@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { articles, splitTableRefs, type CodeWordingEntry } from "@nec/content";
 import type { RefPlace } from "../lib/nav";
 
@@ -29,9 +30,19 @@ export type GoRef = (
 /** Jump from a reference entry to a lesson that uses it (forward flip). */
 export type GoLesson = (lessonId: string, fromLabel: string) => void;
 
-/** Free official read-only access to the NEC (NFPA Link). */
+/**
+ * Free official read-only access to the NEC: NFPA Link's free-access reader
+ * for NFPA 70, 2023 edition. This is the front door of the free viewer — it
+ * always opens at the start of the book. NFPA Link offers NO per-section
+ * deep link for free access (investigated Dec 2026: the free-access route
+ * takes only code + edition, renders scanned page images, and starts on
+ * page 1; the per-section permalinks in the paid product key off internal
+ * ids, not printed section numbers). So the callout below pairs this link
+ * with the exact section number, a tap-to-copy button, and a search
+ * instruction instead of pretending the link lands on the section.
+ */
 export const NFPA_NEC_URL =
-  "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70";
+  "https://link.nfpa.org/free-access/publications/70/2023";
 
 /** DOM id for a reference entry, used for scroll + highlight on deep links. */
 export function refDomId(kind: RefKind, id: string): string {
@@ -93,10 +104,44 @@ export function RichText({
 }
 
 /**
+ * One-line memory hook, shown wherever an answer or rule is revealed —
+ * always WITH the explanation, never instead of it.
+ */
+export function MemoryHook({ hook }: { hook: string }) {
+  if (!hook) return null;
+  return (
+    <p className="memoryhook">
+      <span className="memoryhook-label">🧠 Remember it:</span> {hook}
+    </p>
+  );
+}
+
+/** Tap-to-copy button for an NEC section number (e.g. "250.122"). */
+function CopySectionButton({ section }: { section: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(section);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <button type="button" className="codeword-copy" onClick={copy}>
+      {copied ? "✓ Copied" : `📋 Copy ${section}`}
+    </button>
+  );
+}
+
+/**
  * "Code wording" callout: a short verbatim excerpt of the operative NEC rule
  * (kept to one or two sentences — the NEC is NFPA-copyrighted), our own note
- * on why the phrase matters, and a one-tap link to the full official text in
- * NFPA's free online access.
+ * on why the phrase matters, a memory hook, and directions to the full
+ * official text in NFPA's free online access. The free viewer cannot be
+ * deep-linked to a section (see NFPA_NEC_URL), so the section number is
+ * shown prominently with a copy button and a search instruction.
  */
 export function CodeWordingCallout({ entry }: { entry: CodeWordingEntry }) {
   return (
@@ -106,14 +151,24 @@ export function CodeWordingCallout({ entry }: { entry: CodeWordingEntry }) {
       </div>
       <blockquote className="codeword-quote">“{entry.excerpt}”</blockquote>
       <p className="codeword-note">{entry.note}</p>
+      <MemoryHook hook={entry.memoryHook} />
+      <div className="codeword-actions">
+        <span className="codeword-section">NEC {entry.section}</span>
+        <CopySectionButton section={entry.section} />
+      </div>
       <a
         className="codeword-link"
         href={NFPA_NEC_URL}
         target="_blank"
         rel="noreferrer"
       >
-        Read the full official text — free on NFPA Link ↗
+        Open the free NEC ↗
       </a>
+      <p className="codeword-hint">
+        The free viewer opens at the front of the book — once it loads, search{" "}
+        <strong>{entry.section}</strong> in the viewer&apos;s search box to
+        jump to this section. (A free NFPA account sign-in may be required.)
+      </p>
     </div>
   );
 }
