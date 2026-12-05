@@ -18,6 +18,14 @@
         "label": "Readily Accessible",
         "value": "No tools (except keys), no ladders, no climbing"
       }
+    ],
+    "keywords": [
+      "definitions",
+      "what does this word mean",
+      "vocabulary",
+      "in sight from definition",
+      "readily accessible definition",
+      "continuous load definition"
     ]
   },
   {
@@ -51,6 +59,12 @@
         "label": "110.14(C) <=100A / #14-#1",
         "value": "60°C column unless terminals marked 75°C"
       }
+    ],
+    "keywords": [
+      "general requirements",
+      "working space rules",
+      "termination temperature",
+      "equipment installation rules"
     ]
   },
   {
@@ -76,6 +90,12 @@
         "label": "2023 GFCI Sink Distance",
         "value": "Within 6 ft of top inside edge of bowl (125V-250V)"
       }
+    ],
+    "keywords": [
+      "branch circuits",
+      "gfci and afci rules",
+      "branch circuit requirements",
+      "outlets and circuits article"
     ]
   },
   {
@@ -101,6 +121,13 @@
         "label": "Electric Dryer Min Load",
         "value": "5,000 VA or nameplate rating (whichever is larger)"
       }
+    ],
+    "keywords": [
+      "load calculations",
+      "service load calculation",
+      "how to calculate loads",
+      "demand factors",
+      "lighting load"
     ]
   },
   {
@@ -126,6 +153,12 @@
         "label": "2023 Emergency Disconnect (230.85)",
         "value": "Required outside in readily accessible location for 1- & 2-family dwellings"
       }
+    ],
+    "keywords": [
+      "services",
+      "service disconnect",
+      "overhead service clearances",
+      "service entrance rules"
     ]
   },
   {
@@ -147,6 +180,12 @@
         "label": "Standard Breaker Sizes (240.6)",
         "value": "15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200..."
       }
+    ],
+    "keywords": [
+      "overcurrent protection",
+      "breaker rules",
+      "fuses",
+      "next size up rule"
     ]
   },
   {
@@ -172,6 +211,13 @@
         "label": "EGC Sizing Table",
         "value": "Table 250.122 (based on OCPD rating protecting the circuit)"
       }
+    ],
+    "keywords": [
+      "grounding and bonding",
+      "ground rods",
+      "bonding rules",
+      "grounding electrode system",
+      "gec and egc"
     ]
   },
   {
@@ -197,6 +243,10 @@
         "label": "Box Fill Volumes (314.16(B))",
         "value": "14 AWG = 2.00 | 12 AWG = 2.25 | 10 AWG = 2.50 | 8 AWG = 3.00 cu in."
       }
+    ],
+    "keywords": [
+      "wiring methods ampacity and box fill overview",
+      "burial ampacity and boxes combined"
     ]
   },
   {
@@ -222,6 +272,12 @@
         "label": "Dual-Element Time-Delay Fuse Max",
         "value": "175% of Table FLC"
       }
+    ],
+    "keywords": [
+      "motors",
+      "motor rules",
+      "motor circuits",
+      "fla vs flc"
     ]
   },
   {
@@ -243,6 +299,12 @@
         "label": "Neutral per service",
         "value": "One grounded conductor per service — never paralleled neutrals from different services"
       }
+    ],
+    "keywords": [
+      "neutral identification",
+      "white wire rules",
+      "grounded conductor identification",
+      "which wire is the neutral"
     ]
   },
   {
@@ -264,6 +326,11 @@
         "label": "GFPE of Equipment",
         "value": "Feeders on solidly grounded wye systems over 1000A, 150-600V to ground (215.10)"
       }
+    ],
+    "keywords": [
+      "feeders",
+      "feeder sizing",
+      "feeder rules"
     ]
   },
   {
@@ -289,6 +356,12 @@
         "label": "Disconnect at 2nd Building",
         "value": "Required, suitable for use as service equipment (225.31/225.36)"
       }
+    ],
+    "keywords": [
+      "outside wiring",
+      "runs between buildings",
+      "detached garage wiring",
+      "overhead clearances between buildings"
     ]
   },
   {
@@ -314,6 +387,12 @@
         "label": "Under Streets (all methods)",
         "value": "24 in. cover"
       }
+    ],
+    "keywords": [
+      "wiring methods",
+      "burial cover",
+      "cable protection",
+      "general wiring rules"
     ]
   },
   {
@@ -339,6 +418,12 @@
         "label": "Parallel Conductors",
         "value": "1/0 AWG and larger, same length/material/termination (310.10(G))"
       }
+    ],
+    "keywords": [
+      "conductors",
+      "ampacity",
+      "wire sizing rules",
+      "derating"
     ]
   },
   {
@@ -364,6 +449,12 @@
         "label": "Internal Clamps Together",
         "value": "Count as 1 conductor (largest in box)"
       }
+    ],
+    "keywords": [
+      "boxes",
+      "box fill",
+      "junction box rules",
+      "box volume"
     ]
   },
   {
@@ -385,6 +476,12 @@
         "label": "Support Intervals",
         "value": "Every 4½ ft and within 12 in. of boxes (334.30)"
       }
+    ],
+    "keywords": [
+      "romex",
+      "nm cable",
+      "romex rules",
+      "where can i run romex"
     ]
   },
   {
@@ -406,6 +503,12 @@
         "label": "Largest Trade Size",
         "value": "4 inch"
       }
+    ],
+    "keywords": [
+      "emt",
+      "emt conduit rules",
+      "emt support spacing",
+      "thin wall conduit"
     ]
   },
   {
@@ -427,6 +530,12 @@
         "label": "Switch Height (ADA aside)",
         "value": "NEC sets no general height — plans and specs do"
       }
+    ],
+    "keywords": [
+      "switches",
+      "switch rules",
+      "switch height",
+      "snap switch ratings"
     ]
   },
   {
@@ -448,6 +557,12 @@
         "label": "High Leg",
         "value": "B phase, marked orange (408.3(E), 110.15)"
       }
+    ],
+    "keywords": [
+      "panelboards",
+      "panel rules",
+      "panel directory",
+      "panelboard rules"
     ]
   },
   {
@@ -469,6 +584,11 @@
         "label": "Enclosure Marking",
         "value": "Type rating where in a specific environment (409.110)"
       }
+    ],
+    "keywords": [
+      "industrial control panels",
+      "control panel rules",
+      "sccr marking"
     ]
   },
   {
@@ -494,6 +614,13 @@
         "label": "Track Lighting Load",
         "value": "150 VA per 2 ft of track (220.43(B))"
       }
+    ],
+    "keywords": [
+      "lighting fixtures",
+      "luminaires",
+      "closet lights",
+      "recessed light rules",
+      "fixture clearances"
     ]
   },
   {
@@ -515,6 +642,12 @@
         "label": "Appliance Disconnect >300 VA",
         "value": "In sight, or lockable open (422.31(B))"
       }
+    ],
+    "keywords": [
+      "appliances",
+      "water heater rules",
+      "dishwasher rules",
+      "appliance circuits"
     ]
   },
   {
@@ -536,6 +669,12 @@
         "label": "Duct Heater Disconnect",
         "value": "Within sight, or unit switch with OFF position (424.19/424.65)"
       }
+    ],
+    "keywords": [
+      "electric heat",
+      "baseboard heaters",
+      "space heating rules",
+      "duct heaters"
     ]
   },
   {
@@ -561,6 +700,13 @@
         "label": "Conductors",
         "value": "125% of rated-load current or MCA, whichever governs (440.32)"
       }
+    ],
+    "keywords": [
+      "air conditioning",
+      "hvac rules",
+      "ac disconnect",
+      "hermetic compressor",
+      "condenser wiring"
     ]
   },
   {
@@ -578,6 +724,11 @@
         "label": "Constant Voltage Generators",
         "value": "OCPD set at 115% of nameplate current (445.13(B))"
       }
+    ],
+    "keywords": [
+      "generators",
+      "generator rules",
+      "generator conductors"
     ]
   },
   {
@@ -603,6 +754,11 @@
         "label": "Dry-Type <= 112½ kVA",
         "value": "12 in. from combustibles (450.21(A))"
       }
+    ],
+    "keywords": [
+      "transformers",
+      "transformer rules",
+      "transformer protection"
     ]
   },
   {
@@ -628,6 +784,12 @@
         "label": "Seal Location (Div 1)",
         "value": "Within 18 in. of the enclosure (501.15(A)(1))"
       }
+    ],
+    "keywords": [
+      "hazardous locations",
+      "class 1 division 1",
+      "explosion protection",
+      "classified locations"
     ]
   },
   {
@@ -645,6 +807,12 @@
         "label": "Life Safety Branch Transfer",
         "value": "Power restored within 10 seconds (517.32)"
       }
+    ],
+    "keywords": [
+      "health care facilities",
+      "hospital wiring",
+      "patient care spaces",
+      "redundant grounding"
     ]
   },
   {
@@ -666,6 +834,12 @@
         "label": "Overhead Clearance — Pool to Service Drop",
         "value": "22½ ft over water/diving structures (Table 680.8)"
       }
+    ],
+    "keywords": [
+      "pools",
+      "pool wiring",
+      "hot tub rules",
+      "swimming pool rules"
     ]
   },
   {
@@ -687,6 +861,12 @@
         "label": "Wiring Separation",
         "value": "Emergency wiring independent of all other wiring (700.10(B))"
       }
+    ],
+    "keywords": [
+      "emergency systems",
+      "egress lighting power",
+      "emergency power rules",
+      "transfer time"
     ]
   },
   {
@@ -704,6 +884,12 @@
         "label": "Class 2 Source Limit",
         "value": "Listed power-limited supply (725.121)"
       }
+    ],
+    "keywords": [
+      "class 2 wiring",
+      "low voltage control wiring",
+      "thermostat wire rules",
+      "signaling circuits"
     ]
   },
   {
@@ -729,6 +915,12 @@
         "label": "Informational notes (90.5(C))",
         "value": "Explanatory only — not enforceable as a requirement"
       }
+    ],
+    "keywords": [
+      "introduction to the code",
+      "purpose of the code",
+      "how the code is organized",
+      "scope of the nec"
     ]
   },
   {
@@ -750,6 +942,12 @@
         "label": "Disconnect (625.43)",
         "value": "Required in sight where equipment is rated over 60 A or over 150 V to ground"
       }
+    ],
+    "keywords": [
+      "ev charging",
+      "electric vehicle charger",
+      "car charger circuit",
+      "evse rules"
     ]
   }
 ]

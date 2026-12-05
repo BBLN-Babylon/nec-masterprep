@@ -5,6 +5,13 @@ export interface NecArticle {
   examWeight: string;
   summary: string;
   keyNumbers: { label: string; value: string }[];
+  /**
+   * Plain-language search aliases: the phrases a working electrician would
+   * actually type ("lighting load table", "how deep do i bury it"). Original
+   * wording, written by us — never NEC text. The reference search ranks these
+   * above body text, and a test enforces that every entry carries them.
+   */
+  keywords: string[];
 }
 
 export interface NecLesson {
@@ -86,6 +93,8 @@ export interface RefQuickCard {
   /** Plain-English how-to / rule summary, in our own words. */
   body: string;
   citation: string;
+  /** Plain-language search aliases (see NecArticle.keywords). */
+  keywords: string[];
 }
 
 export interface RefTable {
@@ -96,6 +105,8 @@ export interface RefTable {
   note?: string;
   columns: string[];
   rows: string[][];
+  /** Plain-language search aliases (see NecArticle.keywords). */
+  keywords: string[];
 }
 
 export interface RefWalkthrough {
@@ -105,6 +116,8 @@ export interface RefWalkthrough {
   intro: string;
   steps: string[];
   result: string;
+  /** Plain-language search aliases (see NecArticle.keywords). */
+  keywords: string[];
 }
 
 export interface ReferenceData {
@@ -134,4 +147,6 @@ export interface CodeWordingEntry {
    * enforces that every entry carries one.
    */
   memoryHook: string;
+  /** Plain-language search aliases (see NecArticle.keywords). */
+  keywords: string[];
 }
