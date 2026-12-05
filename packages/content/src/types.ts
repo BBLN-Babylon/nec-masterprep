@@ -62,6 +62,13 @@ export interface NecQuestion {
   typedAnswer: string;
   citation: string;
   explanation: string;
+  /**
+   * One-line memory hook (mnemonic, rhyme, image, or trade-flavored trick),
+   * written by us and specific to this question's answer. Shown with the
+   * explanation wherever the answer is revealed. A test enforces that every
+   * question carries one.
+   */
+  memoryHook: string;
 }
 
 export interface GlossaryTerm {
@@ -121,4 +128,10 @@ export interface CodeWordingEntry {
   excerpt: string;
   /** Original-wording explanation of why the phrase matters / the trap it sets. */
   note: string;
+  /**
+   * One-line memory hook (mnemonic, rhyme, image, or trade-flavored trick),
+   * written by us and specific to this rule. Shown inside the callout. A test
+   * enforces that every entry carries one.
+   */
+  memoryHook: string;
 }

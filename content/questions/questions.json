@@ -14,7 +14,8 @@
     "answerIndex": 0,
     "typedAnswer": "accessible",
     "citation": "NEC 2023 Art. 100",
-    "explanation": "Readily accessible requires reaching equipment without portable ladders, climbing, or tools (other than keys)."
+    "explanation": "Readily accessible requires reaching equipment without portable ladders, climbing, or tools (other than keys).",
+    "memoryHook": "If you need a ladder to reach it, it's only accessible — 'readily' means your feet stay on the floor."
   },
   {
     "id": "q-102",
@@ -31,7 +32,8 @@
     "answerIndex": 1,
     "typedAnswer": "continuous load",
     "citation": "NEC 2023 Art. 100",
-    "explanation": "Article 100 defines a continuous load as one expected to continue for 3 hours or more."
+    "explanation": "Article 100 defines a continuous load as one expected to continue for 3 hours or more.",
+    "memoryHook": "Three hours or more makes it continuous — a load that moves in and never leaves."
   },
   {
     "id": "q-103",
@@ -48,7 +50,8 @@
     "answerIndex": 2,
     "typedAnswer": "no",
     "citation": "NEC 2023 90.5(C)",
-    "explanation": "Explanatory material such as Informational Notes is not enforceable as a requirement of the Code."
+    "explanation": "Explanatory material such as Informational Notes is not enforceable as a requirement of the Code.",
+    "memoryHook": "Informational Notes are the Code's commentary track: helpful voice-over, zero legal authority."
   },
   {
     "id": "q-104",
@@ -65,7 +68,8 @@
     "answerIndex": 3,
     "typedAnswer": "3.5",
     "citation": "NEC 2023 Table 110.26(A)(1)",
-    "explanation": "277V to ground falls in the 151-600V row; concrete block is a grounded surface (Condition 2), requiring 3 ft 6 in."
+    "explanation": "277V to ground falls in the 151-600V row; concrete block is a grounded surface (Condition 2), requiring 3 ft 6 in.",
+    "memoryHook": "Concrete wall at your back? Add six inches — 151–600V, Condition 2 is 3 ft 6 in."
   },
   {
     "id": "q-105",
@@ -82,7 +86,8 @@
     "answerIndex": 0,
     "typedAnswer": "30",
     "citation": "NEC 2023 110.26(A)(2)",
-    "explanation": "Working space width must be at least 30 inches or the width of the equipment, whichever is greater."
+    "explanation": "Working space width must be at least 30 inches or the width of the equipment, whichever is greater.",
+    "memoryHook": "Thirty inches wide or the width of the gear, whichever is greater — shoulders set the floor at 30."
   },
   {
     "id": "q-106",
@@ -99,7 +104,8 @@
     "answerIndex": 1,
     "typedAnswer": "6",
     "citation": "NEC 2023 210.52(A)(1)",
-    "explanation": "The 6-foot rule ensures a standard 6-foot appliance cord can reach an outlet from any point along the wall."
+    "explanation": "The 6-foot rule ensures a standard 6-foot appliance cord can reach an outlet from any point along the wall.",
+    "memoryHook": "Six feet from any point on the wall — a standard 6-ft lamp cord is the ruler this rule was built on."
   },
   {
     "id": "q-107",
@@ -116,7 +122,8 @@
     "answerIndex": 2,
     "typedAnswer": "24",
     "citation": "NEC 2023 210.52(C)(1)",
-    "explanation": "No point along the countertop wall line may be more than 24 inches from a receptacle (max 48 inches between outlets)."
+    "explanation": "No point along the countertop wall line may be more than 24 inches from a receptacle (max 48 inches between outlets).",
+    "memoryHook": "Countertops halve the wall rule: 24 inches max, because countertop appliance cords are half as long."
   },
   {
     "id": "q-108",
@@ -133,7 +140,8 @@
     "answerIndex": 3,
     "typedAnswer": "3",
     "citation": "NEC 2023 220.41 / Table 220.42",
-    "explanation": "Dwelling general lighting and general-use receptacles are calculated at 3 VA per square foot."
+    "explanation": "Dwelling general lighting and general-use receptacles are calculated at 3 VA per square foot.",
+    "memoryHook": "Three VA per square foot for dwelling lights and plugs — chant it: 'three, three, three.'"
   },
   {
     "id": "q-109",
@@ -150,7 +158,8 @@
     "answerIndex": 0,
     "typedAnswer": "12",
     "citation": "NEC 2023 230.24(B)(2)",
-    "explanation": "Residential property and driveways not subject to commercial truck traffic require 12 ft minimum clearance (<=300V to ground)."
+    "explanation": "Residential property and driveways not subject to commercial truck traffic require 12 ft minimum clearance (<=300V to ground).",
+    "memoryHook": "Twelve feet over a home driveway — a box-truck roof plus breathing room to spare."
   },
   {
     "id": "q-110",
@@ -167,7 +176,8 @@
     "answerIndex": 1,
     "typedAnswer": "250.122",
     "citation": "NEC 2023 Table 250.122",
-    "explanation": "Table 250.122 sizes EGCs from the circuit OCPD rating; Table 250.66 sizes GECs from service conductor size."
+    "explanation": "Table 250.122 sizes EGCs from the circuit OCPD rating; Table 250.66 sizes GECs from service conductor size.",
+    "memoryHook": "EGC follows the BREAKER (Table 250.122); GEC follows the SERVICE wire (Table 250.66). Never swap them."
   },
   {
     "id": "q-111",
@@ -184,7 +194,8 @@
     "answerIndex": 2,
     "typedAnswer": "20",
     "citation": "NEC 2023 240.4(D)(5)",
-    "explanation": "Small conductor rules cap #14 Cu at 15A, #12 Cu at 20A, and #10 Cu at 30A."
+    "explanation": "Small conductor rules cap #14 Cu at 15A, #12 Cu at 20A, and #10 Cu at 30A.",
+    "memoryHook": "14–15, 12–20, 10–30: the small-wire ladder. Say it like a phone number and it sticks."
   },
   {
     "id": "q-112",
@@ -201,7 +212,8 @@
     "answerIndex": 3,
     "typedAnswer": "24",
     "citation": "NEC 2023 Table 300.5",
-    "explanation": "Direct burial cables require 24 inches of cover unless qualifying for the 12-inch residential 120V <=20A GFCI exception."
+    "explanation": "Direct burial cables require 24 inches of cover unless qualifying for the 12-inch residential 120V <=20A GFCI exception.",
+    "memoryHook": "Buried UF goes two feet under — 24 inches — unless the small GFCI residential exception applies."
   },
   {
     "id": "q-113",
@@ -218,7 +230,8 @@
     "answerIndex": 0,
     "typedAnswer": "2.25",
     "citation": "NEC 2023 Table 314.16(B)",
-    "explanation": "14 AWG = 2.00, 12 AWG = 2.25, 10 AWG = 2.50, 8 AWG = 3.00 cu in."
+    "explanation": "14 AWG = 2.00, 12 AWG = 2.25, 10 AWG = 2.50, 8 AWG = 3.00 cu in.",
+    "memoryHook": "Box fill climbs by quarters: 14 = 2.00, 12 = 2.25, 10 = 2.50 — each size up, a quarter more room."
   },
   {
     "id": "q-114",
@@ -235,7 +248,8 @@
     "answerIndex": 1,
     "typedAnswer": "125",
     "citation": "NEC 2023 430.22(A)",
-    "explanation": "Single-motor branch circuit conductors must be sized at minimum 125% of the NEC table Full-Load Current (FLC)."
+    "explanation": "Single-motor branch circuit conductors must be sized at minimum 125% of the NEC table Full-Load Current (FLC).",
+    "memoryHook": "Motors run hot and long: feed a single motor 125% — a quarter extra, every time."
   },
   {
     "id": "q-115",
@@ -252,7 +266,8 @@
     "answerIndex": 2,
     "typedAnswer": "60",
     "citation": "NEC 2023 625.41",
-    "explanation": "EVSE loads are continuous loads: 48A x 1.25 = 60A minimum."
+    "explanation": "EVSE loads are continuous loads: 48A x 1.25 = 60A minimum.",
+    "memoryHook": "EV charging is a continuous load: 48 × 1.25 = 60. Multiply first, then pick the breaker."
   },
   {
     "id": "q-116",
@@ -269,7 +284,8 @@
     "answerIndex": 3,
     "typedAnswer": "40",
     "citation": "NEC 2023 Chapter 9 Table 1",
-    "explanation": "1 conductor = 53%, 2 conductors = 31%, 3 or more conductors = 40%."
+    "explanation": "1 conductor = 53%, 2 conductors = 31%, 3 or more conductors = 40%.",
+    "memoryHook": "Conduit fill: one wire 53, two wires 31, three or more 40 — three's the crowd at forty."
   },
   {
     "answerIndex": 0,
@@ -286,7 +302,8 @@
     "id": "q-117",
     "moduleId": "mod-10",
     "prompt": "Where must the disconnecting means for a motor be located?",
-    "typedAnswer": "in sight"
+    "typedAnswer": "in sight",
+    "memoryHook": "Servicing the motor? You must SEE its disconnect — visible and within 50 ft, or it doesn't count."
   },
   {
     "answerIndex": 1,
@@ -303,7 +320,8 @@
     "id": "q-118",
     "moduleId": "mod-10",
     "prompt": "The disconnecting means for a single motor shall have an ampere rating of at least ___ of the motor full-load current rating.",
-    "typedAnswer": "115"
+    "typedAnswer": "115",
+    "memoryHook": "Disconnects rate 115, conductors rate 125 — the disconnect gets the smaller bump."
   },
   {
     "answerIndex": 2,
@@ -320,7 +338,8 @@
     "id": "q-119",
     "moduleId": "mod-10",
     "prompt": "Unless a specific exception applies, a motor controller shall have a horsepower rating that is:",
-    "typedAnswer": "not lower than the motor"
+    "typedAnswer": "not lower than the motor",
+    "memoryHook": "Never send a smaller switch to do a motor's job — the controller's HP rating matches or beats the motor."
   },
   {
     "answerIndex": 3,
@@ -337,7 +356,8 @@
     "id": "q-120",
     "moduleId": "mod-10",
     "prompt": "In addition to the supply voltage and full-load current, an industrial control panel is required to be marked with its:",
-    "typedAnswer": "sccr"
+    "typedAnswer": "sccr",
+    "memoryHook": "No SCCR printed on the label, no proof the panel survives a fault — the rating must be marked."
   },
   {
     "answerIndex": 0,
@@ -354,7 +374,8 @@
     "id": "q-121",
     "moduleId": "mod-10",
     "prompt": "In an industrial installation, where the motor controller disconnecting means is permitted to be out of sight from the controller, it must additionally be:",
-    "typedAnswer": "lockable in the open position"
+    "typedAnswer": "lockable in the open position",
+    "memoryHook": "Out of sight is only allowed if it locks open — lockout is the price of distance."
   },
   {
     "answerIndex": 1,
@@ -371,7 +392,8 @@
     "id": "q-122",
     "moduleId": "mod-10",
     "prompt": "An ac general-use snap switch used to control a motor load (at 300 volts or less) shall not control a motor load exceeding ___ of the switch ampere rating.",
-    "typedAnswer": "80"
+    "typedAnswer": "80",
+    "memoryHook": "A snap switch driving a motor keeps 20% in reserve: 80% max, or the inrush eats the contacts."
   },
   {
     "answerIndex": 2,
@@ -388,7 +410,8 @@
     "id": "q-123",
     "moduleId": "mod-10",
     "prompt": "A switch or circuit breaker shall not be connected in a grounded (neutral) conductor unless the device:",
-    "typedAnswer": "disconnects all conductors"
+    "typedAnswer": "disconnects all conductors",
+    "memoryHook": "Never switch the neutral alone — the machine looks dead and bites. Kill every conductor or none."
   },
   {
     "answerIndex": 3,
@@ -405,7 +428,8 @@
     "id": "q-124",
     "moduleId": "mod-10",
     "prompt": "Motor control-circuit conductors that are tapped from the motor branch-circuit overcurrent device:",
-    "typedAnswer": "430.72"
+    "typedAnswer": "430.72",
+    "memoryHook": "Little control wires tapped off a big breaker need their own protection — check Table 430.72(B)."
   },
   {
     "answerIndex": 0,
@@ -422,7 +446,8 @@
     "id": "q-125",
     "moduleId": "mod-10",
     "prompt": "Conductors supplying an industrial control panel shall have an ampacity not less than:",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "Panel supply recipe: biggest motor at 125%, everything else at 100% — same as a motor feeder."
   },
   {
     "answerIndex": 1,
@@ -439,7 +464,8 @@
     "id": "q-126",
     "moduleId": "mod-10",
     "prompt": "A motor disconnecting means shall be designed so that:",
-    "typedAnswer": "indicates open or closed"
+    "typedAnswer": "indicates open or closed",
+    "memoryHook": "If you can't tell ON from OFF at a glance, it isn't a disconnect — the handle has to confess."
   },
   {
     "answerIndex": 2,
@@ -456,7 +482,8 @@
     "id": "q-127",
     "moduleId": "mod-11",
     "prompt": "A storage-type water heater of 120 gallons or less shall be considered a continuous load, and its branch-circuit rating shall be not less than ___ of the appliance nameplate rating.",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "A water heater is a 3-hour load in disguise: nameplate × 1.25 before you pick wire or breaker."
   },
   {
     "answerIndex": 3,
@@ -473,7 +500,8 @@
     "id": "q-128",
     "moduleId": "mod-11",
     "prompt": "For a permanently connected appliance rated over 300 VA, the branch-circuit switch or circuit breaker used as the disconnecting means shall be:",
-    "typedAnswer": "within sight or lockable"
+    "typedAnswer": "within sight or lockable",
+    "memoryHook": "Over 300 VA: see it or lock it. A breaker down the hall with no lock is neither."
   },
   {
     "answerIndex": 0,
@@ -490,7 +518,8 @@
     "id": "q-129",
     "moduleId": "mod-11",
     "prompt": "Fixed electric space-heating equipment is considered a continuous load. Branch-circuit conductors and overcurrent protection for it shall be sized at not less than ___ of the total load.",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "Baseboards run all night on a cold one — continuous load, 125% sizing, no cold-math exceptions."
   },
   {
     "answerIndex": 1,
@@ -507,7 +536,8 @@
     "id": "q-130",
     "moduleId": "mod-11",
     "prompt": "In a clothes closet, the minimum clearance between a surface-mounted incandescent luminaire with an enclosed lamp and the nearest point of the closet storage space is:",
-    "typedAnswer": "12"
+    "typedAnswer": "12",
+    "memoryHook": "Enclosed bulb in a closet: 12 inches from the sweaters. Hot lamp near stored clothes — give it a foot."
   },
   {
     "answerIndex": 2,
@@ -524,7 +554,8 @@
     "id": "q-131",
     "moduleId": "mod-11",
     "prompt": "Which of the following luminaires is prohibited from being installed in a clothes closet?",
-    "typedAnswer": "pendant and open lamp"
+    "typedAnswer": "pendant and open lamp",
+    "memoryHook": "Bare bulbs and pendants are banned in closets outright — no clearance distance makes them legal."
   },
   {
     "answerIndex": 3,
@@ -541,7 +572,8 @@
     "id": "q-132",
     "moduleId": "mod-11",
     "prompt": "Where a flexible cord is used to connect a built-in dishwasher, the cord length shall be:",
-    "typedAnswer": "36 to 48"
+    "typedAnswer": "36 to 48",
+    "memoryHook": "Dishwasher cord: 3 to 4 feet — long enough to pull the unit out, too short to coil up a hazard."
   },
   {
     "answerIndex": 0,
@@ -558,7 +590,8 @@
     "id": "q-133",
     "moduleId": "mod-11",
     "prompt": "The disconnecting means for air-conditioning or refrigerating equipment shall be located:",
-    "typedAnswer": "within sight and readily accessible"
+    "typedAnswer": "within sight and readily accessible",
+    "memoryHook": "The condenser disconnect lives beside the unit: within sight AND readily accessible — both, not either."
   },
   {
     "answerIndex": 1,
@@ -575,7 +608,8 @@
     "id": "q-134",
     "moduleId": "mod-11",
     "prompt": "The branch-circuit short-circuit and ground-fault protective device for a hermetic refrigerant motor-compressor shall not exceed ___ of the compressor rated-load current, unless that rating will not carry the starting current, in which case it may be increased to an absolute maximum of 225 percent.",
-    "typedAnswer": "175"
+    "typedAnswer": "175",
+    "memoryHook": "Hermetic compressors start at 175% and only climb to 225% if the start fails — 175 first, 225 ceiling."
   },
   {
     "answerIndex": 2,
@@ -592,7 +626,8 @@
     "id": "q-135",
     "moduleId": "mod-11",
     "prompt": "A condensing unit nameplate reads 'Minimum Circuit Ampacity 24A — Maximum Overcurrent Protection 40A.' This means:",
-    "typedAnswer": "conductors 24a breaker up to 40a"
+    "typedAnswer": "conductors 24a breaker up to 40a",
+    "memoryHook": "The nameplate already did the math: wire to the MCA, breaker up to the MOP. Read it, don't re-derive it."
   },
   {
     "answerIndex": 3,
@@ -609,7 +644,8 @@
     "id": "q-136",
     "moduleId": "mod-11",
     "prompt": "For fixed electric space-heating equipment, the disconnecting means shall be within sight from the heater, or:",
-    "typedAnswer": "breaker lockable open"
+    "typedAnswer": "breaker lockable open",
+    "memoryHook": "A thermostat is a controller, not a disconnect — heaters need sight or a lockable breaker."
   },
   {
     "answerIndex": 0,
@@ -626,7 +662,8 @@
     "id": "q-137",
     "moduleId": "mod-7",
     "prompt": "For a transformer rated 1000 volts or less whose primary current is 9 amperes or more, protected by primary-only overcurrent protection, the primary device shall be set at not more than ___ of the primary current (next higher standard size permitted where the setting does not correspond to a standard rating).",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "Primary-only transformer protection: 125 / 167 / 300 as the amps shrink — smaller current, bigger percent."
   },
   {
     "answerIndex": 1,
@@ -643,7 +680,8 @@
     "id": "q-138",
     "moduleId": "mod-7",
     "prompt": "For primary-only transformer protection (1000V or less), where the primary current is less than 2 amperes, the maximum permitted overcurrent device setting is ___ of the primary current.",
-    "typedAnswer": "300"
+    "typedAnswer": "300",
+    "memoryHook": "Tiny transformer, huge inrush: under 2 amps the cap is 300% — the smallest load gets the biggest allowance."
   },
   {
     "answerIndex": 2,
@@ -660,7 +698,8 @@
     "id": "q-139",
     "moduleId": "mod-7",
     "prompt": "Dry-type transformers rated 112½ kVA or less shall not be installed within ___ of combustible material, unless separated from it by a fire-resistant, heat-insulated barrier.",
-    "typedAnswer": "12"
+    "typedAnswer": "12",
+    "memoryHook": "Small dry-type transformers keep 12 inches from anything that burns — a foot of air or a fire barrier."
   },
   {
     "answerIndex": 3,
@@ -677,7 +716,8 @@
     "id": "q-140",
     "moduleId": "mod-7",
     "prompt": "For a transformer over 1000 volts in a supervised location, primary protection by circuit breaker is permitted to be set at not more than ___ of the transformer's rated primary current.",
-    "typedAnswer": "300"
+    "typedAnswer": "300",
+    "memoryHook": "Over 1000V in supervised locations: breakers get 300%, fuses get 250% — breakers take the bigger number."
   },
   {
     "answerIndex": 0,
@@ -694,7 +734,8 @@
     "id": "q-141",
     "moduleId": "mod-7",
     "prompt": "Except where permitted for existing installations, a panelboard shall be protected by an overcurrent device having a rating:",
-    "typedAnswer": "not greater than the panelboard rating"
+    "typedAnswer": "not greater than the panelboard rating",
+    "memoryHook": "The bus is the ceiling: a 100A panel never sits behind a 125A breaker, whatever the feeder can carry."
   },
   {
     "answerIndex": 1,
@@ -711,7 +752,8 @@
     "id": "q-142",
     "moduleId": "mod-7",
     "prompt": "A panelboard shall not contain more than ___ overcurrent devices in any one cabinet or cutout box (not counting devices provided for in the panelboard during manufacture beyond the main — i.e., the classic pole-count limit).",
-    "typedAnswer": "42"
+    "typedAnswer": "42",
+    "memoryHook": "Forty-two is the panel's magic number — origin of the classic 42-circuit cabinet."
   },
   {
     "answerIndex": 2,
@@ -728,7 +770,8 @@
     "id": "q-143",
     "moduleId": "mod-4",
     "prompt": "The service disconnecting means for a one-family dwelling shall have a rating of not less than:",
-    "typedAnswer": "100"
+    "typedAnswer": "100",
+    "memoryHook": "A house service starts at 100 amps — that's the floor, even when the load math says less."
   },
   {
     "answerIndex": 3,
@@ -745,7 +788,8 @@
     "id": "q-144",
     "moduleId": "mod-4",
     "prompt": "The service disconnecting means shall be installed:",
-    "typedAnswer": "nearest the point of entrance"
+    "typedAnswer": "nearest the point of entrance",
+    "memoryHook": "Unfused service conductors get no tour of the building: disconnect at the nearest point of entrance."
   },
   {
     "answerIndex": 0,
@@ -762,7 +806,8 @@
     "id": "q-145",
     "moduleId": "mod-4",
     "prompt": "Feeder conductors shall have an ampacity not less than:",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "The feeder recipe never changes: continuous × 1.25 plus the rest × 1.00 — then apply derating."
   },
   {
     "answerIndex": 1,
@@ -779,7 +824,8 @@
     "id": "q-146",
     "moduleId": "mod-3",
     "prompt": "A dwelling unit shall be provided with at least ___ 20-ampere small-appliance branch circuits.",
-    "typedAnswer": "2"
+    "typedAnswer": "2",
+    "memoryHook": "Two 20A small-appliance circuits, minimum — the kitchen always gets a pair."
   },
   {
     "answerIndex": 2,
@@ -796,7 +842,8 @@
     "id": "q-147",
     "moduleId": "mod-3",
     "prompt": "Under the 2023 NEC, GFCI protection for 125-volt through 250-volt receptacles in a dwelling basement applies to:",
-    "typedAnswer": "all basements"
+    "typedAnswer": "all basements",
+    "memoryHook": "2023 rule: basement means basement — finished or unfinished, GFCI covers them all."
   },
   {
     "answerIndex": 3,
@@ -813,7 +860,8 @@
     "id": "q-148",
     "moduleId": "mod-4",
     "prompt": "Using Table 220.55 Column C, the demand load for one 12 kW household electric range is:",
-    "typedAnswer": "8"
+    "typedAnswer": "8",
+    "memoryHook": "One 12 kW range counts as 8 kW on the service — not every burner ever runs at once. Table 220.55, Column C."
   },
   {
     "answerIndex": 0,
@@ -830,7 +878,8 @@
     "id": "q-149",
     "moduleId": "mod-6",
     "prompt": "The final ampacity of Type NM cable shall not exceed the value given in the ___ column of Table 310.16 (although the 90°C column may be used as the starting point for adjustment and correction factors).",
-    "typedAnswer": "60"
+    "typedAnswer": "60",
+    "memoryHook": "Romex lives in the 60-degree column — start derating at 90 if you like, but you must land at 60."
   },
   {
     "answerIndex": 1,
@@ -847,7 +896,8 @@
     "id": "q-150",
     "moduleId": "mod-6",
     "prompt": "Four current-carrying conductors installed in the same raceway require an ampacity adjustment factor of:",
-    "typedAnswer": "80"
+    "typedAnswer": "80",
+    "memoryHook": "Four conductors in one pipe, everybody takes a 20% haircut: 4–6 current-carrying conductors = 80%."
   },
   {
     "answerIndex": 2,
@@ -864,7 +914,8 @@
     "id": "q-151",
     "moduleId": "mod-6",
     "prompt": "What is the ambient temperature correction factor for a 90°C-rated conductor installed where the ambient temperature is 40°C (104°F)?",
-    "typedAnswer": "0.91"
+    "typedAnswer": "0.91",
+    "memoryHook": "Hot room, smaller wire: 40°C ambient on a 90°C conductor costs you 9% — correction factor 0.91."
   },
   {
     "answerIndex": 3,
@@ -881,7 +932,8 @@
     "id": "q-152",
     "moduleId": "mod-6",
     "prompt": "Per Table 310.16, the ampacity of a 3 AWG copper conductor with 75°C insulation is:",
-    "typedAnswer": "100"
+    "typedAnswer": "100",
+    "memoryHook": "3 AWG copper at 75°C is the clean hundred — 85 / 100 / 115 across the 60 / 75 / 90 columns."
   },
   {
     "answerIndex": 0,
@@ -898,7 +950,8 @@
     "id": "q-153",
     "moduleId": "mod-6",
     "prompt": "What is the minimum cover for a wiring method installed under a street, highway, or parking lot, regardless of the wiring method used?",
-    "typedAnswer": "24"
+    "typedAnswer": "24",
+    "memoryHook": "Under pavement everything goes 24 down, even rigid — trucks don't care what your conduit is made of."
   },
   {
     "answerIndex": 1,
@@ -915,7 +968,8 @@
     "id": "q-154",
     "moduleId": "mod-6",
     "prompt": "Boxes shall be installed so that the wiring contained in them can be rendered accessible:",
-    "typedAnswer": "without removing any part of the building"
+    "typedAnswer": "without removing any part of the building",
+    "memoryHook": "If you need a saw to reach the box, it's buried — and buried boxes are illegal. Never drywall over one."
   },
   {
     "answerIndex": 2,
@@ -932,7 +986,8 @@
     "id": "q-155",
     "moduleId": "mod-6",
     "prompt": "A box or conduit body shall be provided at:",
-    "typedAnswer": "each splice and outlet point"
+    "typedAnswer": "each splice and outlet point",
+    "memoryHook": "Every splice lives in a box — wirenuts floating loose in a raceway are a violation, full stop."
   },
   {
     "answerIndex": 3,
@@ -949,7 +1004,8 @@
     "id": "q-156",
     "moduleId": "mod-6",
     "prompt": "Type PVC conduit, trade size 1 inch, shall be securely fastened within 3 feet of each box and supported at intervals not exceeding:",
-    "typedAnswer": "3"
+    "typedAnswer": "3",
+    "memoryHook": "PVC sags in the sun, so little pipe gets tight straps: 3 ft for ½ in. through 1 in. trade sizes."
   },
   {
     "answerIndex": 0,
@@ -966,7 +1022,8 @@
     "id": "q-157",
     "moduleId": "mod-7",
     "prompt": "The rating of a feeder overcurrent device supplying several motors shall not be greater than:",
-    "typedAnswer": "largest branch device plus other flcs"
+    "typedAnswer": "largest branch device plus other flcs",
+    "memoryHook": "Feeder breaker = biggest branch device + everyone else's FLC. One motor faults, the rest keep running."
   },
   {
     "answerIndex": 1,
@@ -983,7 +1040,8 @@
     "id": "q-158",
     "moduleId": "mod-7",
     "prompt": "A separate overload device for a continuous-duty motor rated more than 1 hp, with a marked service factor of 1.15, shall be selected to trip at not more than ___ of the motor nameplate full-load current.",
-    "typedAnswer": "125"
+    "typedAnswer": "125",
+    "memoryHook": "Overloads read the NAMEPLATE: service factor 1.15 earns 125%, every other motor gets 115%."
   },
   {
     "answerIndex": 2,
@@ -1000,7 +1058,8 @@
     "id": "q-159",
     "moduleId": "mod-7",
     "prompt": "Where the rating of an inverse-time circuit breaker computed from Table 430.52 does not correspond to a standard device rating:",
-    "typedAnswer": "next higher standard size"
+    "typedAnswer": "next higher standard size",
+    "memoryHook": "Motor breakers are the exception that rounds UP — 42.5A calculated means a 45A breaker is legal."
   },
   {
     "answerIndex": 3,
@@ -1017,7 +1076,8 @@
     "id": "q-160",
     "moduleId": "mod-7",
     "prompt": "Conductors from a generator to the first distribution device(s) containing overcurrent protection shall have an ampacity of not less than ___ of the nameplate current rating of the generator (unless the generator design prevents overloading).",
-    "typedAnswer": "115"
+    "typedAnswer": "115",
+    "memoryHook": "Generator leads get 115% — the odd number out. Not 125; generators march to their own figure."
   },
   {
     "answerIndex": 0,
@@ -1034,7 +1094,8 @@
     "id": "q-161",
     "moduleId": "mod-7",
     "prompt": "For determining the ampacity of motor branch-circuit conductors and the rating of branch-circuit short-circuit and ground-fault protection, the current value to use is:",
-    "typedAnswer": "table flc"
+    "typedAnswer": "table flc",
+    "memoryHook": "Tables size the wire and breaker; the nameplate sizes the overload. Two numbers, two jobs — never swap."
   },
   {
     "answerIndex": 1,
@@ -1051,7 +1112,8 @@
     "id": "q-162",
     "moduleId": "mod-8",
     "prompt": "In a patient care space of a health care facility, branch-circuit equipment grounding shall be provided by:",
-    "typedAnswer": "redundant grounding"
+    "typedAnswer": "redundant grounding",
+    "memoryHook": "Patient care gets two ground paths — if one fails, the other still clears the fault. Belt and suspenders."
   },
   {
     "answerIndex": 2,
@@ -1068,7 +1130,8 @@
     "id": "q-163",
     "moduleId": "mod-8",
     "prompt": "A Class I, Division 1 location is an area where:",
-    "typedAnswer": "normal operating conditions"
+    "typedAnswer": "normal operating conditions",
+    "memoryHook": "Class is WHAT the hazard is (gas = Class I); Division is HOW OFTEN (normal = 1, abnormal = 2)."
   },
   {
     "answerIndex": 3,
@@ -1085,7 +1148,8 @@
     "id": "q-164",
     "moduleId": "mod-8",
     "prompt": "Overcurrent devices in an emergency system (Article 700) shall be:",
-    "typedAnswer": "selectively coordinated"
+    "typedAnswer": "selectively coordinated",
+    "memoryHook": "Emergency breakers trip alone — one branch fault can never black out the whole emergency system."
   },
   {
     "answerIndex": 0,
@@ -1102,7 +1166,8 @@
     "id": "q-165",
     "moduleId": "mod-8",
     "prompt": "An optional standby system using an automatic transfer switch (with no automatic load management) shall have adequate capacity to supply:",
-    "typedAnswer": "full connected load"
+    "typedAnswer": "full connected load",
+    "memoryHook": "An automatic switch transfers in seconds with nobody home — size the generator for everything it carries."
   },
   {
     "answerIndex": 1,
@@ -1119,7 +1184,8 @@
     "id": "q-166",
     "moduleId": "mod-8",
     "prompt": "The equipotential bonding conductor for a swimming pool shall be solid copper and not smaller than:",
-    "typedAnswer": "8"
+    "typedAnswer": "8",
+    "memoryHook": "Pool bonding is 8 AWG SOLID copper — it equalizes voltage; it's not a ground wire and skips Table 250.66."
   },
   {
     "answerIndex": 2,
@@ -1136,7 +1202,8 @@
     "id": "q-167",
     "moduleId": "mod-8",
     "prompt": "In a place of assembly designed for 100 or more persons, fixed wiring shall be installed using:",
-    "typedAnswer": "metal raceways or listed metal clad cable"
+    "typedAnswer": "metal raceways or listed metal clad cable",
+    "memoryHook": "A hundred people evacuating through smoke — that's why assembly spaces ban Romex. Metal methods only."
   },
   {
     "answerIndex": 3,
@@ -1153,7 +1220,8 @@
     "id": "q-168",
     "moduleId": "mod-2",
     "prompt": "Listed or labeled equipment shall be installed and used:",
-    "typedAnswer": "per listing instructions"
+    "typedAnswer": "per listing instructions",
+    "memoryHook": "The instruction sheet IS code — torque it like the label says or you've violated 110.3(B)."
   },
   {
     "answerIndex": 0,
@@ -1170,7 +1238,8 @@
     "id": "q-169",
     "moduleId": "mod-1",
     "prompt": "The enforcement of the NEC, including interpretation of its rules and approval of equipment, is the responsibility of:",
-    "typedAnswer": "ahj"
+    "typedAnswer": "ahj",
+    "memoryHook": "NFPA writes it, the local AHJ enforces it — the inspector, not the publisher, has the final word."
   },
   {
     "answerIndex": 1,
@@ -1187,7 +1256,8 @@
     "id": "q-170",
     "moduleId": "mod-2",
     "prompt": "The minimum headroom of working spaces about service equipment, switchboards, and panelboards rated 600 volts or less is:",
-    "typedAnswer": "6.5"
+    "typedAnswer": "6.5",
+    "memoryHook": "Working space is a box: 6½ ft of headroom, 30 in. wide, depth from the table — memorize the whole box."
   },
   {
     "answerIndex": 2,
@@ -1204,7 +1274,8 @@
     "id": "q-171",
     "moduleId": "mod-5",
     "prompt": "A service uses 2/0 AWG copper ungrounded conductors. What is the minimum size copper grounding electrode conductor required by Table 250.66?",
-    "typedAnswer": "4"
+    "typedAnswer": "4",
+    "memoryHook": "The GEC follows the service WIRE, not the breaker: 2/0 copper service conductors = 4 AWG copper GEC."
   },
   {
     "answerIndex": 3,
@@ -1221,6 +1292,7 @@
     "id": "q-172",
     "moduleId": "mod-5",
     "prompt": "A single ground rod electrode has a resistance to ground of more than 25 ohms. What does the NEC require?",
-    "typedAnswer": "second electrode"
+    "typedAnswer": "second electrode",
+    "memoryHook": "One rod must prove 25 ohms or get a partner — in the field, just drive two and skip the meter."
   }
 ]

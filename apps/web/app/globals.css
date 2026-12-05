@@ -69,6 +69,16 @@ details.card summary:hover { color: #fbbf24; }
 .codeword-quote { font-size: 15px; color: #fef3c7; font-style: italic; margin: 0 0 6px; }
 .codeword-note { font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
 .codeword-link { font-size: 13px; font-weight: 700; color: #93c5fd; }
+.codeword-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0 6px; }
+.codeword-section { font-size: 15px; font-weight: 800; color: #fbbf24; letter-spacing: 0.02em; }
+.codeword-copy { background: #0f172a; color: #fbbf24; border: 1px solid #475569; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px; min-height: 36px; }
+.codeword-copy:hover { border-color: #f59e0b; color: #f59e0b; }
+.codeword-hint { font-size: 12px; color: #94a3b8; margin: 6px 0 0; }
+
+/* Memory hooks — teal accent so they read as a distinct layer from the amber code-wording callouts */
+.memoryhook { background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.4); border-left: 4px solid #2dd4bf; border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 14px; color: #ccfbf1; }
+.memoryhook-label { font-weight: 700; color: #5eead4; }
+.codeword .memoryhook { margin: 8px 0; }
 
 /* Phone pass: bigger tap targets, tighter padding */
 @media (max-width: 640px) {
