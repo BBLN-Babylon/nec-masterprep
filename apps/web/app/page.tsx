@@ -7,9 +7,18 @@ import {
   articles,
   glossary,
   reference,
+  codeWording,
   codeWordingForArticle,
   codeWordingForQuestion,
   findTableIds,
+  searchReference,
+  scoreSearchFields,
+  cardSearchFields,
+  tableSearchFields,
+  walkSearchFields,
+  articleSearchFields,
+  ruleSearchFields,
+  type ReferenceHit,
   lessonsForArticle,
   lessonsForTable,
   lessonsForCitation,
@@ -1149,14 +1158,14 @@ function ExamTab({
 
 /* ---------------- Reference ---------------- */
 
-function matches(query: string, ...texts: (string | string[])[]): boolean {
-  if (!query) return true;
-  const hay = texts.flat().join(" ").toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .every((word) => hay.includes(word));
-}
+/** Icon + label for a Top Matches row, by entry kind. */
+const HIT_KIND_DISPLAY: Record<ReferenceHit["kind"], { icon: string; label: string }> = {
+  table: { icon: "📊", label: "Table" },
+  card: { icon: "⚡", label: "Quick-card" },
+  walk: { icon: "🧮", label: "Walk-through" },
+  rule: { icon: "📜", label: "Must-know rule" },
+  article: { icon: "📖", label: "Article summary" },
+};
 
 /** "Used in: Module N" chips — the forward flip from a reference entry to
  *  the lesson(s) that use it. Jumping pushes the entry onto the Back stack,
@@ -1224,26 +1233,100 @@ function ReferenceTab({
   const isTarget = (kind: RefTarget["kind"], id: string) =>
     !!target && target.kind === kind && target.id === id;
 
-  const cards = reference.quickCards.filter((c) => matches(query, c.title, c.body, c.citation));
-  const tables = reference.tables.filter((t) =>
-    matches(query, t.title, t.citation, t.columns, t.rows.flat())
-  );
-  const walks = reference.walkthroughs.filter((w) =>
-    matches(query, w.title, w.intro, w.steps, w.result, w.citation)
-  );
-  const arts = articles.filter((a) =>
-    matches(query, a.article, a.title, a.summary, a.keyNumbers.map((k) => `${k.label} ${k.value}`))
-  );
+  // Keyword search (Dec 2026): entries are scored against their
+  // plain-language `keywords` aliases + title + citation + body by the shared
+  // search module, filtered to matches, and sorted best-first inside each
+  // section. With no query, everything shows in its natural order.
+  const searching = query.trim().length > 0;
+  const [openRuleId, setOpenRuleId] = useState<string | null>(null);
+  const scored = <T,>(items: T[], score: (item: T) => number): T[] =>
+    items
+      .map((item) => ({ item, s: searching ? score(item) : 1 }))
+      .filter(({ s }) => s > 0)
+      .sort((a, b) => b.s - a.s)
+      .map(({ item }) => item);
+
+  const cards = scored(reference.quickCards, (c) => scoreSearchFields(query, cardSearchFields(c)));
+  const tables = scored(reference.tables, (t) => scoreSearchFields(query, tableSearchFields(t)));
+  const walks = scored(reference.walkthroughs, (w) => scoreSearchFields(query, walkSearchFields(w)));
+  const arts = scored(articles, (a) => {
+    // An article also surfaces when one of its must-know rules is the hit —
+    // the callout renders inside the article's card (all of them, while
+    // searching), at a small discount to the rule itself.
+    const ruleBest = Math.max(
+      0,
+      ...a.article
+        .split(/\s*&\s*/)
+        .flatMap((num) => codeWordingForArticle(num))
+        .map((e) => scoreSearchFields(query, ruleSearchFields(e)))
+    );
+    return Math.max(
+      scoreSearchFields(query, articleSearchFields(a)),
+      Math.floor(ruleBest * 0.85)
+    );
+  });
+  const topHits = searching ? searchReference(query, 5) : [];
   const tableById = new Map(reference.tables.map((t) => [t.id, t]));
 
   return (
     <div>
       <input
-        placeholder="Search the reference — try “250.122”, “ampacity”, “box fill”, “motor”…"
+        placeholder="Search the reference — try “lighting load table”, “box fill”, “grounding electrode”, “250.122”…"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         style={{ width: "100%", marginBottom: 20, padding: 12, fontSize: 16 }}
       />
+
+      {searching && topHits.length > 0 && (
+        <div style={{ marginBottom: 28 }}>
+          <h2 style={{ marginBottom: 12 }}>🎯 Top matches</h2>
+          <div className="grid">
+            {topHits.map((h) => {
+              const display = HIT_KIND_DISPLAY[h.kind];
+              const ruleEntry =
+                h.kind === "rule" ? codeWording.find((e) => e.id === h.id) : undefined;
+              const isOpenRule = !!ruleEntry && openRuleId === h.id;
+              return (
+                <section className="card" key={`${h.kind}-${h.id}`} style={{ marginBottom: 0 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (ruleEntry) {
+                        setOpenRuleId(isOpenRule ? null : h.id);
+                      } else if (h.kind !== "rule") {
+                        onRef(h.kind, h.id, "Search");
+                      }
+                    }}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 8,
+                      width: "100%",
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      cursor: "pointer",
+                      textAlign: "left",
+                      color: "inherit",
+                      font: "inherit",
+                    }}
+                  >
+                    <span>
+                      {display.icon} <strong>{h.title}</strong>
+                      <span style={{ color: "#94a3b8", fontSize: 13 }}> · {display.label}</span>
+                    </span>
+                    <span className="badge">{h.citation}</span>
+                  </button>
+                  {isOpenRule && ruleEntry && (
+                    <CodeWordingCallout entry={ruleEntry} />
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <h2 style={{ marginBottom: 12 }}>⚡ Field Quick-Cards ({cards.length})</h2>
       <div className="grid" style={{ marginBottom: 28 }}>
@@ -1379,10 +1462,12 @@ function ReferenceTab({
           )
             .map((id) => tableById.get(id)!)
             .filter(Boolean);
-          const artCallouts = art.article
+          const allCallouts = art.article
             .split(/\s*&\s*/)
-            .flatMap((num) => codeWordingForArticle(num))
-            .slice(0, 3);
+            .flatMap((num) => codeWordingForArticle(num));
+          // While searching, show every callout — the one Pete searched for
+          // may not be among the usual first three.
+          const artCallouts = searching ? allCallouts : allCallouts.slice(0, 3);
           const artLabel = `Art. ${art.article} summary`;
           const artRef = { kind: "article", id: art.article } as const;
           return (
@@ -1434,7 +1519,7 @@ function ReferenceTab({
           );
         })}
       </div>
-      {cards.length + tables.length + walks.length + arts.length === 0 && (
+      {cards.length + tables.length + walks.length + arts.length === 0 && topHits.length === 0 && (
         <p style={{ color: "#94a3b8" }}>Nothing in the reference matches “{query}”.</p>
       )}
     </div>

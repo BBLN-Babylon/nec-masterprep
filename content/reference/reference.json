@@ -4,97 +4,196 @@
       "id": "qc-egc",
       "title": "Size an Equipment Grounding Conductor (EGC)",
       "body": "Find the rating of the breaker or fuse protecting the circuit. Read the EGC size straight from Table 250.122. If the circuit conductors were upsized for voltage drop, increase the EGC proportionally by circular-mil area (250.122(B)). Raceways like EMT can serve as the EGC where listed for grounding.",
-      "citation": "Table 250.122"
+      "citation": "Table 250.122",
+      "keywords": [
+        "egc size",
+        "equipment ground size",
+        "ground wire for a 20 amp circuit",
+        "size the ground wire"
+      ]
     },
     {
       "id": "qc-gec",
       "title": "Size a Grounding Electrode Conductor (GEC)",
       "body": "Find the size of the largest ungrounded SERVICE conductor (add the circular-mil areas of parallel sets). Read the GEC from Table 250.66. Never size a GEC from the breaker size. Caps: to a rod/pipe/plate electrode the GEC never needs to exceed 6 AWG copper; to a concrete-encased electrode, 4 AWG copper (250.66(A)/(B)).",
-      "citation": "Table 250.66; 250.66(A)–(C)"
+      "citation": "Table 250.66; 250.66(A)–(C)",
+      "keywords": [
+        "gec size",
+        "grounding electrode conductor",
+        "size the ground wire to the rods",
+        "ground rod conductor size"
+      ]
     },
     {
       "id": "qc-motor",
       "title": "Motor Circuit Recipe",
       "body": "1) Get FLC from Table 430.248 (1-phase) or 430.250 (3-phase) using HP and voltage — never the nameplate. 2) Conductors: FLC × 125% (430.22). 3) Breaker/fuse: Table 430.52 percentage × FLC; round up to the next standard size if needed. 4) Overloads: NAMEPLATE FLA × 125% (SF ≥ 1.15) or × 115% (430.32). 5) Disconnect: at least 115% of FLC (430.110), in sight from the motor.",
-      "citation": "430.6, 430.22, 430.32, 430.52, 430.110"
+      "citation": "430.6, 430.22, 430.32, 430.52, 430.110",
+      "keywords": [
+        "motor circuit recipe",
+        "how to size a motor circuit",
+        "motor wiring steps",
+        "motor circuit step by step"
+      ]
     },
     {
       "id": "qc-fill",
       "title": "Conduit Fill Recipe",
       "body": "1) Look up each conductor's area in Chapter 9 Table 5 (use the insulation type). 2) Add the areas. 3) Pick a raceway from Chapter 9 Table 4 whose allowable-fill column (40% for 3+ wires, 31% for 2, 53% for 1) is at least your total. Bare grounding conductors count — use Table 8 areas for bare wire. Nipples 24 in. or shorter may be filled to 60%.",
-      "citation": "Chapter 9, Tables 1, 4, 5"
+      "citation": "Chapter 9, Tables 1, 4, 5",
+      "keywords": [
+        "conduit fill",
+        "how many wires fit in this conduit",
+        "pipe fill calculation",
+        "emt fill"
+      ]
     },
     {
       "id": "qc-burial",
       "title": "Burial Depths (Table 300.5)",
       "body": "General locations: direct-buried cable 24 in.; PVC conduit 18 in.; rigid/IMC 6 in. Under streets, driveways and parking lots: 24 in. for EVERY method. Residential 120V branch circuit, 20A or less, GFCI protected: 12 in. for direct-buried cable. Under a building: wiring must be in a raceway. When in doubt, the table's row for the location beats the column for the method.",
-      "citation": "Table 300.5"
+      "citation": "Table 300.5",
+      "keywords": [
+        "burial depth",
+        "how deep to bury wire",
+        "trench depth",
+        "uf burial depth"
+      ]
     },
     {
       "id": "qc-working",
       "title": "Working Space (110.26)",
       "body": "Depth from Table 110.26(A)(1) by voltage to ground and condition (1 = insulated wall, 2 = grounded/concrete wall, 3 = exposed live parts both sides): 0–150V = 3 ft all conditions; 151–600V = 3 ft / 3½ ft / 4 ft. Width: 30 in. or the equipment width, whichever is greater. Headroom: 6½ ft or equipment height. Doors must open at least 90°.",
-      "citation": "110.26(A)"
+      "citation": "110.26(A)",
+      "keywords": [
+        "working space",
+        "panel clearance",
+        "how much room in front of a panel",
+        "working clearance"
+      ]
     },
     {
       "id": "qc-gfci",
       "title": "Dwelling GFCI Locations (2023)",
       "body": "GFCI for 125V–250V receptacles: bathrooms, garages, outdoors, crawl spaces, basements (ALL — finished too, 2023), kitchens (ALL receptacles, 2023), areas within 6 ft of sinks, laundry areas, boathouses, bathtub/shower zones within 6 ft, indoor damp/wet locations. Also specific appliances: dishwashers, electric ranges, wall ovens, dryers, microwaves (210.8(D)).",
-      "citation": "210.8(A), 210.8(D)"
+      "citation": "210.8(A), 210.8(D)",
+      "keywords": [
+        "gfci locations",
+        "where do i need gfci",
+        "gfci required places",
+        "ground fault protection locations"
+      ]
     },
     {
       "id": "qc-afci",
       "title": "Dwelling AFCI Locations",
       "body": "AFCI protection (210.12) for 120V, 15A and 20A branch circuits supplying outlets or devices in: kitchens, family rooms, dining rooms, living rooms, parlors, libraries, dens, bedrooms, sunrooms, recreation rooms, closets, hallways, laundry areas, and similar rooms. Six protection methods are listed — the combination-type breaker at the panel is the common one.",
-      "citation": "210.12(A), (B)"
+      "citation": "210.12(A), (B)",
+      "keywords": [
+        "afci locations",
+        "where do i need afci",
+        "arc fault required rooms"
+      ]
     },
     {
       "id": "qc-spacing",
       "title": "Dwelling Receptacle Spacing",
       "body": "Walls (210.52(A)): no point along the floor line more than 6 ft from a receptacle; wall spaces 2 ft or wider get one. Kitchen counters (210.52(C)): no point more than 24 in. from a receptacle; counters 12 in. or wider get one. Hallways 10 ft or longer: at least one receptacle. Bathrooms: one within 3 ft of each basin's outside edge. Outdoors: one front and one back of a dwelling, not more than 6½ ft above grade.",
-      "citation": "210.52"
+      "citation": "210.52",
+      "keywords": [
+        "receptacle spacing",
+        "outlet spacing",
+        "how far apart do outlets go",
+        "6 foot rule",
+        "plug spacing",
+        "countertop receptacle spacing"
+      ]
     },
     {
       "id": "qc-vd",
       "title": "Voltage Drop Formula",
       "body": "Single-phase: VD = (2 × K × I × L) ÷ CM. Three-phase: VD = (1.732 × K × I × L) ÷ CM. K = 12.9 for copper, 21.2 for aluminum. L = one-way distance in feet. CM from Chapter 9 Table 8. Targets (informational notes): 3% max for a branch circuit or feeder, 5% total for feeder + branch together.",
-      "citation": "210.19(A) Informational Note; Ch. 9 Table 8"
+      "citation": "210.19(A) Informational Note; Ch. 9 Table 8",
+      "keywords": [
+        "voltage drop formula",
+        "vd formula",
+        "long run voltage drop",
+        "how to figure voltage drop"
+      ]
     },
     {
       "id": "qc-boxfill",
       "title": "Box Fill Counting Rules",
       "body": "Count at the volume of the LARGEST conductor in the box: each conductor that enters the box and terminates or is spliced = 1; each device yoke = 2; ALL equipment grounding conductors together = 1; ALL internal clamps together = 1; pigtails that originate and terminate inside the same box = 0. Volume per conductor from Table 314.16(B): 14 AWG 2.00, 12 AWG 2.25, 10 AWG 2.50, 8 AWG 3.00, 6 AWG 5.00 cu in.",
-      "citation": "314.16(B)"
+      "citation": "314.16(B)",
+      "keywords": [
+        "box fill",
+        "box fill rules",
+        "how many wires in a box",
+        "counting box fill",
+        "yoke counts as two conductors"
+      ]
     },
     {
       "id": "qc-breakers",
       "title": "Standard Breaker & Fuse Sizes",
       "body": "240.6(A) standard ampere ratings: 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1600, 2000, 2500, 3000, 4000, 5000, 6000. Small-conductor caps (240.4(D)): 14 AWG Cu = 15A, 12 AWG Cu = 20A, 10 AWG Cu = 30A; 12 AWG Al = 15A, 10 AWG Al = 25A.",
-      "citation": "240.6(A); 240.4(D)"
+      "citation": "240.6(A); 240.4(D)",
+      "keywords": [
+        "standard breaker sizes",
+        "standard fuse sizes",
+        "what breaker sizes are there",
+        "small wire breaker limits",
+        "14 awg breaker size"
+      ]
     },
     {
       "id": "qc-derate",
       "title": "Ampacity Derating Recipe",
       "body": "1) Start with the Table 310.16 value in the column matching the conductor's insulation rating (THHN = 90°C). 2) Multiply by the ambient correction factor, Table 310.15(B)(1). 3) Multiply by the bundling adjustment, Table 310.15(C)(1), if more than 3 current-carrying conductors share the raceway. 4) Compare with the terminal-temperature column (110.14(C): 60°C for circuits 100A and under unless marked otherwise, 75°C above 100A) — the LOWER number is the ampacity.",
-      "citation": "310.15; 110.14(C)"
+      "citation": "310.15; 110.14(C)",
+      "keywords": [
+        "derating",
+        "ampacity derating",
+        "how to derate wire",
+        "temperature and bundling derate"
+      ]
     },
     {
       "id": "qc-service",
       "title": "Service Disconnect Rules",
       "body": "Maximum 6 disconnects (throws) grouped together (230.71). Location: readily accessible, nearest the point of entrance if inside (230.70). Minimum ratings (230.79): one-family dwelling 100A; other services 60A; two 2-wire circuits 30A; single circuit 15A. 2023: one- and two-family dwellings also need an exterior EMERGENCY disconnect, marked as such (230.85).",
-      "citation": "230.70, 230.71, 230.79, 230.85"
+      "citation": "230.70, 230.71, 230.79, 230.85",
+      "keywords": [
+        "service disconnect rules",
+        "six throws rule",
+        "main disconnect location",
+        "how many service disconnects"
+      ]
     },
     {
       "id": "qc-tap",
       "title": "Feeder Tap Rules (240.21(B))",
       "body": "10-foot tap: tap conductor ampacity at least 1/10 the feeder OCPD rating, terminates in a single breaker/fuse not exceeding the tap ampacity, raceway protected. 25-foot tap: ampacity at least 1/3 the feeder OCPD rating, protected from physical damage. Unlimited-length outside taps and transformer secondary rules (240.21(C)) have their own conditions. Taps never tap taps.",
-      "citation": "240.21(B)(1), (B)(2)"
+      "citation": "240.21(B)(1), (B)(2)",
+      "keywords": [
+        "tap rules",
+        "10 foot tap rule",
+        "feeder tap",
+        "tap conductor sizing"
+      ]
     },
     {
       "id": "qc-pool",
       "title": "Pool Bonding Quick Card",
       "body": "Bond ALL of these together with solid copper, minimum 8 AWG (680.26): the water, metal fittings and parts within 5 ft, the reinforcing steel / conductive pool shell, the perimeter surface out to 3 ft, pumps and equipment. This is BONDING (voltage equalization), not grounding — no ground rod, and it is not sized from Table 250.66. Pump branch circuits need GFCI protection (680.21(C)).",
-      "citation": "680.26; 680.21(C)"
+      "citation": "680.26; 680.21(C)",
+      "keywords": [
+        "pool bonding",
+        "equipotential bonding",
+        "bond the pool",
+        "pool bonding grid"
+      ]
     }
   ],
   "tables": [
@@ -257,6 +356,14 @@
           "310",
           "350"
         ]
+      ],
+      "keywords": [
+        "ampacity table",
+        "how many amps can this wire carry",
+        "wire ampacity",
+        "conductor ampacity chart",
+        "thhn ampacity",
+        "ampacity of 12 awg"
       ]
     },
     {
@@ -313,6 +420,13 @@
           "3/0 AWG",
           "250 kcmil"
         ]
+      ],
+      "keywords": [
+        "gec size",
+        "grounding electrode conductor size",
+        "ground rod wire size",
+        "size the gec",
+        "ground wire to the rods"
       ]
     },
     {
@@ -406,6 +520,13 @@
           "250 kcmil",
           "350 kcmil"
         ]
+      ],
+      "keywords": [
+        "egc size",
+        "ground wire size for a circuit",
+        "equipment ground size",
+        "how big does the ground wire need to be",
+        "ground size by breaker size"
       ]
     },
     {
@@ -434,6 +555,13 @@
           "Nipple (≤ 24 in.), any count",
           "60%"
         ]
+      ],
+      "keywords": [
+        "conduit fill percent",
+        "how full can a conduit be",
+        "40 percent fill",
+        "nipple fill 60 percent",
+        "fill percentage"
       ]
     },
     {
@@ -574,6 +702,13 @@
           "3.408",
           "1.363"
         ]
+      ],
+      "keywords": [
+        "conduit area",
+        "emt inside area",
+        "raceway internal area",
+        "how much room is inside this conduit",
+        "pipe area"
       ]
     },
     {
@@ -638,6 +773,12 @@
           "4/0 AWG",
           "0.3237"
         ]
+      ],
+      "keywords": [
+        "wire area",
+        "thhn wire area",
+        "conductor area square inches",
+        "how much room does this wire take up"
       ]
     },
     {
@@ -677,6 +818,13 @@
           "6 AWG",
           "5.00"
         ]
+      ],
+      "keywords": [
+        "box fill",
+        "box fill volume",
+        "cubic inches per conductor",
+        "volume allowance per wire",
+        "how much does each conductor count"
       ]
     },
     {
@@ -717,6 +865,13 @@
           "4-11/16 × 2-1/8 square box",
           "42.0"
         ]
+      ],
+      "keywords": [
+        "box volume",
+        "how many cubic inches is this box",
+        "metal box volumes",
+        "4 inch square box volume",
+        "box fill"
       ]
     },
     {
@@ -775,6 +930,15 @@
           "100",
           "50"
         ]
+      ],
+      "keywords": [
+        "motor fla",
+        "motor full load current",
+        "motor full-load current",
+        "single phase motor amps",
+        "how many amps does a motor draw",
+        "motor amps by horsepower",
+        "flc"
       ]
     },
     {
@@ -860,6 +1024,15 @@
           "124",
           "99"
         ]
+      ],
+      "keywords": [
+        "motor fla",
+        "motor full load current",
+        "motor full-load current",
+        "three phase motor amps",
+        "how many amps does a motor draw",
+        "motor amps by horsepower",
+        "flc"
       ]
     },
     {
@@ -922,6 +1095,13 @@
           "0.58",
           "0.71"
         ]
+      ],
+      "keywords": [
+        "temperature correction",
+        "hot attic derating",
+        "ampacity correction factor",
+        "ambient temperature factor",
+        "ampacity in a hot space"
       ]
     },
     {
@@ -961,6 +1141,116 @@
           "41 and above",
           "35%"
         ]
+      ],
+      "keywords": [
+        "derating for bundled wires",
+        "more than 3 current carrying conductors",
+        "adjustment factor",
+        "bundling derate",
+        "ccc adjustment",
+        "derate for many wires in one conduit"
+      ]
+    },
+    {
+      "id": "t-22012",
+      "title": "General Lighting Loads by Occupancy — Table 220.12",
+      "citation": "Table 220.12",
+      "note": "Most-used rows. Every load calculation starts here: floor area × the unit load. Dwelling units are figured at 3 VA per sq ft (220.41); once the dwelling lighting load is totaled, demand factors come from Table 220.42.",
+      "columns": [
+        "Occupancy",
+        "Unit Load (VA per sq ft)"
+      ],
+      "rows": [
+        [
+          "Dwelling units",
+          "3"
+        ],
+        [
+          "Hotels and motels",
+          "2"
+        ],
+        [
+          "Hospitals",
+          "2"
+        ],
+        [
+          "Office buildings",
+          "3.5"
+        ],
+        [
+          "Banks",
+          "3.5"
+        ],
+        [
+          "Schools",
+          "3"
+        ],
+        [
+          "Stores",
+          "3"
+        ],
+        [
+          "Restaurants",
+          "2"
+        ],
+        [
+          "Industrial (commercial)",
+          "2"
+        ],
+        [
+          "Barber shops and beauty parlors",
+          "3"
+        ],
+        [
+          "Clubs",
+          "2"
+        ],
+        [
+          "Court rooms",
+          "2"
+        ],
+        [
+          "Lodge rooms",
+          "1.5"
+        ],
+        [
+          "Churches",
+          "1"
+        ],
+        [
+          "Armories and auditoriums",
+          "1"
+        ],
+        [
+          "Fire stations",
+          "1"
+        ],
+        [
+          "Police stations",
+          "1"
+        ],
+        [
+          "Post offices",
+          "2"
+        ],
+        [
+          "Parking garages (commercial)",
+          "0.5"
+        ],
+        [
+          "Warehouses (storage)",
+          "0.25"
+        ]
+      ],
+      "keywords": [
+        "lighting load table",
+        "general lighting load",
+        "va per square foot",
+        "how many va per square foot",
+        "unit load",
+        "lighting load per square foot",
+        "3 va per square foot",
+        "dwelling load calculation"
       ]
     },
     {
@@ -985,6 +1275,13 @@
           "Over 120,000",
           "25%"
         ]
+      ],
+      "keywords": [
+        "demand factor dwelling",
+        "lighting demand factor",
+        "first 3000 at 100 percent",
+        "35 percent demand",
+        "dwelling load demand factors"
       ]
     },
     {
@@ -1021,6 +1318,14 @@
           "Under a building",
           "0 in. — raceway required for direct-burial methods"
         ]
+      ],
+      "keywords": [
+        "burial depth",
+        "how deep do i bury it",
+        "trench depth",
+        "direct burial depth",
+        "cover requirements",
+        "how deep for pvc conduit"
       ]
     },
     {
@@ -1064,6 +1369,12 @@
           "250%",
           "150%"
         ]
+      ],
+      "keywords": [
+        "motor breaker size",
+        "motor fuse size percent",
+        "motor short circuit protection percent",
+        "inverse time breaker percent for a motor"
       ]
     },
     {
@@ -1114,6 +1425,12 @@
           "300%",
           "300%"
         ]
+      ],
+      "keywords": [
+        "transformer protection",
+        "transformer breaker size",
+        "transformer overcurrent percent",
+        "primary and secondary protection"
       ]
     },
     {
@@ -1138,6 +1455,11 @@
           "Less than 2 A",
           "300%"
         ]
+      ],
+      "keywords": [
+        "transformer protection primary only",
+        "transformer breaker size",
+        "transformer overcurrent percent"
       ]
     },
     {
@@ -1164,6 +1486,13 @@
           "3½ ft",
           "4 ft"
         ]
+      ],
+      "keywords": [
+        "working space depth",
+        "how much room in front of a panel",
+        "panel clearance depth",
+        "3 feet in front of a panel",
+        "clear working space table"
       ]
     },
     {
@@ -1238,6 +1567,13 @@
           "34%",
           "25 kW"
         ]
+      ],
+      "keywords": [
+        "range demand",
+        "stove load calculation",
+        "cooking appliance demand",
+        "how much does a range count",
+        "oven demand factor"
       ]
     },
     {
@@ -1330,6 +1666,13 @@
           "0.0608",
           "0.100"
         ]
+      ],
+      "keywords": [
+        "circular mils",
+        "wire resistance",
+        "conductor properties",
+        "wire area in circular mils",
+        "voltage drop wire data"
       ]
     }
   ],
@@ -1346,7 +1689,12 @@
         "Try 6 AWG (26,240 CM): VD = 61,920 ÷ 26,240 = 2.36V → 2.0%. Passes.",
         "Check: 6 AWG copper also satisfies ampacity for 16A easily, and the EGC must be upsized proportionally with the circuit conductors (250.122(B))."
       ],
-      "result": "Use 6 AWG copper for the run — distance, not ampacity, drives this design."
+      "result": "Use 6 AWG copper for the run — distance, not ampacity, drives this design.",
+      "keywords": [
+        "voltage drop example",
+        "worked voltage drop problem",
+        "upsize a long run example"
+      ]
     },
     {
       "id": "wk-dwelling",
@@ -1361,7 +1709,13 @@
         "Dryer: 5,000 VA minimum (220.54). Water heater: 4,500 VA at 100%.",
         "Total: 5,415 + 8,000 + 5,000 + 4,500 = 22,915 VA. Amps: 22,915 ÷ 240 = 95.5A."
       ],
-      "result": "Minimum 100A service (230.79(C) also sets 100A as the dwelling floor). Dwelling service conductors may be sized from Table 310.12: 4 AWG copper for 100A."
+      "result": "Minimum 100A service (230.79(C) also sets 100A as the dwelling floor). Dwelling service conductors may be sized from Table 310.12: 4 AWG copper for 100A.",
+      "keywords": [
+        "dwelling load calculation",
+        "house service calculation example",
+        "standard method load calc",
+        "how to calculate a house service"
+      ]
     },
     {
       "id": "wk-boxfill",
@@ -1375,7 +1729,12 @@
         "Internal clamps: all together = 1 count (314.16(B)(2)). Pigtails originating and terminating in the box: 0 (314.16(B)(1)).",
         "Total: 4 + 2 + 1 + 1 = 8 counts × 2.25 cu in. (12 AWG, Table 314.16(B)) = 18.0 cu in."
       ],
-      "result": "Needs at least 18.0 cu in. — a 4 in. × 1½ in. square box (18.0) or a 3 in. × 2 in. × 3½ in. device box (18.0) from Table 314.16(A) just makes it."
+      "result": "Needs at least 18.0 cu in. — a 4 in. × 1½ in. square box (18.0) or a 3 in. × 2 in. × 3½ in. device box (18.0) from Table 314.16(A) just makes it.",
+      "keywords": [
+        "box fill example",
+        "box fill worked problem",
+        "will these wires fit in the box"
+      ]
     },
     {
       "id": "wk-conduit",
@@ -1388,7 +1747,12 @@
         "Seven conductors = 'over 2' so the 40% column of Table 4 applies.",
         "¾ in. EMT 40% = 0.213 sq in. — too small. 1 in. EMT 40% = 0.346 sq in. — fits."
       ],
-      "result": "Minimum 1 in. EMT. (In the field, most electricians would pull this in 1¼ in. for an easier pull — the Code gives the floor, not the comfort level.)"
+      "result": "Minimum 1 in. EMT. (In the field, most electricians would pull this in 1¼ in. for an easier pull — the Code gives the floor, not the comfort level.)",
+      "keywords": [
+        "conduit fill example",
+        "emt fill worked problem",
+        "conduit fill worked example"
+      ]
     },
     {
       "id": "wk-motor",
@@ -1402,7 +1766,12 @@
         "Overloads: nameplate 27A × 125% (SF 1.15) = 33.75A maximum trip selection (430.32(A)(1)).",
         "Disconnect: at least 115% × 28 = 32.2A and horsepower rated — a 30A switch is too small; use the next suitable HP-rated switch (typically 60A frame for 10 hp at 230V)."
       ],
-      "result": "10 AWG Cu conductors, 70A inverse-time breaker, overloads set ≤ 33.75A, HP-rated disconnect ≥ 32.2A."
+      "result": "10 AWG Cu conductors, 70A inverse-time breaker, overloads set ≤ 33.75A, HP-rated disconnect ≥ 32.2A.",
+      "keywords": [
+        "motor circuit example",
+        "motor sizing worked problem",
+        "size a motor circuit step by step"
+      ]
     },
     {
       "id": "wk-optional",
@@ -1417,7 +1786,12 @@
         "HVAC: take the larger of heat or A/C at 100% — A/C 5,800 VA (220.82(C)). Total = 26,120 VA.",
         "Amps: 26,120 ÷ 240 = 108.8A → next standard service size 125A (110A exists in 240.6 but 125A is the practical choice)."
       ],
-      "result": "125A service. Service conductors from Table 310.12: 2 AWG copper (or 1/0 aluminum) for a 125A dwelling service."
+      "result": "125A service. Service conductors from Table 310.12: 2 AWG copper (or 1/0 aluminum) for a 125A dwelling service.",
+      "keywords": [
+        "optional method load calculation",
+        "220.82 example",
+        "dwelling optional calculation"
+      ]
     }
   ]
 }
