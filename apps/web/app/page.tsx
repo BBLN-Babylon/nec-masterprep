@@ -65,6 +65,7 @@ import {
   type GoLesson,
   type RefTarget,
 } from "./reflink";
+import ThemeToggle from "./ThemeToggle";
 
 type Tab = NavTab;
 type StudyMode = "quiz" | "cards" | "typed";
@@ -273,14 +274,14 @@ export default function HomePage() {
       <header className="header">
         <div>
           <h1>⚡ NEC 2023 MasterPrep</h1>
-          <p style={{ color: "#94a3b8" }}>
+          <p style={{ color: "var(--muted)" }}>
             Ohio OCILB &amp; Journeyman Study Platform — SM-2 spaced repetition, timed mock
             exams, and a full NEC reference
           </p>
         </div>
         <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 14, color: "#cbd5e1" }}>
-            Target Exam Date <span style={{ color: "#64748b" }}>(optional — set it when you book)</span>:
+          <span style={{ fontSize: 14, color: "var(--text-2)" }}>
+            Target Exam Date <span style={{ color: "var(--faint)" }}>(optional — set it when you book)</span>:
           </span>
           <input
             type="date"
@@ -299,6 +300,10 @@ export default function HomePage() {
             </button>
           )}
         </label>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ fontSize: 14, color: "var(--text-2)" }}>Theme:</span>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="statbar">
@@ -498,7 +503,7 @@ function LessonsTab({
               </span>
             </div>
             <div className="refchips" style={{ marginBottom: 10 }}>
-              <span style={{ color: "#94a3b8", fontSize: 13 }}>Read the summary:</span>
+              <span style={{ color: "var(--muted)", fontSize: 13 }}>Read the summary:</span>
               {lesson.articles.map((a) =>
                 a === "Ch. 9" ? (
                   <button
@@ -525,22 +530,24 @@ function LessonsTab({
                 )
               )}
             </div>
-            <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
-              {lesson.essentials.map((pt, idx) => (
-                <li key={idx} style={{ marginBottom: 4 }}>
-                  <RichText text={pt} onRef={onRef} fromLabel={here} />
-                </li>
-              ))}
-            </ul>
-            <p style={{ color: "#93c5fd" }}>
-              <strong>Worked Example:</strong> <RichText text={lesson.workedExample} onRef={onRef} fromLabel={here} />
-            </p>
-            <div className="trap">
-              <strong>Exam Trap:</strong> <RichText text={lesson.examTrap} onRef={onRef} fromLabel={here} />
+            <div className="reading">
+              <ul style={{ paddingLeft: 20, marginBottom: 10 }}>
+                {lesson.essentials.map((pt, idx) => (
+                  <li key={idx} style={{ marginBottom: 4 }}>
+                    <RichText text={pt} onRef={onRef} fromLabel={here} />
+                  </li>
+                ))}
+              </ul>
+              <p style={{ color: "var(--link)" }}>
+                <strong>Worked Example:</strong> <RichText text={lesson.workedExample} onRef={onRef} fromLabel={here} />
+              </p>
+              <div className="trap">
+                <strong>Exam Trap:</strong> <RichText text={lesson.examTrap} onRef={onRef} fromLabel={here} />
+              </div>
             </div>
             {(relatedTables.length > 0 || relatedCards.length > 0 || relatedWalks.length > 0) && (
               <div className="refchips" style={{ marginTop: 12 }}>
-                <span style={{ color: "#94a3b8", fontSize: 13 }}>Jump to reference:</span>
+                <span style={{ color: "var(--muted)", fontSize: 13 }}>Jump to reference:</span>
                 {relatedTables.map((t) => (
                   <button
                     key={t.id}
@@ -607,10 +614,10 @@ function GlossaryTab() {
             <strong>{g.term}</strong>
             <span className="badge">{g.citation}</span>
           </div>
-          <p style={{ color: "#cbd5e1", marginTop: 6 }}>{g.definition}</p>
+          <p className="reading" style={{ color: "var(--text-2)", marginTop: 6 }}>{g.definition}</p>
         </section>
       ))}
-      {terms.length === 0 && <p style={{ color: "#94a3b8" }}>No terms match “{query}”.</p>}
+      {terms.length === 0 && <p style={{ color: "var(--muted)" }}>No terms match “{query}”.</p>}
     </div>
   );
 }
@@ -743,7 +750,7 @@ function StudyTab({
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  if (!loaded) return <p style={{ color: "#94a3b8" }}>Loading your saved progress…</p>;
+  if (!loaded) return <p style={{ color: "var(--muted)" }}>Loading your saved progress…</p>;
 
   const dueCount = queue
     ? queue.filter((id) => !schedules[id] || schedules[id].dueDate <= Date.now()).length
@@ -767,7 +774,7 @@ function StudyTab({
       </div>
 
       {queue && (
-        <p style={{ color: "#94a3b8", marginBottom: 12 }}>
+        <p style={{ color: "var(--muted)", marginBottom: 12 }}>
           {served ? (
             <>
               Card {pos + 1} of {queue.length} · session: {session.answered} answered,{" "}
@@ -783,7 +790,7 @@ function StudyTab({
       {!served && queue && (
         <section className="card">
           <h2 style={{ marginBottom: 8 }}>🎉 Queue cleared</h2>
-          <p style={{ color: "#cbd5e1", marginBottom: 12 }}>
+          <p className="reading" style={{ color: "var(--text-2)", marginBottom: 12 }}>
             You worked through every due and new card in this session. Reviews will reappear here
             as their SM-2 due dates arrive ({dueCount} currently due).
           </p>
@@ -798,7 +805,7 @@ function StudyTab({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, gap: 8, flexWrap: "wrap" }}>
             <span className="badge">{served.q.citation}</span>
             <span className="badge">{served.q.category}</span>
-            <span style={{ fontSize: 13, color: "#94a3b8" }}>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>
               Interval: {(schedules[served.q.id] ?? createInitialCardState(served.q.id)).interval}d ·
               Ease: {(schedules[served.q.id] ?? createInitialCardState(served.q.id)).efactor}
             </span>
@@ -806,7 +813,7 @@ function StudyTab({
           <h2 style={{ marginBottom: 16 }}>{served.q.prompt}</h2>
 
           {mode === "quiz" && (
-            <div style={{ display: "grid", gap: 8 }}>
+            <div style={{ display: "grid", gap: 12 }}>
               {served.choices.map((choice, idx) => {
                 let cls = "choice";
                 if (phase === "feedback") {
@@ -838,7 +845,7 @@ function StudyTab({
           )}
 
           {mode === "typed" && phase === "feedback" && (
-            <p style={{ fontSize: 18, fontWeight: 700, color: typedCorrect ? "#4ade80" : "#f87171" }}>
+            <p style={{ fontSize: 18, fontWeight: 700, color: typedCorrect ? "var(--good)" : "var(--bad)" }}>
               {typedCorrect ? "✓ Correct" : `✗ Not quite — expected: ${served.q.typedAnswer}`}
             </p>
           )}
@@ -852,11 +859,11 @@ function StudyTab({
           {phase === "feedback" && (
             <div style={{ marginTop: 16 }}>
               {mode !== "typed" && (
-                <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700, marginBottom: 8 }}>
+                <p style={{ fontSize: 18, color: "var(--good)", fontWeight: 700, marginBottom: 8 }}>
                   Answer: {served.q.choices[served.q.answerIndex]}
                 </p>
               )}
-              <p style={{ color: "#cbd5e1", marginBottom: 16 }}>
+              <p className="reading" style={{ color: "var(--text-2)", marginBottom: 16 }}>
                 <RichText
                   text={served.q.explanation}
                   onRef={onRef}
@@ -886,7 +893,7 @@ function StudyTab({
               ))}
               {mode === "cards" ? (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <span style={{ alignSelf: "center", color: "#94a3b8", fontSize: 14 }}>
+                  <span style={{ alignSelf: "center", color: "var(--muted)", fontSize: 14 }}>
                     Rate recall (keys 1–4):
                   </span>
                   <button className="btn" onClick={() => gradeAndNext(1, null)}>1. Again</button>
@@ -988,13 +995,13 @@ function ExamTab({
     return (
       <section className="card">
         <h2 style={{ marginBottom: 8 }}>Timed Mock Exam</h2>
-        <p style={{ color: "#cbd5e1", marginBottom: 12 }}>
+        <p className="reading" style={{ color: "var(--text-2)", marginBottom: 12 }}>
           Built like the real PSI exam: questions mixed across all ten content categories in exam
           proportions, 70% to pass, 2.4 minutes per question (100 questions = 4 hours). The real
           exam also includes 10 unscored pretest items inside the same 4 hours.
         </p>
         {questions.length < 100 && (
-          <p style={{ color: "#fbbf24", marginBottom: 12 }}>
+          <p style={{ color: "var(--accent-text)", marginBottom: 12 }}>
             ⚠ The bank currently has {questions.length} questions, so longer exams repeat
             questions to reach full length. As the bank grows past 100, repeats disappear.
           </p>
@@ -1024,7 +1031,7 @@ function ExamTab({
             {grade.passed ? "✅ PASS" : "❌ Not yet"} — {grade.percent}% ({grade.correct}/
             {grade.total})
           </h2>
-          <p style={{ color: "#cbd5e1" }}>
+          <p style={{ color: "var(--text-2)" }}>
             The Ohio exam requires 70%. {grade.passed ? "Nice work." : "Review the misses below — they are your study list."}
           </p>
           <h3 style={{ margin: "16px 0 8px" }}>Score by category (weakest first)</h3>
@@ -1043,7 +1050,7 @@ function ExamTab({
                   <td>
                     {c.correct}/{c.total}
                   </td>
-                  <td style={{ color: c.percent >= 70 ? "#4ade80" : "#f87171" }}>{c.percent}%</td>
+                  <td style={{ color: c.percent >= 70 ? "var(--good)" : "var(--bad)" }}>{c.percent}%</td>
                 </tr>
               ))}
             </tbody>
@@ -1056,18 +1063,18 @@ function ExamTab({
           <section className="card">
             <h3 style={{ marginBottom: 12 }}>Missed questions ({missed.length})</h3>
             {missed.map((i) => (
-              <div key={i} style={{ borderTop: "1px solid #334155", padding: "10px 0" }}>
+              <div key={i} style={{ borderTop: "1px solid var(--border)", padding: "10px 0" }}>
                 <p style={{ marginBottom: 4 }}>
                   <strong>Q{i + 1}.</strong> {items[i].q.prompt}
                 </p>
-                <p style={{ color: "#f87171", fontSize: 14 }}>
+                <p style={{ color: "var(--bad)", fontSize: 14 }}>
                   You picked:{" "}
                   {answers[i] !== undefined ? items[i].choices[answers[i]] : "(no answer)"}
                 </p>
-                <p style={{ color: "#4ade80", fontSize: 14 }}>
+                <p style={{ color: "var(--good)", fontSize: 14 }}>
                   Correct: {items[i].q.choices[items[i].q.answerIndex]} — {items[i].q.citation}
                 </p>
-                <p style={{ color: "#cbd5e1", fontSize: 14 }}>
+                <p className="reading" style={{ color: "var(--text-2)", fontSize: 15 }}>
                   <RichText
                     text={items[i].q.explanation}
                     onRef={onRef}
@@ -1095,7 +1102,7 @@ function ExamTab({
     <div>
       <div className="statbar" style={{ marginBottom: 16 }}>
         <span>
-          ⏱ <strong style={{ color: remaining < 600 ? "#f87171" : undefined }}>
+          ⏱ <strong style={{ color: remaining < 600 ? "var(--bad)" : undefined }}>
             {hh}:{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}
           </strong>
         </span>
@@ -1120,7 +1127,7 @@ function ExamTab({
           </button>
         </div>
         <h2 style={{ marginBottom: 16 }}>{item.q.prompt}</h2>
-        <div style={{ display: "grid", gap: 8 }}>
+        <div style={{ display: "grid", gap: 12 }}>
           {item.choices.map((choice, ci) => (
             <button
               key={ci}
@@ -1182,7 +1189,7 @@ function UsedIn({
   if (used.length === 0) return null;
   return (
     <div className="refchips" style={{ marginTop: 10 }}>
-      <span style={{ color: "#94a3b8", fontSize: 13 }}>Used in:</span>
+      <span style={{ color: "var(--muted)", fontSize: 13 }}>Used in:</span>
       {used.slice(0, 4).map((l) => (
         <button
           key={l.id}
@@ -1314,7 +1321,7 @@ function ReferenceTab({
                   >
                     <span>
                       {display.icon} <strong>{h.title}</strong>
-                      <span style={{ color: "#94a3b8", fontSize: 13 }}> · {display.label}</span>
+                      <span style={{ color: "var(--muted)", fontSize: 13 }}> · {display.label}</span>
                     </span>
                     <span className="badge">{h.citation}</span>
                   </button>
@@ -1341,7 +1348,7 @@ function ReferenceTab({
               <h3>{c.title}</h3>
               <span className="badge">{c.citation}</span>
             </div>
-            <p style={{ color: "#cbd5e1", fontSize: 14 }}>
+            <p className="reading" style={{ color: "var(--text-2)", fontSize: 15 }}>
               <RichText
                 text={c.body}
                 onRef={onRef}
@@ -1370,7 +1377,7 @@ function ReferenceTab({
             <strong>{t.title}</strong> <span className="badge">{t.citation}</span>
           </summary>
           {t.note && (
-            <p style={{ color: "#94a3b8", fontSize: 13, margin: "8px 0" }}>
+            <p style={{ color: "var(--muted)", fontSize: 13, margin: "8px 0" }}>
               <RichText
                 text={t.note}
                 onRef={onRef}
@@ -1418,7 +1425,7 @@ function ReferenceTab({
           <summary>
             <strong>{w.title}</strong> <span className="badge">{w.citation}</span>
           </summary>
-          <p style={{ color: "#cbd5e1", margin: "10px 0" }}>
+          <p className="reading" style={{ color: "var(--text-2)", margin: "10px 0" }}>
             <RichText
               text={w.intro}
               onRef={onRef}
@@ -1426,7 +1433,7 @@ function ReferenceTab({
               fromRef={{ kind: "walk", id: w.id }}
             />
           </p>
-          <ol style={{ paddingLeft: 22, color: "#e2e8f0" }}>
+          <ol style={{ paddingLeft: 22, color: "var(--text)" }}>
             {w.steps.map((s, i) => (
               <li key={i} style={{ marginBottom: 6 }}>
                 <RichText
@@ -1438,7 +1445,7 @@ function ReferenceTab({
               </li>
             ))}
           </ol>
-          <p style={{ color: "#4ade80", fontWeight: 600, marginTop: 10 }}>
+          <p style={{ color: "var(--good)", fontWeight: 600, marginTop: 10 }}>
             <RichText
               text={w.result}
               onRef={onRef}
@@ -1481,14 +1488,14 @@ function ReferenceTab({
                 <h3>Article {art.article}</h3>
                 <span className="badge">{art.examWeight}</span>
               </div>
-              <p style={{ color: "#fbbf24", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
-              <p style={{ color: "#cbd5e1", fontSize: 14, marginBottom: 10 }}>
+              <p style={{ color: "var(--accent-text)", fontSize: 14, marginBottom: 6 }}>{art.title}</p>
+              <p className="reading" style={{ color: "var(--text-2)", fontSize: 15, marginBottom: 10 }}>
                 <RichText text={art.summary} onRef={onRef} fromLabel={artLabel} fromRef={artRef} />
               </p>
               {art.keyNumbers.map((kn, idx) => (
-                <div key={idx} style={{ borderTop: "1px solid #334155", padding: "6px 0", fontSize: 13 }}>
+                <div key={idx} style={{ borderTop: "1px solid var(--border)", padding: "6px 0", fontSize: 13 }}>
                   <strong>{kn.label}:</strong>{" "}
-                  <span style={{ color: "#fbbf24" }}>
+                  <span style={{ color: "var(--accent-text)" }}>
                     <RichText text={kn.value} onRef={onRef} fromLabel={artLabel} fromRef={artRef} />
                   </span>
                 </div>
@@ -1520,7 +1527,7 @@ function ReferenceTab({
         })}
       </div>
       {cards.length + tables.length + walks.length + arts.length === 0 && topHits.length === 0 && (
-        <p style={{ color: "#94a3b8" }}>Nothing in the reference matches “{query}”.</p>
+        <p style={{ color: "var(--muted)" }}>Nothing in the reference matches “{query}”.</p>
       )}
     </div>
   );
@@ -1575,7 +1582,7 @@ function CalcsTab() {
         <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
           <label>Continuous Amps: <input type="number" value={contAmps} onChange={(e) => setContAmps(Number(e.target.value))} /></label>
           <label>Non-Continuous Amps: <input type="number" value={nonContAmps} onChange={(e) => setNonContAmps(Number(e.target.value))} /></label>
-          <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
+          <p style={{ fontSize: 18, color: "var(--good)", fontWeight: 700 }}>
             Minimum Circuit Rating: {calcContinuousCircuitAmps(contAmps, nonContAmps)} A
           </p>
         </div>
@@ -1600,10 +1607,10 @@ function CalcsTab() {
             <input type="checkbox" checked={boxClamps} onChange={(e) => setBoxClamps(e.target.checked)} />
             Internal cable clamps present (counts as 1)
           </label>
-          <p style={{ fontSize: 18, color: "#4ade80", fontWeight: 700 }}>
+          <p style={{ fontSize: 18, color: "var(--good)", fontWeight: 700 }}>
             Required Volume: {boxVol} cu in.
           </p>
-          <p style={{ color: "#cbd5e1" }}>
+          <p style={{ color: "var(--text-2)" }}>
             {box
               ? `Smallest standard box that fits: ${box.label} (${box.cuIn} cu in.)`
               : "Larger than the common boxes listed — use a bigger enclosure or split the box."}
@@ -1636,7 +1643,7 @@ function CalcsTab() {
             </select>
           </label>
           <label>System voltage: <input type="number" value={vdVolts} onChange={(e) => setVdVolts(Number(e.target.value))} /></label>
-          <p style={{ fontSize: 18, fontWeight: 700, color: vd.passesBranch3Percent ? "#4ade80" : "#f87171" }}>
+          <p style={{ fontSize: 18, fontWeight: 700, color: vd.passesBranch3Percent ? "var(--good)" : "var(--bad)" }}>
             Drop: {vd.voltsDropped} V ({vd.percentDrop}%) — {vd.passesBranch3Percent ? "within the 3% branch-circuit target" : "over the 3% branch-circuit target"}
           </p>
         </div>
@@ -1648,14 +1655,14 @@ function CalcsTab() {
           <label>Table FLC (A): <input type="number" value={motorFlc} onChange={(e) => setMotorFlc(Number(e.target.value))} /></label>
           <label>Nameplate FLA (A): <input type="number" value={motorFla} onChange={(e) => setMotorFla(Number(e.target.value))} /></label>
           <label>Service Factor: <input type="number" step="0.01" value={motorSf} onChange={(e) => setMotorSf(Number(e.target.value))} /></label>
-          <p style={{ color: "#cbd5e1" }}>
-            Conductors ≥ <strong style={{ color: "#4ade80" }}>{motor.minConductorAmps} A</strong> (125% of FLC)
+          <p style={{ color: "var(--text-2)" }}>
+            Conductors ≥ <strong style={{ color: "var(--good)" }}>{motor.minConductorAmps} A</strong> (125% of FLC)
             <br />
-            Overloads ≤ <strong style={{ color: "#4ade80" }}>{motor.maxOverloadAmps} A</strong> ({motorSf >= 1.15 ? "125%" : "115%"} of nameplate FLA)
+            Overloads ≤ <strong style={{ color: "var(--good)" }}>{motor.maxOverloadAmps} A</strong> ({motorSf >= 1.15 ? "125%" : "115%"} of nameplate FLA)
             <br />
-            Max inverse-time breaker: <strong style={{ color: "#4ade80" }}>{motor.maxInverseTimeBreakerAmps} A</strong> (250% of FLC)
+            Max inverse-time breaker: <strong style={{ color: "var(--good)" }}>{motor.maxInverseTimeBreakerAmps} A</strong> (250% of FLC)
             <br />
-            Max dual-element fuse: <strong style={{ color: "#4ade80" }}>{motor.maxDualElementFuseAmps} A</strong> (175% of FLC)
+            Max dual-element fuse: <strong style={{ color: "var(--good)" }}>{motor.maxDualElementFuseAmps} A</strong> (175% of FLC)
           </p>
         </div>
       </section>
